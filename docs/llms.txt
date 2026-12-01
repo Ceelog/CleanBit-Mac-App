@@ -27,6 +27,12 @@
 ## Chinese Guides
 - [Mac 上怎么找出并安全清理旧的 node_modules？（实测 304 个占 66.3 GB）](https://getcleanbit.app/zh/guides/mac-delete-node-modules/): 实测一台开发用 Mac 上 304 个 node_modules 占去 66.3 GB。手把手教你用终端安全排查、识别 pnpm 硬链接陷阱，以及何时不该直接删。
 
+## Japanese Guides
+- [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/): Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）を安全に削除して容量を減らす手順を解説。Finder 操作、開発用 Mac の実測データ、注意点付き。
+
+## German Guides
+- [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/): Vergleich von 7 Sandbox-Cleaner-Apps im Mac App Store (2026) – inklusive CleanMyMac-Alternative, Einmalkauf ohne Abo, Kostenlos-Optionen & ehrlicher Grenzen.
+
 ## Documentation & Legal
 - [Support](https://getcleanbit.app/support/)
 - [Privacy Policy](https://getcleanbit.app/privacy/)

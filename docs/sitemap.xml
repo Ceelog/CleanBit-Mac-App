@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getcleanbit.app/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/guides/</loc>
@@ -54,26 +54,42 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/ja/guides/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/ja/guides/mac-cache-delete-safely/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/de/guides/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/tools/disk-check/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/support/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/privacy/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/terms/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

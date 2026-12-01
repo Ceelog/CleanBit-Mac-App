@@ -38,6 +38,8 @@ Practical Mac storage guides with manual Terminal and Finder steps:
 - [How to Find and Delete Old `node_modules` Folders on a Mac](https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/)
 - [Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It](https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/)
 - [Mac 上怎么找出并安全清理旧的 `node_modules`？](https://getcleanbit.app/zh/guides/mac-delete-node-modules/)
+- [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/)
+- [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/)
 
 ## Support & Legal
 
