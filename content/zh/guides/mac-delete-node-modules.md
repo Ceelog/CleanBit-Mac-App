@@ -4,7 +4,7 @@ description: 实测一台开发用 Mac 上 304 个 node_modules 占去 66.3 GB�
 target_query: Mac 批量删除 node_modules
 category: 开发者存储
 date: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-02
 alt_slug: how-to-find-and-delete-old-node-modules-on-mac
 image: /assets/screens/zh-artifacts.webp
 ai_disclosure: 本文由 CleanBit 开发者借助 AI 整理，数据为作者在一台开发用 Mac 上实测。
@@ -63,6 +63,8 @@ pnpm store prune
 - `pnpm store` 在 CleanBit 里仅展示大小、不直接删除，并提示你使用 `pnpm store prune`。
 
 ![CleanBit 项目产物页面截图，展示构建目录、最后修改时间与安全防护提示](/assets/screens/zh-artifacts.webp "CleanBit「项目产物」列出各项目最后改动时间，跳过 Git 跟踪内容，删除时移到废纸篓。")
+
+如果你想横向对比 App Store 沙盒版、开源命令行（Mole / npkill）以及 CleanMyMac、腾讯柠檬清理、DaisyDisk 等主流工具的权限与定价差异，可以继续看我们的 [2026 年 Mac 磁盘清理工具选购对比指南](/zh/guides/best-mac-disk-cleaners-comparison/)；想先零安装只读排查整机空间，也可以使用 [Mac 磁盘只读排查命令生成器](/tools/disk-check/)。
 
 ## 常见问题
 

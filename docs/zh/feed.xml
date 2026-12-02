@@ -13,5 +13,12 @@
       <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
       <description>实测一台开发用 Mac 上 304 个 node_modules 占去 66.3 GB。手把手教你用终端安全排查、识别 pnpm 硬链接陷阱，以及何时不该直接删。</description>
     </item>
+    <item>
+      <title>2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比</title>
+      <link>https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>实测并对比 2026 年主流 Mac 清理工具与 CleanMyMac 替代方案：涵盖 Mac App Store 沙盒买断、免费开源、可视化空间分析与开发者命令行工具，讲清权限与边界。</description>
+    </item>
   </channel>
 </rss>

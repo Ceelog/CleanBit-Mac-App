@@ -29,6 +29,7 @@ CleanBit is a native SwiftUI disk space cleaner built for macOS 15+ and distribu
 
 Practical Mac storage guides with manual Terminal and Finder steps:
 
+- [Best CleanMyMac Alternatives for Mac (2026): Sandboxed, One-Time Purchase & Open-Source Options](https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/)
 - [Best Tools to Clean Up Developer Disk Space on a Mac (2026): Xcode, node_modules & Docker (CLI & GUI)](https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/)
 - [Best Disk Cleaners on the Mac App Store (2026): Sandboxed, No Root & One-Time Purchase Options](https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/)
 - [Claude Code Worktrees Filling Your Disk? How to Find and Remove Leftover Git Worktrees](https://getcleanbit.app/guides/claude-code-worktrees-disk-space-mac/)
@@ -37,6 +38,7 @@ Practical Mac storage guides with manual Terminal and Finder steps:
 - [Claude Code, Cursor and Codex Eating Disk Space on Your Mac? Here's Where It Goes](https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/)
 - [How to Find and Delete Old `node_modules` Folders on a Mac](https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/)
 - [Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It](https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/)
+- [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/)
 - [Mac 上怎么找出并安全清理旧的 `node_modules`？](https://getcleanbit.app/zh/guides/mac-delete-node-modules/)
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/)
 - [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/)
