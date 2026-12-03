@@ -9,6 +9,16 @@ export function escapeHtml(str = '') {
     .replace(/'/g, '&#39;');
 }
 
+// Reverse escapeHtml (used when a value was captured from already-escaped text).
+function unescapeHtml(str = '') {
+  return String(str)
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
 export function slugifyHeading(text) {
   return text
     .toLowerCase()
@@ -151,13 +161,15 @@ export function renderMarkdown(md, resolveUrl = (u) => u) {
 
     // Images: ![alt](src)
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, src, title) => {
-      const url = src.startsWith('http://') || src.startsWith('https://') ? src : resolveUrl(src);
+      const rawSrc = unescapeHtml(src);
+      const url = rawSrc.startsWith('http://') || rawSrc.startsWith('https://') ? rawSrc : resolveUrl(rawSrc);
       const caption = title ? `<figcaption>${title}</figcaption>` : '';
       return `<figure class="prose-figure"><img src="${escapeHtml(url)}" alt="${alt}" loading="lazy" decoding="async" />${caption}</figure>`;
     });
 
     // Links: [text](href)
-    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, escapedHref) => {
+      const href = unescapeHtml(escapedHref);
       const isExt = /^https?:\/\//.test(href);
       const finalHref = isExt || href.startsWith('mailto:') || href.startsWith('#') ? href : resolveUrl(href);
       const extAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
