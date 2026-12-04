@@ -4,7 +4,7 @@ description: Compare the best free Mac cleaners in 2026—macOS Storage, Pearcle
 target_query: best free mac cleaner
 category: Buying Guides
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 image: /assets/screens/en-smart-scan.webp
 competitor_list: true
 ai_disclosure: Written by the CleanBit developer with AI assistance. All software versions, licenses, distribution channels, and free-tier boundaries were verified from official developer websites, public GitHub repositories, and the US Mac App Store on 2026-12-03.
@@ -140,7 +140,7 @@ Instead of installing bloated "free" cleaners full of upsell pop-ups, pick one o
 
 1. **The 100% Free Everyday Mac Stack (outside the App Store):** Start with **System Settings → General → Storage** → use **AppCleaner** or **Pearcleaner** whenever you uninstall an app → run **GrandPerspective** or **OmniDiskSweeper** once a quarter to spot giant forgotten files. If you want to clean caches manually, read our guide on [whether `~/Library/Caches` is safe to delete](/guides/is-it-safe-to-delete-library-caches-mac/).
 2. **The 100% Free Developer Stack (personal Mac):** Pair **DevCleaner for Xcode** (or manual steps in our [Xcode DerivedData](/guides/is-xcode-deriveddata-safe-to-delete/) and [old `node_modules`](/guides/how-to-find-and-delete-old-node-modules-on-mac/) guides) with **Mole** or first-party CLIs (`docker system prune`, `xcrun simctl delete unavailable`, `pnpm store prune`). See our full [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/) comparison.
-3. **The Sandboxed Mac App Store Stack (personal or company-managed Mac):** Start with our zero-install [Mac Disk Check audit script](/tools/disk-check/), then try **CleanBit**'s free scan and 2 free cleans. To compare paid and free Mac App Store cleaners side by side—or evaluate paid suites—see our [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/) and [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/) guides.
+3. **The Sandboxed Mac App Store Stack (personal or company-managed Mac):** Start with our zero-install [Mac Disk Check audit script](/tools/disk-check/), then try **CleanBit**'s free scan and 2 free cleans. To compare visual disk analyzers side by side, see our [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/) guide—or compare paid Mac App Store suites in [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/) and [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/).
 
 ## Frequently Asked Questions
 
