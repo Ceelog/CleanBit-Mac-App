@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getcleanbit.app/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/</loc>
@@ -22,10 +26,6 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/guides/</loc>
@@ -70,19 +70,23 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/guides/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/guides/mac-cache-delete-safely/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/guides/</loc>
@@ -94,18 +98,18 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/tools/disk-check/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/support/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/privacy/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/terms/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

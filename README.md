@@ -43,6 +43,7 @@ Practical Mac storage guides with manual Terminal and Finder steps:
 - [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/)
 - [Mac 上怎么找出并安全清理旧的 `node_modules`？](https://getcleanbit.app/zh/guides/mac-delete-node-modules/)
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/)
+- [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/)
 - [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/)
 
 ## Support & Legal

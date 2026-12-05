@@ -4,7 +4,7 @@ description: Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）
 target_query: mac キャッシュ 削除
 category: Mac ストレージ
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-05
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: CleanBit 開発者が AI 補助を用いて執筆し、1 台の開発用 Mac での実測データに基づいて作成しています。
 ---
@@ -112,7 +112,7 @@ pnpm store prune
 
 **正直にお伝えしている機能境界（できないこと）：** CleanBit は root 権限や常駐ヘルパーを使わず Apple の **App Sandbox** 内で動作するため、**APFS ローカルスナップショット、`/Library/Caches`、`/System/Library/Caches`、`/private/tmp`、iCloud Drive 同期ファイルには触れません。** また、メモリ解放や「Mac の高速化」といった機能は提供していません（macOS 15 以降対応、無料スキャン＋初回 2 回無料、買い切りプラン対応）。
 
-英語でのさらに詳しい比較や開発者向けガイドが必要な場合は、[Mac App Store ディスククリーナー比較](/guides/best-disk-cleaners-mac-app-store/) や [開発者向けディスククリーナー比較（CLI & GUI）](/guides/best-developer-disk-cleaners-mac/) もあわせてご覧ください。
+他の Mac クリーナーとの違い（無料・買い切り・App Sandbox 対応の比較）を確認したい場合は、[Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](/ja/guides/best-mac-cleaner-apps-comparison/) をご覧ください。英語でのさらに詳しい比較や開発者向けガイドが必要な場合は、[Mac App Store ディスククリーナー比較](/guides/best-disk-cleaners-mac-app-store/) や [開発者向けディスククリーナー比較（CLI & GUI）](/guides/best-developer-disk-cleaners-mac/) もあわせてご覧ください。
 
 ## よくある質問（FAQ）
 

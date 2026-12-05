@@ -13,5 +13,12 @@
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）を安全に削除して容量を減らす手順を解説。Finder 操作、開発用 Mac の実測データ、注意点付き。</description>
     </item>
+    <item>
+      <title>Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証</title>
+      <link>https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。</description>
+    </item>
   </channel>
 </rss>
