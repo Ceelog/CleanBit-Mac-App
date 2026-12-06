@@ -1274,6 +1274,12 @@ export function renderDiskCheckTool(ctx) {
       checked: false,
       title: 'Docker Desktop & Homebrew',
       desc: 'Docker virtual disk image (Docker.raw) and Homebrew download cache'
+    },
+    {
+      id: 'systemdata',
+      checked: false,
+      title: 'System Data: Snapshots & Symbol Cache',
+      desc: 'APFS local Time Machine snapshots (tmutil) and coresymbolicationd size (symbolscache status — no sudo)'
     }
   ];
 
@@ -1352,6 +1358,10 @@ export function renderDiskCheckTool(ctx) {
       <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Deep-dive cleanup guides</h2>
         <div class="grid-2">
+          <a class="card guide-card" href="${escapeHtml(ctx.relUrl('/guides/mac-system-data-huge-how-to-clear/'))}">
+            <div><h3>Mac "System Data" Is Huge: What It Is &amp; How to Clear It</h3><p style="margin-top:6px">Separate user-space Library bloat from APFS snapshots and root-only symbol caches safely.</p></div>
+            <span class="guide-more">Read guide →</span>
+          </a>
           <a class="card guide-card" href="${escapeHtml(ctx.relUrl('/guides/is-xcode-deriveddata-safe-to-delete/'))}">
             <div><h3>Is Xcode DerivedData Safe to Delete?</h3><p style="margin-top:6px">Real measurements across DerivedData, DeviceSupport, and Simulators with safe manual steps.</p></div>
             <span class="guide-more">Read guide →</span>
@@ -1404,6 +1414,13 @@ export function renderDiskCheckTool(ctx) {
       docker: [
         'echo "\\n=== Docker Desktop & Homebrew ==="',
         'du -sh ~/Library/Containers/com.docker.docker/Data/vms ~/Library/Caches/Homebrew 2>/dev/null || true'
+      ],
+      systemdata: [
+        'echo "\\n=== macOS System Data Checks (Read-Only, No Root) ==="',
+        'echo "-- APFS local snapshots --"',
+        'tmutil listlocalsnapshots / 2>/dev/null || true',
+        'echo "-- coresymbolicationd symbol cache (symbolscache status) --"',
+        'command -v symbolscache >/dev/null && symbolscache status || echo "symbolscache not available on this macOS version"'
       ]
     };
     var inputs = Array.from(document.querySelectorAll('[data-stack-input]'));

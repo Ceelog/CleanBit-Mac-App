@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely — CleanBit</title>
+  <meta name="description" content="Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot &amp; coresymbolicationd limits, and real Mac numbers." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely — CleanBit" />
+  <meta property="og:description" content="Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot &amp; coresymbolicationd limits, and real Mac numbers." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely — CleanBit" />
+  <meta name="twitter:description" content="Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot &amp; coresymbolicationd limits, and real Mac numbers." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac \"System Data\" Is Huge: What It Is and How to Clear It Safely","description":"Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot & coresymbolicationd limits, and real Mac numbers.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/","image":"https://getcleanbit.app/assets/screens/en-space.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"Mac \"System Data\" Is Huge: What It Is and How to Clear It Safely","item":"https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is \"System Data\" on my Mac over 100 GB?","acceptedAnswer":{"@type":"Answer","text":"macOS puts everything outside Apple's named categories (Applications, Documents, Photos, Mail) into System Data. When it climbs past 100 GB, the top causes are usually a mix of APFS local Time Machine snapshots, large ~/Library/Caches or ~/Library/Application Support folders (including uninstalled app leftovers and Messages/Mail caches), Xcode simulators & DerivedData, Docker disk images or local AI models, pending macOS updates, or a bloated root-only /System/Library/Caches/com.apple.coresymbolicationd symbol cache on crash-heavy Macs."}},{"@type":"Question","name":"Is it safe to delete System Data on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Never delete system folders (/System, /Library/Caches, /private/var) blindly—that can break macOS. It is safe to remove verified user-space clutter inside your home folder (~/Downloads installers, non-running third-party folders inside ~/Library/Caches, leftovers from apps you already uninstalled, and rebuildable Xcode or package caches), especially when you move review items to the Trash first so you can put them back if needed."}},{"@type":"Question","name":"Why does System Data stay huge even after I empty the Trash?","acceptedAnswer":{"@type":"Answer","text":"Two common reasons: first, APFS local snapshots continue holding onto disk blocks for files you recently deleted until Time Machine completes a backup or macOS automatically thins snapshots as free space runs low; second, Storage Settings relies on Spotlight indexing and can take several minutes (or a restart) to recalculate categories accurately."}},{"@type":"Question","name":"How do I check if APFS snapshots or coresymbolicationd are behind my huge System Data?","acceptedAnswer":{"@type":"Answer","text":"Run two 100% read-only Terminal commands that need no sudo password: tmutil listlocalsnapshots / lists local Time Machine snapshots, and symbolscache status reports the size of the root-owned com.apple.coresymbolicationd cache. Neither command deletes anything."}},{"@type":"Question","name":"Can a Mac App Store disk cleaner remove APFS snapshots or /System/Library/Caches?","acceptedAnswer":{"@type":"Answer","text":"No. Every Mac App Store utility runs inside Apple's App Sandbox without root privileges, so it cannot touch APFS local snapshots, pending macOS updates, or /System/Library/Caches. Sandboxed tools like CleanBit focus on the user-space portion inside your home folder—where caches, leftovers, installers, Xcode/developer artifacts, and AI sessions live—and are transparent about leaving OS-managed storage to macOS."}},{"@type":"Question","name":"Does clearing System Data make my Mac faster?","acceptedAnswer":{"@type":"Answer","text":"Clearing caches or snapshots does not \"free RAM\" or boost CPU speed on a healthy Mac—in fact, apps may open slightly slower once while rebuilding caches. Where reclaiming System Data genuinely helps is when your startup SSD is critically full (under ~10–15% free space), because macOS needs breathing room for virtual memory swap files, app updates, and normal file operations."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/mac-system-data-huge-how-to-clear/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac Storage</div>
+            <h1>Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</h1>
+            <p class="article-lead">Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot &amp; coresymbolicationd limits, and real Mac numbers.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-06</span>
+              <span>·</span>
+              <span>12 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>macOS &quot;System Data&quot; is a catch-all bucket for everything that does not fit neatly into Applications, Documents, Photos, or Mail—combining user-space caches, app containers, and developer files inside <code>~/Library</code> with OS-managed APFS local snapshots, pending macOS updates, and protected system caches.</strong> You can safely reclaim the user-space portion right now using Finder and System Settings—or visually with a sandboxed Mac App Store tool like <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Try CleanBit on the Mac App Store</a> — unlimited free scan and first 2 cleans free) so you see what every item is before confirming. The OS-managed portion (APFS snapshots and protected <code>/System</code> caches) sits outside the App Sandbox and should be left to macOS or Apple&#39;s own built-in tools.</p>
+<p>When <strong>System Settings → General → Storage</strong> shows 80 GB, 150 GB, or 250+ GB of gray <strong>System Data</strong>, the biggest mistake people make is assuming one magic button or one <code>sudo rm -rf</code> command will fix it. Because System Data mixes safe-to-clear home-folder clutter with system-protected files, the fastest and safest approach is to separate <strong>what you can clear in Finder</strong> from <strong>what only macOS itself controls</strong>.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to see where your home-folder gigabytes went without deleting anything?</strong> Use our zero-install, 100% read-only <a href="/tools/disk-check/">Mac Disk Check audit script generator</a> (includes <code>du</code>, <code>tmutil listlocalsnapshots /</code>, and <code>symbolscache status</code>—zero delete commands), or run a free <strong>Smart Scan</strong> and <strong>Space Analysis</strong> in <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<h2 id="what-actually-lives-inside-macos-system-data">What Actually Lives Inside macOS &quot;System Data&quot;?<a class="heading-anchor" href="#what-actually-lives-inside-macos-system-data" aria-label="Link to section">#</a></h2>
+<p>Apple does not show a breakdown inside the <strong>System Data</strong> bar, which is why it feels like a black box. In practice, almost every &quot;huge System Data&quot; Mac falls into three distinct layers:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Layer</th><th style="text-align:left">Common Culprits</th><th style="text-align:left">Where It Lives</th><th style="text-align:left">Safe to Clear?</th><th style="text-align:left">Can Sandboxed App Store Tools Clean It?</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Everyday user-space clutter</strong></td><td style="text-align:left">App &amp; browser caches, uninstalled app leftovers, app logs, Mail/Messages attachments, old <code>.dmg</code>/<code>.pkg</code> installers</td><td style="text-align:left"><code>~/Library/Caches</code>, <code>~/Library/Application Support</code>, <code>~/Library/Containers</code>, <code>~/Library/Logs</code>, <code>~/Downloads</code></td><td style="text-align:left"><strong>Yes</strong> (quit running apps first; verify before deleting app data)</td><td style="text-align:left"><strong>Yes</strong> (inside user-authorized folders; Trash/Safari/other containers with optional Full Disk Access)</td></tr><tr><td style="text-align:left"><strong>Developer &amp; AI coding clutter</strong></td><td style="text-align:left">Xcode <code>DerivedData</code>, old <code>iOS DeviceSupport</code>, <code>CoreSimulator/Devices</code>, <code>npm</code>/<code>uv</code>/<code>Homebrew</code> caches, <code>node_modules</code>, Claude Code / Codex sessions, Docker <code>Docker.raw</code>, local LLM weights</td><td style="text-align:left"><code>~/Library/Developer</code>, <code>~/.npm</code>, <code>~/Library/Caches/uv</code>, <code>~/.claude</code>, <code>~/.codex</code>, project folders, <code>~/.cache/huggingface</code></td><td style="text-align:left"><strong>Mostly yes</strong> (use native CLI for Docker &amp; <code>pnpm</code> store; keep local AI models unless you intend to re-download them)</td><td style="text-align:left"><strong>Yes for caches, artifacts &amp; sessions</strong> (CleanBit lists local AI models, <code>pnpm</code> store &amp; Docker disk images as <strong>Info Only</strong>)</td></tr><tr><td style="text-align:left"><strong>macOS system-managed &amp; root-only files</strong></td><td style="text-align:left"><strong>APFS local Time Machine snapshots</strong>, pending macOS software updates, <code>/private/tmp</code>, root-owned <code>/System/Library/Caches/com.apple.coresymbolicationd/data</code>, iCloud Drive cached downloads</td><td style="text-align:left">Outside your home folder (APFS volume metadata, <code>/System/Library/Caches</code>, <code>/Library/Caches</code>)</td><td style="text-align:left"><strong>Do not <code>rm -rf</code></strong> — let macOS reclaim snapshots, finish updates/reboot, use Finder &quot;Remove Download&quot; for iCloud, or Apple&#39;s <code>symbolscache</code> tool</td><td style="text-align:left"><strong>No</strong> — strictly outside Apple&#39;s App Sandbox (no sandboxed Mac App Store app can or should claim to delete these)</td></tr></tbody></table></div>
+<h2 id="real-numbers-from-one-developer-mac">Real Numbers from One Developer Mac<a class="heading-anchor" href="#real-numbers-from-one-developer-mac" aria-label="Link to section">#</a></h2>
+<p>To show how quickly user-space files inflate what people perceive as &quot;System Data&quot; or &quot;Other&quot; storage, here is what we measured on <strong>one developer Mac</strong> (read-only engine scan plus separate <code>du</code> totals):</p>
+<ul><li><strong>CleanBit read-only Smart Scan engine</strong> discovered <strong>152.45 GB</strong> across built-in rules and marked <strong>108.91 GB</strong> as safely cleanable in 7.9 seconds:</li><li><strong>Everyday caches:</strong> <strong>5.88 GB</strong> of user App Caches (<code>~/Library/Caches</code>) + <strong>4.79 GB</strong> of Chrome Disk Cache</li><li><strong>Xcode &amp; iOS Simulators:</strong> <strong>25.86 GB</strong> of <code>DerivedData</code>, <strong>33.19 GB</strong> of old <code>iOS DeviceSupport</code> (<strong>18.86 GB</strong> cleanable while keeping the 2 newest), <strong>32.07 GB</strong> of shut-down Simulator caches, and <strong>3.85 GB</strong> of SwiftUI Preview data</li><li><strong>Package managers:</strong> <strong>10.58 GB</strong> of <code>uv</code> cache, <strong>4.32 GB</strong> of <code>npm</code> cache, <strong>611.2 MB</strong> of Bun cache, <strong>456.3 MB</strong> of Homebrew downloads, and <strong>7.69 GB</strong> of <code>pnpm</code> store (listed as Info Only—clean with <code>pnpm store prune</code>)</li><li><strong>AI coding tools &amp; models:</strong> <strong>1.03 GB</strong> of old Claude Code versions (<strong>667 MB</strong> cleanable) + <strong>19.05 GB</strong> of Hugging Face models (listed as Info Only, never deleted)</li><li><strong>Separate <code>du</code> totals on the same Mac</strong> (total directory size, not blind-delete totals): <strong>67.4 GB</strong> across 307 <code>node_modules</code> folders, <strong>49.5 GB</strong> in <code>CoreSimulator/Devices</code>, <strong>4.8 GB</strong> in <code>~/.codex</code>, <strong>4.5 GB</strong> in VS Code Application Support, and <strong>1.7 GB</strong> in <code>~/.claude</code>.</li></ul>
+<p>Even if you are not a developer, everyday caches, browser profiles, uninstalled app folders in <code>~/Library/Application Support</code>, and forgotten Messages/Mail attachments routinely add up to 20–60 GB on their own.</p>
+<h2 id="part-1-clear-system-data-without-terminal-finder-system-settings">Part 1: Clear System Data Without Terminal (Finder &amp; System Settings)<a class="heading-anchor" href="#part-1-clear-system-data-without-terminal-finder-system-settings" aria-label="Link to section">#</a></h2>
+<p>If you prefer not to open Terminal, work through these five graphical steps in order. Nothing here requires administrator passwords or risky system edits.</p>
+<h3 id="step-1-wait-for-storage-settings-to-finish-calculating-and-check-apples-built-in-categories">Step 1: Wait for Storage Settings to finish calculating and check Apple&#39;s built-in categories<a class="heading-anchor" href="#step-1-wait-for-storage-settings-to-finish-calculating-and-check-apples-built-in-categories" aria-label="Link to section">#</a></h3>
+<ol><li>Open <strong>System Settings → General → Storage</strong> and wait 2–3 minutes—macOS often dumps uncategorized space into <strong>System Data</strong> temporarily while Spotlight finishes indexing.</li><li>Click the info (<code>i</code>) icon beside <strong>Documents</strong> to sort large files and old downloads by size.</li><li>Click the info (<code>i</code>) icon beside <strong>Messages</strong> and <strong>Mail</strong> to remove huge video attachments you no longer need.</li><li>Enable <strong>Empty Trash Automatically</strong> (after 30 days), and manually empty your <strong>Trash</strong> now if it is holding old files.</li></ol>
+<h3 id="step-2-remove-old-installers-from-downloads">Step 2: Remove old installers from Downloads<a class="heading-anchor" href="#step-2-remove-old-installers-from-downloads" aria-label="Link to section">#</a></h3>
+<p>Software installers you already ran (<code>.dmg</code>, <code>.pkg</code>, <code>.iso</code>, <code>.xip</code>) often sit in <code>~/Downloads</code> at 500 MB–10 GB apiece:</p>
+<ol><li>Open <strong>Finder → Downloads</strong> and press <code>Command + 2</code> (List view).</li><li>Sort by <strong>Size</strong> or search <code>.dmg</code> / <code>.pkg</code> inside Downloads.</li><li>Move unneeded installers to the <strong>Trash</strong> (<code>Command + Delete</code>), then empty the Trash.</li></ol>
+<h3 id="step-3-safely-inspect-librarycaches-and-libraryapplication-support-in-finder">Step 3: Safely inspect <code>~/Library/Caches</code> and <code>~/Library/Application Support</code> in Finder<a class="heading-anchor" href="#step-3-safely-inspect-librarycaches-and-libraryapplication-support-in-finder" aria-label="Link to section">#</a></h3>
+<ol><li>Quit all open apps first (<code>Command + Q</code>) so no app is actively writing to its cache.</li><li>In <strong>Finder</strong>, press <code>Shift + Command + G</code> (Go to Folder), type <code>~/Library/Caches</code>, and press <strong>Return</strong>.</li><li>Switch to List view (<code>Command + 2</code>), press <code>Command + J</code>, and check <strong>Calculate all sizes</strong>.</li><li>Sort by <strong>Size</strong> and select only large third-party app cache folders whose apps are <strong>not running</strong>—skip <code>com.apple.*</code> folders, password managers, cloud sync apps, and anything you do not recognize. Press <code>Command + Delete</code> to move them to the <strong>Trash</strong> (so you can right-click → <strong>Put Back</strong> if anything looks wrong), then relaunch apps before emptying the Trash. See our dedicated guide on <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a> for exact folder rules.</li><li>Repeat <code>Shift + Command + G</code> for <code>~/Library/Application Support</code> <strong>only to spot huge folders belonging to apps you already uninstalled</strong> (for example, old video editors, games, or Adobe/Steam leftovers). Do not delete folders belonging to apps you still use.</li></ol>
+<h3 id="step-4-offload-local-icloud-drive-downloads-without-deleting-from-icloud">Step 4: Offload local iCloud Drive downloads (without deleting from iCloud)<a class="heading-anchor" href="#step-4-offload-local-icloud-drive-downloads-without-deleting-from-icloud" aria-label="Link to section">#</a></h3>
+<p>If you use <strong>iCloud Drive</strong> and see local storage shrinking even though files are &quot;in the cloud,&quot; open <strong>Finder → iCloud Drive</strong>, find large folders you do not need offline, right-click, and choose <strong>Remove Download</strong> (never <em>Move to Trash</em>, which deletes the file everywhere).</p>
+<h3 id="step-5-finish-pending-macos-updates-plug-in-time-machine-and-restart">Step 5: Finish pending macOS updates, plug in Time Machine, and restart<a class="heading-anchor" href="#step-5-finish-pending-macos-updates-plug-in-time-machine-and-restart" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Pending macOS updates</strong> can hold 10–20 GB inside System Data until you install the update and restart.</li><li>If you use <strong>Time Machine</strong>, plug in your backup drive and let a backup finish so macOS can flush queued <strong>APFS local snapshots</strong>.</li><li><strong>Restart your Mac</strong> afterward—macOS clears <code>/private/tmp</code> and temporary swap files on reboot.</li></ul>
+<h2 id="part-2-read-only-terminal-audit-for-hidden-culprits-snapshots-coresymbolicationd-and-dev-bloat">Part 2: Read-Only Terminal Audit for Hidden Culprits (Snapshots, <code>coresymbolicationd</code>, and Dev Bloat)<a class="heading-anchor" href="#part-2-read-only-terminal-audit-for-hidden-culprits-snapshots-coresymbolicationd-and-dev-bloat" aria-label="Link to section">#</a></h2>
+<p>If System Data is still unexpectedly massive after Part 1—especially if Finder totals and Storage Settings disagree by 50–200 GB—run these <strong>100% read-only</strong> commands in Terminal. None of them delete or modify anything.</p>
+<h3 id="1-check-apfs-local-time-machine-snapshots">1. Check APFS local Time Machine snapshots<a class="heading-anchor" href="#1-check-apfs-local-time-machine-snapshots" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># List local APFS snapshots (read-only)
+tmutil listlocalsnapshots /</code></pre></div>
+<p>If you see dozens of <code>com.apple.TimeMachine.*</code> snapshots, they often account for huge System Data totals right after you deleted large files (because the snapshot still references the deleted blocks). macOS automatically purges local snapshots when free disk space drops, or you can ask macOS to thin them gently:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Optional: ask macOS to reclaim up to 20 GB of local snapshots safely
+tmutil thinlocalsnapshots / 20000000000 1</code></pre></div>
+<h3 id="2-check-the-root-only-coresymbolicationd-cache-blind-spot-no-sudo-needed">2. Check the root-only <code>coresymbolicationd</code> cache blind spot (no <code>sudo</code> needed)<a class="heading-anchor" href="#2-check-the-root-only-coresymbolicationd-cache-blind-spot-no-sudo-needed" aria-label="Link to section">#</a></h3>
+<p>On developer and testing Macs, repeated app crashes or Swift/Xcode exit tests can silently balloon <code>/System/Library/Caches/com.apple.coresymbolicationd/data</code> to <strong>100–200+ GB</strong>. Because that directory is owned by <code>root</code>, normal user <code>du</code> commands and sandboxed apps cannot see inside it—making hundreds of gigabytes vanish into <strong>System Data</strong> with no visible folder in your home directory.</p>
+<p>You can check its size <strong>without</strong> <code>sudo</code> using Apple&#39;s built-in <code>symbolscache</code> utility:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Read-only check of macOS coresymbolicationd symbol cache (no root required)
+symbolscache status</code></pre></div>
+<p>If <code>symbolscache status</code> reports a normal size (a few hundred MB), leave it alone. Only if it reports tens or hundreds of gigabytes of bloated crash symbols should you clear it with Apple&#39;s built-in command (<code>sudo symbolscache delete</code>) and reboot.</p>
+<h3 id="3-find-the-largest-folders-inside-your-library-read-only">3. Find the largest folders inside your <code>~/Library</code> (read-only)<a class="heading-anchor" href="#3-find-the-largest-folders-inside-your-library-read-only" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Top 15 largest folders inside your user Library (read-only)
+du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -15</code></pre></div>
+<p>If <code>~/Library/Developer</code>, <code>~/Library/Caches</code>, or <code>~/Library/Containers</code> dominates the output, follow our targeted guides for <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Xcode <code>DerivedData</code></a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/"><code>iOS DeviceSupport</code> and Simulators</a>, <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">old <code>node_modules</code> folders</a>, <a href="/guides/claude-code-worktrees-disk-space-mac/">leftover Claude Code git worktrees</a>, or <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor, and Codex storage</a>.</p>
+<h2 id="part-3-inspecting-and-cleaning-the-user-space-portion-visually-with-cleanbit">Part 3: Inspecting and Cleaning the User-Space Portion Visually with CleanBit<a class="heading-anchor" href="#part-3-inspecting-and-cleaning-the-user-space-portion-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.1, macOS 15+, 9 languages), a native SwiftUI disk cleaner distributed exclusively on the <strong>Mac App Store</strong> inside Apple&#39;s <strong>App Sandbox</strong>—no root password, no persistent background helper daemon, and Full Disk Access strictly optional.</p>
+<p>Instead of lumping files into an opaque &quot;System Junk&quot; number, CleanBit lets you tackle the user-space portion of System Data in three transparent steps:</p>
+<ol><li><strong>Run a free Smart Scan:</strong> Every category is grouped into <strong>Recommended</strong> (rebuilds automatically—user app caches with running apps locked, browser caches without touching cookies/passwords, Xcode <code>DerivedData</code>, old <code>iOS DeviceSupport</code>, shut-down simulator caches, 12+ package manager caches, old Claude Code versions), <strong>Review</strong> (never pre-selected; <strong>always moved to the Trash</strong>—old <code>.dmg</code>/<code>.pkg</code> installers, uninstalled app leftovers, Git-aware <code>node_modules</code>/<code>target</code>/<code>.build</code>/<code>.venv</code>, and date-filtered Claude Code/Codex sessions), and <strong>Info Only</strong> (local AI models, hard-linked <code>pnpm</code> store, Docker disk images—shown for visibility, never deletable).</li><li><strong>Drill down in Space Analysis:</strong> Use CleanBit&#39;s tree-view <strong>Space Analysis</strong> (plus <strong>Large Files</strong> and byte-identical <strong>Duplicates</strong>) to visually locate multi-gigabyte folders inside your home directory without typing a single Terminal command.</li><li><strong>Verify on the Confirmation Sheet:</strong> Before removing anything, CleanBit splits how much moves to the <strong>Trash</strong> versus what is <strong>permanently deleted</strong>, and re-verifies paths, file identities, and running-app locks immediately before cleanup.</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-space.webp" alt="CleanBit Space Analysis tree view showing largest folders inside the home directory" loading="lazy" decoding="async" /><figcaption>CleanBit Space Analysis drills down folder by folder inside your home directory so you can spot oversized user-space data visually.</figcaption></figure>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit confirmation sheet separating Trash items from permanent deletions before cleanup" loading="lazy" decoding="async" /><figcaption>Every Review item, build folder, AI session, and uninstalled app moves to the Trash—and CleanBit shows the exact split before you confirm.</figcaption></figure>
+<p><strong>Pricing:</strong> Unlimited Smart Scan, Space Analysis, Large Files, and Duplicate inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store with no account required. Continued unlimited cleaning is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 lifetime</strong> (one-time purchase).</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest Sandbox Boundaries — What CleanBit Cannot Clean:</strong> Because CleanBit stays inside Apple&#39;s App Sandbox without root privileges, it <strong>cannot and does not</strong> delete <strong>APFS local Time Machine snapshots</strong>, pending macOS software updates, <code>/System/Library/Caches</code> (including <code>com.apple.coresymbolicationd</code>), <code>/Library/Caches</code>, <code>/private/tmp</code>, or iCloud Drive synced files. CleanBit is strictly a local disk space cleaner and makes no memory, performance, or security-scanning claims.</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<h2 id="related-guides-comparisons">Related Guides &amp; Comparisons<a class="heading-anchor" href="#related-guides-comparisons" aria-label="Link to section">#</a></h2>
+<ul><li>Need to pick a tool across free, open-source, or App Store options? Compare them in <a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a>, <a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a>, <a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives for Mac (2026)</a>, <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a>, and <a href="/guides/best-developer-disk-cleaners-mac/">Best Developer Disk Cleaners for Mac (CLI &amp; GUI)</a>.</li><li>Want to audit your drive from Terminal right now with zero installs? Generate a custom read-only script with the <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li></ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="why-is-system-data-on-my-mac-over-100-gb">Why is &quot;System Data&quot; on my Mac over 100 GB?<a class="heading-anchor" href="#why-is-system-data-on-my-mac-over-100-gb" aria-label="Link to section">#</a></h3>
+<p>macOS puts everything outside Apple&#39;s named categories (Applications, Documents, Photos, Mail) into <strong>System Data</strong>. When it climbs past 100 GB, the top causes are usually a mix of <strong>APFS local Time Machine snapshots</strong>, large <code>~/Library/Caches</code> or <code>~/Library/Application Support</code> folders (including uninstalled app leftovers and Messages/Mail caches), <strong>Xcode simulators &amp; <code>DerivedData</code></strong>, Docker disk images or local AI models, pending macOS updates, or a bloated root-only <code>/System/Library/Caches/com.apple.coresymbolicationd</code> symbol cache on crash-heavy Macs.</p>
+<h3 id="is-it-safe-to-delete-system-data-on-a-mac">Is it safe to delete System Data on a Mac?<a class="heading-anchor" href="#is-it-safe-to-delete-system-data-on-a-mac" aria-label="Link to section">#</a></h3>
+<p>Never delete system folders (<code>/System</code>, <code>/Library/Caches</code>, <code>/private/var</code>) blindly—that can break macOS. It <strong>is</strong> safe to remove verified user-space clutter inside your home folder (<code>~/Downloads</code> installers, non-running third-party folders inside <code>~/Library/Caches</code>, leftovers from apps you already uninstalled, and rebuildable Xcode or package caches), especially when you move review items to the Trash first so you can put them back if needed.</p>
+<h3 id="why-does-system-data-stay-huge-even-after-i-empty-the-trash">Why does System Data stay huge even after I empty the Trash?<a class="heading-anchor" href="#why-does-system-data-stay-huge-even-after-i-empty-the-trash" aria-label="Link to section">#</a></h3>
+<p>Two common reasons: first, <strong>APFS local snapshots</strong> continue holding onto disk blocks for files you recently deleted until Time Machine completes a backup or macOS automatically thins snapshots as free space runs low; second, <strong>Storage Settings</strong> relies on Spotlight indexing and can take several minutes (or a restart) to recalculate categories accurately.</p>
+<h3 id="how-do-i-check-if-apfs-snapshots-or-coresymbolicationd-are-behind-my-huge-system-data">How do I check if APFS snapshots or <code>coresymbolicationd</code> are behind my huge System Data?<a class="heading-anchor" href="#how-do-i-check-if-apfs-snapshots-or-coresymbolicationd-are-behind-my-huge-system-data" aria-label="Link to section">#</a></h3>
+<p>Run two 100% read-only Terminal commands that need no <code>sudo</code> password: <code>tmutil listlocalsnapshots /</code> lists local Time Machine snapshots, and <code>symbolscache status</code> reports the size of the root-owned <code>com.apple.coresymbolicationd</code> cache. Neither command deletes anything.</p>
+<h3 id="can-a-mac-app-store-disk-cleaner-remove-apfs-snapshots-or-systemlibrarycaches">Can a Mac App Store disk cleaner remove APFS snapshots or <code>/System/Library/Caches</code>?<a class="heading-anchor" href="#can-a-mac-app-store-disk-cleaner-remove-apfs-snapshots-or-systemlibrarycaches" aria-label="Link to section">#</a></h3>
+<p>No. Every Mac App Store utility runs inside Apple&#39;s <strong>App Sandbox</strong> without root privileges, so it cannot touch APFS local snapshots, pending macOS updates, or <code>/System/Library/Caches</code>. Sandboxed tools like <strong>CleanBit</strong> focus on the user-space portion inside your home folder—where caches, leftovers, installers, Xcode/developer artifacts, and AI sessions live—and are transparent about leaving OS-managed storage to macOS.</p>
+<h3 id="does-clearing-system-data-make-my-mac-faster">Does clearing System Data make my Mac faster?<a class="heading-anchor" href="#does-clearing-system-data-make-my-mac-faster" aria-label="Link to section">#</a></h3>
+<p>Clearing caches or snapshots does not &quot;free RAM&quot; or boost CPU speed on a healthy Mac—in fact, apps may open slightly slower once while rebuilding caches. Where reclaiming System Data genuinely helps is when your startup SSD is critically full (under ~10–15% free space), because macOS needs breathing room for virtual memory swap files, app updates, and normal file operations.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/is-it-safe-to-delete-library-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">
+                <div>
+                  <div class="guide-meta"><span>Buying Guides</span><span>·</span><span>14 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026): Visual Maps, Tree Views &amp; Sandboxed Options</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/best-free-mac-cleaners/">
+                <div>
+                  <div class="guide-meta"><span>Buying Guides</span><span>·</span><span>19 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Best Free Mac Cleaners (2026): Built-In Tools, Open-Source Utilities &amp; Free-to-Try App Store Options</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#what-actually-lives-inside-macos-system-data">What Actually Lives Inside macOS &quot;System Data&quot;?</a></li><li class="toc-h2"><a href="#real-numbers-from-one-developer-mac">Real Numbers from One Developer Mac</a></li><li class="toc-h2"><a href="#part-1-clear-system-data-without-terminal-finder-system-settings">Part 1: Clear System Data Without Terminal (Finder &amp; System Settings)</a></li><li class="toc-h3"><a href="#step-1-wait-for-storage-settings-to-finish-calculating-and-check-apples-built-in-categories">Step 1: Wait for Storage Settings to finish calculating and check Apple&#39;s built-in categories</a></li><li class="toc-h3"><a href="#step-2-remove-old-installers-from-downloads">Step 2: Remove old installers from Downloads</a></li><li class="toc-h3"><a href="#step-3-safely-inspect-librarycaches-and-libraryapplication-support-in-finder">Step 3: Safely inspect ~/Library/Caches and ~/Library/Application Support in Finder</a></li><li class="toc-h3"><a href="#step-4-offload-local-icloud-drive-downloads-without-deleting-from-icloud">Step 4: Offload local iCloud Drive downloads (without deleting from iCloud)</a></li><li class="toc-h3"><a href="#step-5-finish-pending-macos-updates-plug-in-time-machine-and-restart">Step 5: Finish pending macOS updates, plug in Time Machine, and restart</a></li><li class="toc-h2"><a href="#part-2-read-only-terminal-audit-for-hidden-culprits-snapshots-coresymbolicationd-and-dev-bloat">Part 2: Read-Only Terminal Audit for Hidden Culprits (Snapshots, coresymbolicationd, and Dev Bloat)</a></li><li class="toc-h3"><a href="#1-check-apfs-local-time-machine-snapshots">1. Check APFS local Time Machine snapshots</a></li><li class="toc-h3"><a href="#2-check-the-root-only-coresymbolicationd-cache-blind-spot-no-sudo-needed">2. Check the root-only coresymbolicationd cache blind spot (no sudo needed)</a></li><li class="toc-h3"><a href="#3-find-the-largest-folders-inside-your-library-read-only">3. Find the largest folders inside your ~/Library (read-only)</a></li><li class="toc-h2"><a href="#part-3-inspecting-and-cleaning-the-user-space-portion-visually-with-cleanbit">Part 3: Inspecting and Cleaning the User-Space Portion Visually with CleanBit</a></li><li class="toc-h2"><a href="#related-guides-comparisons">Related Guides &amp; Comparisons</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#why-is-system-data-on-my-mac-over-100-gb">Why is &quot;System Data&quot; on my Mac over 100 GB?</a></li><li class="toc-h3"><a href="#is-it-safe-to-delete-system-data-on-a-mac">Is it safe to delete System Data on a Mac?</a></li><li class="toc-h3"><a href="#why-does-system-data-stay-huge-even-after-i-empty-the-trash">Why does System Data stay huge even after I empty the Trash?</a></li><li class="toc-h3"><a href="#how-do-i-check-if-apfs-snapshots-or-coresymbolicationd-are-behind-my-huge-system-data">How do I check if APFS snapshots or coresymbolicationd are behind my huge System Data?</a></li><li class="toc-h3"><a href="#can-a-mac-app-store-disk-cleaner-remove-apfs-snapshots-or-systemlibrarycaches">Can a Mac App Store disk cleaner remove APFS snapshots or /System/Library/Caches?</a></li><li class="toc-h3"><a href="#does-clearing-system-data-make-my-mac-faster">Does clearing System Data make my Mac faster?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>

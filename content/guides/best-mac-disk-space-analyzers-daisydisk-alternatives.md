@@ -4,7 +4,7 @@ description: Compare top Mac disk space analyzers and DaisyDisk alternatives in 
 target_query: mac disk space analyzer
 category: Buying Guides
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 image: /assets/screens/en-space.webp
 competitor_list: true
 ai_disclosure: Written by the CleanBit developer with AI assistance. All versions, pricing, distribution channels, and feature boundaries below were verified from official developer websites, Homebrew, and the US Mac App Store on 2026-12-04.
@@ -135,7 +135,7 @@ And if you are comparing broader cleanup tools beyond disk analyzers, see our co
 - [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/)
 - [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/)
 - [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/)
-- Deep dives on specific folders: [Is `~/Library/Caches` safe to delete?](/guides/is-it-safe-to-delete-library-caches-mac/), [Is Xcode `DerivedData` safe to delete?](/guides/is-xcode-deriveddata-safe-to-delete/), and [Finding old `node_modules` on a Mac](/guides/how-to-find-and-delete-old-node-modules-on-mac/).
+- Deep dives on specific folders: [Mac "System Data" Is Huge: What It Is & How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/), [Is `~/Library/Caches` safe to delete?](/guides/is-it-safe-to-delete-library-caches-mac/), [Is Xcode `DerivedData` safe to delete?](/guides/is-xcode-deriveddata-safe-to-delete/), and [Finding old `node_modules` on a Mac](/guides/how-to-find-and-delete-old-node-modules-on-mac/).
 
 ## Frequently Asked Questions
 

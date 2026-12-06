@@ -29,6 +29,7 @@ CleanBit is a native SwiftUI disk space cleaner built for macOS 15+ and distribu
 
 Practical Mac storage guides with manual Terminal and Finder steps:
 
+- [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/)
 - [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026): Visual Maps, Tree Views & Sandboxed Options](https://getcleanbit.app/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/)
 - [Best Free Mac Cleaners (2026): Built-In Tools, Open-Source Utilities & Free-to-Try App Store Options](https://getcleanbit.app/guides/best-free-mac-cleaners/)
 - [Best CleanMyMac Alternatives for Mac (2026): Sandboxed, One-Time Purchase & Open-Source Options](https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/)

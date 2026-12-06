@@ -4,7 +4,7 @@ description: Compare the best CLI and GUI developer disk cleaners for Mac (2026)
 target_query: developer disk cleaner mac
 category: Buying Guides
 date: 2026-11-26
-updated: 2026-12-04
+updated: 2026-12-06
 image: /assets/screens/en-artifacts.webp
 competitor_list: true
 ai_disclosure: Written by the CleanBit developer with AI assistance. Tool versions, licenses, and Mac App Store details were verified from public GitHub repositories and US Mac App Store listings on 2026-11-26.
@@ -158,7 +158,7 @@ Most Mac developers get the best results—and fewest broken builds—by combini
 1. **Check the big-picture footprint first (read-only):** Run the [Mac Disk Check audit script](/tools/disk-check/) or a free CleanBit Smart Scan to see whether your space went to Xcode, `node_modules` / worktrees, package caches, Docker, or local AI models.
 2. **Reclaim daemon-managed & hard-linked storage with first-party CLIs:** Run `docker system df` → `docker system prune`, `xcrun simctl delete unavailable`, and `pnpm store prune` so Docker, CoreSimulator, and `pnpm` maintain their own internal indexes.
 3. **Clean build artifacts and AI sessions with Trash recovery:** Remove old `node_modules`, `target/`, `.build/`, and stale Claude Code / Codex transcripts (see our [Claude Code, Cursor, and Codex storage guide](/guides/claude-code-cursor-codex-disk-space-mac/)) through CleanBit's Review tier (moved to Trash, skipping Git-tracked files) or carefully via `npkill` / `kondo` after checking `git status`.
-4. **Leave system-managed storage to macOS:** Never run blind `sudo rm -rf` on `/System/Library/Caches`, `/Library/Caches`, or APFS local snapshots—and check our guide on [whether `~/Library/Caches` is safe to delete](/guides/is-it-safe-to-delete-library-caches-mac/) before clearing user caches manually.
+4. **Leave system-managed storage to macOS:** Never run blind `sudo rm -rf` on `/System/Library/Caches`, `/Library/Caches`, or APFS local snapshots—read our step-by-step [Mac "System Data" Is Huge guide](/guides/mac-system-data-huge-how-to-clear/) (including `tmutil listlocalsnapshots /` and `symbolscache status`) and our guide on [whether `~/Library/Caches` is safe to delete](/guides/is-it-safe-to-delete-library-caches-mac/) before clearing caches manually.
 
 ## Frequently Asked Questions
 
