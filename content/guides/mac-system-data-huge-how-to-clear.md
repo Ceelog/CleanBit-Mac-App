@@ -4,7 +4,7 @@ description: Mac System Data taking 100+ GB? Learn what lives inside System Data
 target_query: how to clear system data on mac
 category: Mac Storage
 date: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 image: /assets/screens/en-space.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -141,6 +141,7 @@ Instead of lumping files into an opaque "System Junk" number, CleanBit lets you 
 
 - Need to pick a tool across free, open-source, or App Store options? Compare them in [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/), [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/), [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/), [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/), and [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/).
 - Want to audit your drive from Terminal right now with zero installs? Generate a custom read-only script with the [Mac Disk Check Audit Generator](/tools/disk-check/).
+- Looking for a German guide? Read [Mac Systemdaten bereinigen & Cache sicher leeren](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/).
 
 ## Frequently Asked Questions
 

@@ -37,6 +37,7 @@
 - [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/): 2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。
 
 ## German Guides
+- [Mac Systemdaten bereinigen & Cache sicher leeren (2026)](https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/): Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches & Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten & Sandbox-Grenzen.
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/): Vergleich von 7 Sandbox-Cleaner-Apps im Mac App Store (2026) – inklusive CleanMyMac-Alternative, Einmalkauf ohne Abo, Kostenlos-Optionen & ehrlicher Grenzen.
 
 ## Documentation & Legal

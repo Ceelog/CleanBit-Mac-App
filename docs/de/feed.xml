@@ -7,6 +7,13 @@
     <description>Praxisnahe Anleitungen zum sicheren Freigeben von Mac-Speicherplatz für Entwickler.</description>
     <language>de</language>
     <item>
+      <title>Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026)</title>
+      <link>https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches &amp; Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten &amp; Sandbox-Grenzen.</description>
+    </item>
+    <item>
       <title>Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox &amp; Einmalkauf im Vergleich</title>
       <link>https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/</link>
       <guid isPermaLink="true">https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/</guid>

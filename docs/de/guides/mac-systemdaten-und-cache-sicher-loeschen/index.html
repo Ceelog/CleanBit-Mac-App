@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026) — CleanBit</title>
+  <meta name="description" content="Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches &amp; Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten &amp; Sandbox-Grenzen." />
+  <link rel="canonical" href="https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (Deutsch)" href="https://getcleanbit.app/de/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026) — CleanBit" />
+  <meta property="og:description" content="Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches &amp; Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten &amp; Sandbox-Grenzen." />
+  <meta property="og:url" content="https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026) — CleanBit" />
+  <meta name="twitter:description" content="Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches &amp; Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten &amp; Sandbox-Grenzen." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac Systemdaten bereinigen & Cache sicher leeren (2026)","description":"Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches & Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten & Sandbox-Grenzen.","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"de","author":{"@type":"Organization","name":"CleanBit-Entwickler","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/","image":"https://getcleanbit.app/assets/screens/en-space.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/de/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/de/guides/"},{"@type":"ListItem","position":3,"name":"Mac Systemdaten bereinigen & Cache sicher leeren (2026)","item":"https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum sind die „Systemdaten“ auf meinem Mac über 100 GB groß?","acceptedAnswer":{"@type":"Answer","text":"macOS bündelt alle Daten außerhalb von Programmen, Dokumenten, Fotos und Mail unter Systemdaten. Klettert der Balken über 100 GB, stecken meist mehrere Faktoren dahinter: lokale APFS-Time-Machine-Snapshots, große Ordner in ~/Library/Caches oder ~/Library/Application Support (inklusive Reste entfernter Apps und Mail-/Nachrichten-Anhänge), Xcode-Simulatoren und DerivedData, Docker-Images oder lokale KI-Modelle, wartende macOS-Updates sowie auf absturzreichen Entwickler-Macs ein aufgeblähter com.apple.coresymbolicationd-Symbol-Cache."}},{"@type":"Question","name":"Ist es sicher, ~/Library/Caches auf dem Mac zu leeren?","acceptedAnswer":{"@type":"Answer","text":"Ja – solange Sie nicht den Ordner ~/Library/Caches selbst löschen und vorher alle betroffenen Apps per Command + Q beenden. Wählen Sie nur bekannte Drittanbieter-Unterordner aus, überspringen Sie com.apple.*-Ordner, Passwortmanager und Cloud-Sync-Apps, und verschieben Sie die Ordner zuerst in den Papierkorb. Die Systemordner /Library/Caches und /System/Library/Caches sollten Sie gar nicht antasten."}},{"@type":"Question","name":"Warum bleiben die Systemdaten riesig, obwohl ich den Papierkorb geleert habe?","acceptedAnswer":{"@type":"Answer","text":"Häufig gibt es zwei Gründe: Erstens halten lokale APFS-Snapshots noch Speicherblöcke kürzlich gelöschter Dateien fest, bis Time Machine ein Backup abschließt oder macOS die Snapshots bei Platzmangel automatisch ausdünnt. Zweitens stützt sich die Anzeige unter Systemeinstellungen → Speicher auf den Spotlight-Index und braucht oft mehrere Minuten oder einen Neustart, um sich zu aktualisieren."}},{"@type":"Question","name":"Wie erkenne ich, ob APFS-Snapshots oder coresymbolicationd schuld sind?","acceptedAnswer":{"@type":"Answer","text":"Führen Sie im Terminal zwei rein schreibgeschützte Befehle ohne sudo aus: tmutil listlocalsnapshots / listet lokale Time-Machine-Snapshots auf, und symbolscache status zeigt die Größe des Root-geschützten com.apple.coresymbolicationd-Caches an. Beide Befehle verändern keine Dateien."}},{"@type":"Question","name":"Werden beim Cache-Leeren Passwörter, Lesezeichen oder persönliche Dateien gelöscht?","acceptedAnswer":{"@type":"Answer","text":"Nein, sofern Sie ausschließlich echte Cache-Verzeichnisse (~/Library/Caches und Web-Caches im Browser) bereinigen. Passwörter liegen im macOS-Schlüsselbund oder im geschützten Browser-Profil, Lesezeichen und Verlauf in ~/Library/Application Support bzw. ~/Library/Safari, und Dokumente in Ihren Benutzerordnern. Löschen Sie keine Cookies oder Application Support-Ordner noch genutzter Apps, wenn Sie angemeldet bleiben möchten."}},{"@type":"Question","name":"Wird mein Mac durch das Löschen von Systemdaten oder Caches schneller?","acceptedAnswer":{"@type":"Answer","text":"Auf einem Mac mit ausreichend freiem Speicher macht Cache-Leeren den Rechner nicht schneller und gibt keinen Arbeitsspeicher (RAM) frei – im Gegenteil öffnen Apps beim nächsten Mal kurz etwas langsamer, weil sie ihre Caches neu anlegen. Spürbar hilft das Freigeben von Speicherplatz vor allem dann, wenn die Start-SSD kritisch voll ist (unter etwa 10–15 % freier Kapazität), da macOS genügend Platz für Auslagerungsdateien, Updates und normale Dateivorgänge benötigt."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/de/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/de/#features">Funktionen</a>
+        <a href="/de/#safety">Sicherheit</a>
+        <a href="/de/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Speicher-Check</a>
+        <a href="/de/#pricing">Preise</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/" hreflang="en">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/mac-systemdaten-und-cache-sicher-loeschen/" hreflang="de" class="is-current" aria-current="page">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/de/">CleanBit</a>
+        <span>/</span>
+        <a href="/de/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac-Speicher</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac-Speicher</div>
+            <h1>Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026)</h1>
+            <p class="article-lead">Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches &amp; Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten &amp; Sandbox-Grenzen.</p>
+            <div class="article-meta">
+              <span>CleanBit-Entwickler</span>
+              <span>·</span>
+              <span>Aktualisiert 2026-12-07</span>
+              <span>·</span>
+              <span>12 Min. Lesezeit</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>Die macOS-Kategorie „Systemdaten“ sammelt alles, was Apple nicht eindeutig unter Programme, Dokumente, Fotos oder Mail einordnet – eine Mischung aus Benutzer-Caches, App-Resten und Entwicklerdateien in <code>~/Library</code> einerseits sowie von macOS verwalteten lokalen APFS-Snapshots, wartenden Systemupdates und geschützten System-Caches andererseits.</strong> Den Benutzer-Anteil (einschließlich <code>~/Library/Caches</code>, alter Installer und Entwickler-Ballast) können Sie sofort sicher über den Finder und die Systemeinstellungen verkleinern – oder visuell mit einer Sandbox-App aus dem Mac App Store wie <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit im Mac App Store laden</a> – unbegrenztes Scannen und erste 2 Bereinigungen kostenlos), die vor dem Löschen jeden Eintrag erklärt. Den systemverwalteten Anteil (APFS-Snapshots und <code>/System/Library/Caches</code>) darf keine App-Store-Sandbox-App antasten – hier helfen macOS selbst und Apples eingebaute Bordmittel.</p>
+<p>Wenn unter <strong>Systemeinstellungen → Allgemein → Speicher</strong> plötzlich 80 GB, 150 GB oder über 250 GB graue <strong>Systemdaten</strong> auftauchen, liegt der häufigste Fehler darin, blind den gesamten Ordner <code>~/Library/Caches</code> oder Systemverzeichnisse zu löschen. Sicherer und deutlich effektiver ist es, <strong>bereinigbare Benutzerdaten im eigenen Home-Ordner</strong> sauber von <strong>macOS-verwaltetem Systemspeicher</strong> zu trennen.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Erst nachsehen, nichts blind löschen:</strong> Möchten Sie ohne Installation prüfen, wohin Ihr Speicher geflossen ist? Unser kostenloser, zu 100 % schreibgeschützter <a href="/tools/disk-check/">Mac Speicher-Check-Befehlsgenerator</a> erzeugt sichere <code>du</code>-, <code>tmutil</code>- und <code>symbolscache</code>-Abfragen (null Löschbefehle). Oder scannen Sie Ihren Benutzerordner direkt visuell mit <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit im Mac App Store →</a></strong>.</p></aside>
+<h2 id="was-steckt-eigentlich-in-den-macos-systemdaten">Was steckt eigentlich in den macOS „Systemdaten“?<a class="heading-anchor" href="#was-steckt-eigentlich-in-den-macos-systemdaten" aria-label="Link to section">#</a></h2>
+<p>Da macOS den grauen Balken <strong>Systemdaten</strong> nicht weiter aufschlüsselt, wirkt er oft wie eine Blackbox. In der Praxis setzen sich riesige Systemdaten fast immer aus drei klar trennbaren Schichten zusammen:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Schicht</th><th style="text-align:left">Typische Speicherfresser</th><th style="text-align:left">Speicherort</th><th style="text-align:left">Sicher bereinigbar?</th><th style="text-align:left">Können App-Store-Sandbox-Apps das bereinigen?</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Alltags-Benutzerdaten &amp; Caches</strong></td><td style="text-align:left">App- und Browser-Caches, Reste deinstallierter Apps, App-Logs, Mail-/Nachrichten-Anhänge, alte <code>.dmg</code>/<code>.pkg</code>-Installer</td><td style="text-align:left"><code>~/Library/Caches</code>, <code>~/Library/Application Support</code>, <code>~/Library/Containers</code>, <code>~/Library/Logs</code>, <code>~/Downloads</code></td><td style="text-align:left"><strong>Ja</strong> (laufende Apps vorher per <code>Command + Q</code> beenden; App-Daten vor dem Löschen prüfen)</td><td style="text-align:left"><strong>Ja</strong> (in freigegebenen Benutzerordnern; Papierkorb, Safari &amp; weitere App-Container optional mit Festplattenvollzugriff)</td></tr><tr><td style="text-align:left"><strong>Entwickler- &amp; KI-Coding-Ballast</strong></td><td style="text-align:left">Xcode <code>DerivedData</code>, alte <code>iOS DeviceSupport</code>-Versionen, <code>CoreSimulator/Devices</code>, <code>npm</code>/<code>uv</code>/<code>Homebrew</code>-Caches, <code>node_modules</code>, Claude-Code-/Codex-Sitzungen, Docker <code>Docker.raw</code>, lokale LLM-Modelle</td><td style="text-align:left"><code>~/Library/Developer</code>, <code>~/.npm</code>, <code>~/Library/Caches/uv</code>, <code>~/.claude</code>, <code>~/.codex</code>, Projektordner, <code>~/.cache/huggingface</code></td><td style="text-align:left"><strong>Größtenteils ja</strong> (Docker &amp; <code>pnpm</code>-Store über eigene CLI; lokale KI-Modelle nur löschen, wenn Neudownload gewollt ist)</td><td style="text-align:left"><strong>Ja für Caches, Artefakte &amp; Sitzungen</strong> (CleanBit listet lokale KI-Modelle, <code>pnpm</code>-Store &amp; Docker-Images als <strong>Nur Info</strong>, niemals löschbar)</td></tr><tr><td style="text-align:left"><strong>Systemverwaltete &amp; Root-Dateien</strong></td><td style="text-align:left"><strong>Lokale APFS-Time-Machine-Snapshots</strong>, wartende macOS-Updates, <code>/private/tmp</code>, Root-geschütztes <code>/System/Library/Caches/com.apple.coresymbolicationd/data</code>, lokale iCloud-Drive-Kopien</td><td style="text-align:left">Außerhalb Ihres Benutzerordners (APFS-Metadaten, <code>/System/Library/Caches</code>, <code>/Library/Caches</code>)</td><td style="text-align:left"><strong>Nicht per <code>rm -rf</code> löschen</strong> – Snapshots von macOS ausdünnen lassen, Updates abschließen/neu starten, für iCloud „Download entfernen“ nutzen oder Apples <code>symbolscache</code>-Tool verwenden</td><td style="text-align:left"><strong>Nein</strong> – strikt außerhalb der Apple App Sandbox (keine seriöse Mac-App-Store-App kann diese Bereiche löschen)</td></tr></tbody></table></div>
+<h2 id="reale-messwerte-von-einem-entwickler-mac">Reale Messwerte von einem Entwickler-Mac<a class="heading-anchor" href="#reale-messwerte-von-einem-entwickler-mac" aria-label="Link to section">#</a></h2>
+<p>Wie stark allein der Benutzer-Anteil die Anzeige in die Höhe treibt, zeigen schreibgeschützte Messungen auf <strong>einem realen Entwickler-Mac</strong> (getrennt nach CleanBit-Scan-Engine und <code>du</code>-Gesamtgrößen):</p>
+<ul><li><strong>CleanBit Scan-Engine (schreibgeschützter Probelauf)</strong> entdeckte <strong>152,45 GB</strong> über eingebaute Regeln und stufte <strong>108,91 GB</strong> in 7,9 Sekunden als sicher bereinigbar ein:</li><li><strong>Alltags-Caches:</strong> <strong>5,88 GB</strong> Benutzer-App-Caches (<code>~/Library/Caches</code>) + <strong>4,79 GB</strong> Chrome-Disk-Cache</li><li><strong>Xcode &amp; iOS-Simulatoren:</strong> <strong>25,86 GB</strong> <code>DerivedData</code>, <strong>33,19 GB</strong> alte <code>iOS DeviceSupport</code>-Dateien (<strong>18,86 GB</strong> sicher bereinigbar, die 2 neuesten bleiben gesperrt), <strong>32,07 GB</strong> Caches in gestoppten Simulatoren und <strong>3,85 GB</strong> SwiftUI-Preview-Daten</li><li><strong>Paketmanager:</strong> <strong>10,58 GB</strong> <code>uv</code>-Cache, <strong>4,32 GB</strong> <code>npm</code>-Cache, <strong>611,2 MB</strong> Bun-Cache, <strong>456,3 MB</strong> Homebrew-Downloads sowie <strong>7,69 GB</strong> <code>pnpm</code>-Store (als <em>Nur Info</em> gelistet – Bereinigung über <code>pnpm store prune</code>)</li><li><strong>KI-Coding-Tools &amp; Modelle:</strong> <strong>1,03 GB</strong> alte Claude-Code-Versionen (<strong>667 MB</strong> bereinigbar) + <strong>19,05 GB</strong> Hugging-Face-Modelle (als <em>Nur Info</em> gelistet, niemals löschbar)</li><li><strong>Separate <code>du</code>-Ordnergrößen auf demselben Mac</strong> (reine Belegung, <strong>nicht</strong> pauschal löschbar, da Git-getrackte oder aktive Projekte geschützt bleiben sollten): <strong>67,4 GB</strong> über 307 <code>node_modules</code>-Ordner, <strong>49,5 GB</strong> in <code>CoreSimulator/Devices</code>, <strong>4,8 GB</strong> in <code>~/.codex</code>, <strong>4,5 GB</strong> in VS Code Application Support und <strong>1,7 GB</strong> in <code>~/.claude</code>.</li></ul>
+<p>Auch ohne Entwicklungsumgebung summieren sich Browser-Caches, alte Installer, Reste entfernter Programme in <code>~/Library/Application Support</code> und große Mail-/Nachrichten-Anhänge im Alltag schnell auf 20 bis 60 GB.</p>
+<h2 id="teil-1-mac-systemdaten-cache-ohne-terminal-bereinigen-finder-systemeinstellungen">Teil 1: Mac Systemdaten &amp; Cache ohne Terminal bereinigen (Finder &amp; Systemeinstellungen)<a class="heading-anchor" href="#teil-1-mac-systemdaten-cache-ohne-terminal-bereinigen-finder-systemeinstellungen" aria-label="Link to section">#</a></h2>
+<p>Wenn Sie das Terminal nicht öffnen möchten, arbeiten Sie diese fünf Schritte im Finder und in den Systemeinstellungen der Reihe nach ab. Keiner davon benötigt ein Administrator-Passwort oder riskante Systemeingriffe.</p>
+<h3 id="schritt-1-speicher-berechnung-abwarten-apple-bordmittel-prüfen">Schritt 1: Speicher-Berechnung abwarten &amp; Apple-Bordmittel prüfen<a class="heading-anchor" href="#schritt-1-speicher-berechnung-abwarten-apple-bordmittel-prüfen" aria-label="Link to section">#</a></h3>
+<ol><li>Öffnen Sie <strong>Systemeinstellungen → Allgemein → Speicher</strong> und warten Sie 2–3 Minuten. Solange Spotlight noch indiziert, ordnet macOS unklassifizierten Speicher vorübergehend den <strong>Systemdaten</strong> zu.</li><li>Klicken Sie auf das Info-Symbol (<code>i</code>) neben <strong>Dokumente</strong>, um große Dateien und alte Downloads nach Größe zu sortieren.</li><li>Prüfen Sie über (<code>i</code>) neben <strong>Nachrichten</strong> und <strong>Mail</strong>, ob große Video- oder PDF-Anhänge unnötig Platz blockieren.</li><li>Leeren Sie Ihren <strong>Papierkorb</strong> manuell und aktivieren Sie auf Wunsch <strong>Papierkorb automatisch entleeren</strong> (nach 30 Tagen).</li></ol>
+<h3 id="schritt-2-alte-installer-aus-dem-downloads-ordner-entfernen">Schritt 2: Alte Installer aus dem Downloads-Ordner entfernen<a class="heading-anchor" href="#schritt-2-alte-installer-aus-dem-downloads-ordner-entfernen" aria-label="Link to section">#</a></h3>
+<p>Heruntergeladene Installationspakete (<code>.dmg</code>, <code>.pkg</code>, <code>.iso</code>, <code>.xip</code>) bleiben nach der Installation oft unbemerkt mit 500 MB bis 10 GB in <code>~/Downloads</code> liegen:</p>
+<ol><li>Öffnen Sie <strong>Finder → Downloads</strong> und wechseln Sie mit <code>Command + 2</code> in die Listenansicht.</li><li>Sortieren Sie nach <strong>Größe</strong> oder suchen Sie im Ordner nach <code>.dmg</code> und <code>.pkg</code>.</li><li>Verschieben Sie nicht mehr benötigte Installer per <code>Command + Rückschritt</code> in den <strong>Papierkorb</strong> und leeren Sie ihn anschließend.</li></ol>
+<h3 id="schritt-3-librarycaches-sicher-im-finder-leeren-und-app-reste-finden">Schritt 3: <code>~/Library/Caches</code> sicher im Finder leeren (und App-Reste finden)<a class="heading-anchor" href="#schritt-3-librarycaches-sicher-im-finder-leeren-und-app-reste-finden" aria-label="Link to section">#</a></h3>
+<p>Wer gezielt den <strong>Mac Cache leeren</strong> will, sollte niemals blind den gesamten Ordner <code>~/Library/Caches</code> oder System-Caches (<code>/Library/Caches</code>, <code>/System/Library/Caches</code>) entfernen. So gehen Sie sicher vor:</p>
+<ol><li><strong>Beenden Sie zuerst alle geöffneten Apps</strong> (<code>Command + Q</code>), damit kein laufendes Programm aktiv in seinen Cache schreibt.</li><li>Drücken Sie im <strong>Finder</strong> die Tastenkombination <code>Shift + Command + G</code> („Gehe zum Ordner“), geben Sie <code>~/Library/Caches</code> ein und drücken Sie <strong>Enter</strong>.</li><li>Wechseln Sie in die Listenansicht (<code>Command + 2</code>), drücken Sie <code>Command + J</code> und aktivieren Sie <strong>Alle Größen berechnen</strong>.</li><li>Sortieren Sie nach <strong>Größe</strong> und wählen Sie <strong>nur</strong> große Unterordner bekannter Drittanbieter-Apps aus, deren Programme aktuell <strong>nicht laufen</strong>. Überspringen Sie <code>com.apple.*</code>-Ordner, Passwortmanager, Cloud-Sync-Dienste sowie Einträge, die Sie nicht zuordnen können.</li><li>Verschieben Sie die ausgewählten Unterordner mit <code>Command + Rückschritt</code> in den <strong>Papierkorb</strong> (nicht sofort endgültig löschen). Starten Sie Ihre wichtigsten Apps einmal zur Probe – funktioniert alles wie gewohnt, leeren Sie den Papierkorb. Andernfalls holen Sie einzelne Ordner per Rechtsklick → <strong>Zurücklegen</strong> wieder her. (Ausführliche Ordner-Regeln finden Sie auch in unserem englischen Guide zu <a href="/guides/is-it-safe-to-delete-library-caches-mac/"><code>~/Library/Caches</code></a>.)</li><li>Wiederholen Sie <code>Shift + Command + G</code> für <code>~/Library/Application Support</code>, aber <strong>ausschließlich</strong> um riesige Ordner von Programmen aufzuspüren, die Sie <strong>bereits deinstalliert</strong> haben (etwa alte Videoschnitt-Software, Spiele oder Adobe-/Steam-Reste). Löschen Sie dort niemals Ordner noch genutzter Apps.</li></ol>
+<h3 id="schritt-4-lokale-icloud-drive-kopien-sicher-entladen">Schritt 4: Lokale iCloud-Drive-Kopien sicher entladen<a class="heading-anchor" href="#schritt-4-lokale-icloud-drive-kopien-sicher-entladen" aria-label="Link to section">#</a></h3>
+<p>Falls <strong>iCloud Drive</strong> lokal viel Speicher bindet, öffnen Sie <strong>Finder → iCloud Drive</strong>, klicken Sie mit der rechten Maustaste auf große Ordner, die Sie gerade nicht offline brauchen, und wählen Sie <strong>Download entfernen</strong> (niemals <em>In den Papierkorb legen</em>, da die Datei sonst auch in iCloud gelöscht wird).</p>
+<h3 id="schritt-5-macos-updates-abschließen-time-machine-anschließen-neu-starten">Schritt 5: macOS-Updates abschließen, Time Machine anschließen &amp; neu starten<a class="heading-anchor" href="#schritt-5-macos-updates-abschließen-time-machine-anschließen-neu-starten" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Wartende macOS-Updates</strong> belegen oft 10 bis 20 GB in den Systemdaten, bis die Installation abgeschlossen und der Mac neu gestartet wurde.</li><li>Nutzen Sie <strong>Time Machine</strong>, schließen Sie Ihr Backup-Laufwerk an und lassen Sie eine Sicherung durchlaufen, damit macOS gestaute <strong>lokale APFS-Snapshots</strong> abbauen kann.</li><li><strong>Starten Sie Ihren Mac danach neu</strong> – beim Neustart räumt macOS <code>/private/tmp</code> und temporäre Auslagerungsdateien selbstständig auf.</li></ul>
+<h2 id="teil-2-schreibgeschützte-terminal-prüfung-für-versteckte-ursachen-snapshots-coresymbolicationd-entwickler-caches">Teil 2: Schreibgeschützte Terminal-Prüfung für versteckte Ursachen (Snapshots, <code>coresymbolicationd</code> &amp; Entwickler-Caches)<a class="heading-anchor" href="#teil-2-schreibgeschützte-terminal-prüfung-für-versteckte-ursachen-snapshots-coresymbolicationd-entwickler-caches" aria-label="Link to section">#</a></h2>
+<p>Bleiben die <strong>Systemdaten</strong> trotz Teil 1 extrem hoch – vor allem, wenn die Summe Ihrer sichtbaren Ordner und die Speicher-Anzeige um 50 bis 200 GB auseinanderliegen –, helfen diese <strong>100 % schreibgeschützten</strong> Terminal-Befehle bei der Eingrenzung. Keiner davon löscht oder verändert Dateien.</p>
+<h3 id="1-lokale-apfs-time-machine-snapshots-prüfen">1. Lokale APFS-Time-Machine-Snapshots prüfen<a class="heading-anchor" href="#1-lokale-apfs-time-machine-snapshots-prüfen" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Lokale APFS-Snapshots auflisten (rein schreibgeschützt)
+tmutil listlocalsnapshots /</code></pre></div>
+<p>Tauchen hier Dutzende Einträge wie <code>com.apple.TimeMachine.*</code> auf, halten diese Snapshots oft noch Datenblöcke von Dateien fest, die Sie längst gelöscht haben. Bei knappem Speicher gibt macOS sie automatisch frei; bei Bedarf können Sie macOS per Bordmittel um ein sanftes Ausdünnen bitten:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Optional: macOS bitten, bis zu 20 GB lokaler Snapshots sicher freizugeben
+tmutil thinlocalsnapshots / 20000000000 1</code></pre></div>
+<h3 id="2-den-root-blindspot-coresymbolicationd-ohne-sudo-prüfen">2. Den Root-Blindspot <code>coresymbolicationd</code> ohne <code>sudo</code> prüfen<a class="heading-anchor" href="#2-den-root-blindspot-coresymbolicationd-ohne-sudo-prüfen" aria-label="Link to section">#</a></h3>
+<p>Auf Entwickler- oder Test-Macs mit häufigen App-Abstürzen oder Swift-/Xcode-Tests kann das Root-geschützte Verzeichnis <code>/System/Library/Caches/com.apple.coresymbolicationd/data</code> unbemerkt auf <strong>100 bis 200+ GB</strong> anwachsen. Weil normale <code>du</code>-Abfragen und Sandbox-Apps dort keine Leserechte haben, verschwinden riesige Mengen Speicher spurlos in den <strong>Systemdaten</strong>.</p>
+<p>Mit Apples eingebautem Werkzeug <code>symbolscache</code> prüfen Sie die Größe <strong>ohne <code>sudo</code></strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Schreibgeschützte Prüfung des macOS-coresymbolicationd-Symbol-Caches (kein Root nötig)
+symbolscache status</code></pre></div>
+<p>Meldet <code>symbolscache status</code> nur wenige Hundert MB, lassen Sie den Cache unberührt. Erst wenn dort zig oder Hunderte Gigabyte Crash-Symbole gemeldet werden, lässt er sich über Apples offiziellen Befehl (<code>sudo symbolscache delete</code>) samt anschließendem Neustart zurücksetzen.</p>
+<h3 id="3-die-größten-ordner-in-library-und-librarycaches-finden-schreibgeschützt">3. Die größten Ordner in <code>~/Library</code> und <code>~/Library/Caches</code> finden (schreibgeschützt)<a class="heading-anchor" href="#3-die-größten-ordner-in-library-und-librarycaches-finden-schreibgeschützt" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Die 15 größten Ordner in Ihrer Benutzer-Library (schreibgeschützt)
+du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -15
+
+# Die 15 größten Cache-Unterordner in ~/Library/Caches (schreibgeschützt)
+du -sh ~/Library/Caches/* 2&gt;/dev/null | sort -hr | head -15</code></pre></div>
+<p>Dominieren <code>~/Library/Developer</code>, <code>~/Library/Caches</code> oder Projektverzeichnisse die Ausgabe, helfen unsere spezialisierten englischen Anleitungen weiter: <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Xcode <code>DerivedData</code></a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/"><code>iOS DeviceSupport</code> &amp; Simulatoren</a>, <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">alte <code>node_modules</code>-Ordner</a>, <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor &amp; Codex</a> sowie <a href="/guides/claude-code-worktrees-disk-space-mac/">übrig gebliebene Git-Worktrees</a>.</p>
+<h2 id="teil-3-benutzer-systemdaten-caches-visuell-mit-cleanbit-prüfen-und-bereinigen">Teil 3: Benutzer-Systemdaten &amp; Caches visuell mit CleanBit prüfen und bereinigen<a class="heading-anchor" href="#teil-3-benutzer-systemdaten-caches-visuell-mit-cleanbit-prüfen-und-bereinigen" aria-label="Link to section">#</a></h2>
+<p>Ich bin der Entwickler von <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.1, macOS 15+, 9 Sprachen inkl. Deutsch) – einer nativen SwiftUI-App, die ausschließlich über den <strong>Mac App Store</strong> innerhalb von Apples <strong>App Sandbox</strong> verteilt wird: ohne Root-Passwort, ohne dauerhaften Hintergrund-Helper und mit optionalem Festplattenvollzugriff.</p>
+<p>Statt eine unklare Gesamtzahl neben einen blinden Löschknopf zu stellen, lässt sich der Benutzer-Anteil von Systemdaten und Caches mit CleanBit in drei nachvollziehbaren Schritten aufräumen:</p>
+<ol><li><strong>Kostenlosen Smart Scan starten:</strong> CleanBit sortiert alle Funde in drei klare Stufen – <strong>Empfohlen</strong> (baut sich selbst neu auf: App-Caches mit automatischer Sperre für laufende Apps, Browser-Caches ohne Cookies/Verlauf/Passwörter, Xcode <code>DerivedData</code>, ältere <code>iOS DeviceSupport</code>-Versionen, gestoppte Simulator-Caches, 12+ Paketmanager, alte Claude-Code-Versionen), <strong>Prüfen</strong> (nie vorausgewählt; <strong>wandert immer in den Papierkorb</strong>: alte <code>.dmg</code>/<code>.pkg</code>-Installer, App-Reste, Git-geprüfte <code>node_modules</code>/<code>target</code>/<code>.build</code>/<code>.venv</code> sowie nach Datum gefilterte Claude-Code-/Codex-Sitzungen) und <strong>Nur Info</strong> (lokale KI-Modelle, <code>pnpm</code>-Store, Docker-Images – sichtbar für den Überblick, niemals löschbar).</li><li><strong>Große Ordner in der Speicheranalyse aufspüren:</strong> Mit der verschachtelten <strong>Speicheranalyse</strong>, dem Filter für <strong>Große Dateien</strong> und der Byte-identischen <strong>Duplikat-Suche</strong> (mindestens eine Kopie bleibt immer erhalten) finden Sie versteckte Gigabyte-Ordner in Ihrem Home-Verzeichnis ganz ohne Terminal.</li><li><strong>Im Bestätigungsdialog prüfen:</strong> Vor jeder Aktion trennt CleanBit exakt zwischen <strong>In den Papierkorb</strong> und <strong>Endgültig löschen</strong> und prüft Pfad, Dateiidentität sowie laufende Apps unmittelbar vor dem Entfernen ein zweites Mal. Dateinamen, Pfade und Inhalte verlassen Ihren Mac niemals.</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-space.webp" alt="CleanBit Speicheranalyse zeigt die größten Ordner im Benutzerverzeichnis übersichtlich als Baumansicht" loading="lazy" decoding="async" /><figcaption>Mit der CleanBit Speicheranalyse finden Sie große Ordner im Benutzerverzeichnis ohne Terminal.</figcaption></figure>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit Bestätigungsdialog trennt klar zwischen Papierkorb und endgültiger Löschung" loading="lazy" decoding="async" /><figcaption>Alle Prüf-Einträge, Projekt-Artefakte, KI-Sitzungen und deinstallierten Apps landen im Papierkorb – der Dialog zeigt die genaue Aufteilung vor der Bestätigung.</figcaption></figure>
+<p><strong>Preise:</strong> Unbegrenztes Scannen, Speicheranalyse, Große Dateien, Duplikat-Prüfung sowie Ihre <strong>ersten 2 Bereinigungen</strong> sind im Mac App Store <strong>kostenlos</strong> und ohne Account-Zwang nutzbar. Für unbegrenzte weitere Bereinigungen stehen optional <strong>$4,99/Monat</strong>, <strong>$19,99/Jahr</strong> oder der <strong>Lifetime-Einmalkauf ($29,99)</strong> zur Wahl (US-Referenzpreise; exakte Euro-Beträge zeigt der deutsche Mac App Store vor dem Kauf an).</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Ehrliche Sandbox-Grenzen – was CleanBit NICHT bereinigen kann:</strong> Weil CleanBit bewusst in Apples App Sandbox ohne Root-Rechte läuft, löscht die App <strong>keine lokalen APFS-Time-Machine-Snapshots</strong>, keine wartenden macOS-Updates, kein <code>/System/Library/Caches</code> (einschließlich <code>com.apple.coresymbolicationd</code>), kein <code>/Library/Caches</code>, kein <code>/private/tmp</code> und keine synchronisierten iCloud-Drive-Dateien. CleanBit ist ein reines Speicher-Werkzeug ohne RAM-, Beschleunigungs- oder Virenschutz-Versprechen.</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit im Mac App Store laden →</a></strong></p>
+<h2 id="weiterführende-guides-vergleiche">Weiterführende Guides &amp; Vergleiche<a class="heading-anchor" href="#weiterführende-guides-vergleiche" aria-label="Link to section">#</a></h2>
+<ul><li>Sie möchten Mac-Cleaner mit Einmalkauf, App Sandbox und kostenlose Optionen direkt vergleichen? Lesen Sie unseren deutschen Vergleich <strong><a href="/de/guides/beste-cleaner-app-mac-app-store/">Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox &amp; Einmalkauf im Vergleich</a></strong> oder besuchen Sie die <a href="/de/">CleanBit-Startseite auf Deutsch</a>.</li><li>Lieber zuerst rein schreibgeschützt im Terminal nachmessen? Nutzen Sie den <a href="/tools/disk-check/">Mac Speicher-Check-Befehlsgenerator</a>.</li><li>Englische Vertiefungen zu einzelnen Ursachen: <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a> und <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is It Safe to Delete <code>~/Library/Caches</code> on a Mac?</a>.</li></ul>
+<h2 id="häufige-fragen-faq">Häufige Fragen (FAQ)<a class="heading-anchor" href="#häufige-fragen-faq" aria-label="Link to section">#</a></h2>
+<h3 id="warum-sind-die-systemdaten-auf-meinem-mac-über-100-gb-groß">Warum sind die „Systemdaten“ auf meinem Mac über 100 GB groß?<a class="heading-anchor" href="#warum-sind-die-systemdaten-auf-meinem-mac-über-100-gb-groß" aria-label="Link to section">#</a></h3>
+<p>macOS bündelt alle Daten außerhalb von Programmen, Dokumenten, Fotos und Mail unter <strong>Systemdaten</strong>. Klettert der Balken über 100 GB, stecken meist mehrere Faktoren dahinter: <strong>lokale APFS-Time-Machine-Snapshots</strong>, große Ordner in <code>~/Library/Caches</code> oder <code>~/Library/Application Support</code> (inklusive Reste entfernter Apps und Mail-/Nachrichten-Anhänge), <strong>Xcode-Simulatoren und <code>DerivedData</code></strong>, Docker-Images oder lokale KI-Modelle, wartende macOS-Updates sowie auf absturzreichen Entwickler-Macs ein aufgeblähter <code>com.apple.coresymbolicationd</code>-Symbol-Cache.</p>
+<h3 id="ist-es-sicher-librarycaches-auf-dem-mac-zu-leeren">Ist es sicher, <code>~/Library/Caches</code> auf dem Mac zu leeren?<a class="heading-anchor" href="#ist-es-sicher-librarycaches-auf-dem-mac-zu-leeren" aria-label="Link to section">#</a></h3>
+<p>Ja – solange Sie <strong>nicht</strong> den Ordner <code>~/Library/Caches</code> selbst löschen und vorher alle betroffenen Apps per <code>Command + Q</code> beenden. Wählen Sie nur bekannte Drittanbieter-Unterordner aus, überspringen Sie <code>com.apple.*</code>-Ordner, Passwortmanager und Cloud-Sync-Apps, und verschieben Sie die Ordner zuerst in den Papierkorb. Die Systemordner <code>/Library/Caches</code> und <code>/System/Library/Caches</code> sollten Sie gar nicht antasten.</p>
+<h3 id="warum-bleiben-die-systemdaten-riesig-obwohl-ich-den-papierkorb-geleert-habe">Warum bleiben die Systemdaten riesig, obwohl ich den Papierkorb geleert habe?<a class="heading-anchor" href="#warum-bleiben-die-systemdaten-riesig-obwohl-ich-den-papierkorb-geleert-habe" aria-label="Link to section">#</a></h3>
+<p>Häufig gibt es zwei Gründe: Erstens halten <strong>lokale APFS-Snapshots</strong> noch Speicherblöcke kürzlich gelöschter Dateien fest, bis Time Machine ein Backup abschließt oder macOS die Snapshots bei Platzmangel automatisch ausdünnt. Zweitens stützt sich die Anzeige unter <strong>Systemeinstellungen → Speicher</strong> auf den Spotlight-Index und braucht oft mehrere Minuten oder einen Neustart, um sich zu aktualisieren.</p>
+<h3 id="wie-erkenne-ich-ob-apfs-snapshots-oder-coresymbolicationd-schuld-sind">Wie erkenne ich, ob APFS-Snapshots oder <code>coresymbolicationd</code> schuld sind?<a class="heading-anchor" href="#wie-erkenne-ich-ob-apfs-snapshots-oder-coresymbolicationd-schuld-sind" aria-label="Link to section">#</a></h3>
+<p>Führen Sie im Terminal zwei rein schreibgeschützte Befehle ohne <code>sudo</code> aus: <code>tmutil listlocalsnapshots /</code> listet lokale Time-Machine-Snapshots auf, und <code>symbolscache status</code> zeigt die Größe des Root-geschützten <code>com.apple.coresymbolicationd</code>-Caches an. Beide Befehle verändern keine Dateien.</p>
+<h3 id="werden-beim-cache-leeren-passwörter-lesezeichen-oder-persönliche-dateien-gelöscht">Werden beim Cache-Leeren Passwörter, Lesezeichen oder persönliche Dateien gelöscht?<a class="heading-anchor" href="#werden-beim-cache-leeren-passwörter-lesezeichen-oder-persönliche-dateien-gelöscht" aria-label="Link to section">#</a></h3>
+<p>Nein, sofern Sie ausschließlich echte Cache-Verzeichnisse (<code>~/Library/Caches</code> und Web-Caches im Browser) bereinigen. Passwörter liegen im macOS-Schlüsselbund oder im geschützten Browser-Profil, Lesezeichen und Verlauf in <code>~/Library/Application Support</code> bzw. <code>~/Library/Safari</code>, und Dokumente in Ihren Benutzerordnern. Löschen Sie keine Cookies oder <code>Application Support</code>-Ordner noch genutzter Apps, wenn Sie angemeldet bleiben möchten.</p>
+<h3 id="wird-mein-mac-durch-das-löschen-von-systemdaten-oder-caches-schneller">Wird mein Mac durch das Löschen von Systemdaten oder Caches schneller?<a class="heading-anchor" href="#wird-mein-mac-durch-das-löschen-von-systemdaten-oder-caches-schneller" aria-label="Link to section">#</a></h3>
+<p>Auf einem Mac mit ausreichend freiem Speicher macht Cache-Leeren den Rechner nicht schneller und gibt keinen Arbeitsspeicher (RAM) frei – im Gegenteil öffnen Apps beim nächsten Mal kurz etwas langsamer, weil sie ihre Caches neu anlegen. Spürbar hilft das Freigeben von Speicherplatz vor allem dann, wenn die Start-SSD kritisch voll ist (unter etwa 10–15 % freier Kapazität), da macOS genügend Platz für Auslagerungsdateien, Updates und normale Dateivorgänge benötigt.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Lieber visuell prüfen und sicher bereinigen?</h3>
+              <p>CleanBit ist ein Sandbox-Tool aus dem Mac App Store: Jeder Eintrag zeigt Zweck und Auswirkung – Scannen und die ersten 2 Bereinigungen sind kostenlos.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Im Mac App Store laden</a>
+          </aside>
+
+          <p class="disclosure-note">Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Speicher-Messwerte wurden auf einem realen Entwickler-Mac erhoben.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Ähnliche Guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/de/guides/beste-cleaner-app-mac-app-store/">
+                <div>
+                  <div class="guide-meta"><span>Kaufberatung</span><span>·</span><span>14 Min. Lesezeit</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox &amp; Einmalkauf im Vergleich</h3>
+                </div>
+                <span class="guide-more">Guide lesen →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">Auf dieser Seite</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#was-steckt-eigentlich-in-den-macos-systemdaten">Was steckt eigentlich in den macOS „Systemdaten“?</a></li><li class="toc-h2"><a href="#reale-messwerte-von-einem-entwickler-mac">Reale Messwerte von einem Entwickler-Mac</a></li><li class="toc-h2"><a href="#teil-1-mac-systemdaten-cache-ohne-terminal-bereinigen-finder-systemeinstellungen">Teil 1: Mac Systemdaten &amp; Cache ohne Terminal bereinigen (Finder &amp; Systemeinstellungen)</a></li><li class="toc-h3"><a href="#schritt-1-speicher-berechnung-abwarten-apple-bordmittel-prüfen">Schritt 1: Speicher-Berechnung abwarten &amp; Apple-Bordmittel prüfen</a></li><li class="toc-h3"><a href="#schritt-2-alte-installer-aus-dem-downloads-ordner-entfernen">Schritt 2: Alte Installer aus dem Downloads-Ordner entfernen</a></li><li class="toc-h3"><a href="#schritt-3-librarycaches-sicher-im-finder-leeren-und-app-reste-finden">Schritt 3: ~/Library/Caches sicher im Finder leeren (und App-Reste finden)</a></li><li class="toc-h3"><a href="#schritt-4-lokale-icloud-drive-kopien-sicher-entladen">Schritt 4: Lokale iCloud-Drive-Kopien sicher entladen</a></li><li class="toc-h3"><a href="#schritt-5-macos-updates-abschließen-time-machine-anschließen-neu-starten">Schritt 5: macOS-Updates abschließen, Time Machine anschließen &amp; neu starten</a></li><li class="toc-h2"><a href="#teil-2-schreibgeschützte-terminal-prüfung-für-versteckte-ursachen-snapshots-coresymbolicationd-entwickler-caches">Teil 2: Schreibgeschützte Terminal-Prüfung für versteckte Ursachen (Snapshots, coresymbolicationd &amp; Entwickler-Caches)</a></li><li class="toc-h3"><a href="#1-lokale-apfs-time-machine-snapshots-prüfen">1. Lokale APFS-Time-Machine-Snapshots prüfen</a></li><li class="toc-h3"><a href="#2-den-root-blindspot-coresymbolicationd-ohne-sudo-prüfen">2. Den Root-Blindspot coresymbolicationd ohne sudo prüfen</a></li><li class="toc-h3"><a href="#3-die-größten-ordner-in-library-und-librarycaches-finden-schreibgeschützt">3. Die größten Ordner in ~/Library und ~/Library/Caches finden (schreibgeschützt)</a></li><li class="toc-h2"><a href="#teil-3-benutzer-systemdaten-caches-visuell-mit-cleanbit-prüfen-und-bereinigen">Teil 3: Benutzer-Systemdaten &amp; Caches visuell mit CleanBit prüfen und bereinigen</a></li><li class="toc-h2"><a href="#weiterführende-guides-vergleiche">Weiterführende Guides &amp; Vergleiche</a></li><li class="toc-h2"><a href="#häufige-fragen-faq">Häufige Fragen (FAQ)</a></li><li class="toc-h3"><a href="#warum-sind-die-systemdaten-auf-meinem-mac-über-100-gb-groß">Warum sind die „Systemdaten“ auf meinem Mac über 100 GB groß?</a></li><li class="toc-h3"><a href="#ist-es-sicher-librarycaches-auf-dem-mac-zu-leeren">Ist es sicher, ~/Library/Caches auf dem Mac zu leeren?</a></li><li class="toc-h3"><a href="#warum-bleiben-die-systemdaten-riesig-obwohl-ich-den-papierkorb-geleert-habe">Warum bleiben die Systemdaten riesig, obwohl ich den Papierkorb geleert habe?</a></li><li class="toc-h3"><a href="#wie-erkenne-ich-ob-apfs-snapshots-oder-coresymbolicationd-schuld-sind">Wie erkenne ich, ob APFS-Snapshots oder coresymbolicationd schuld sind?</a></li><li class="toc-h3"><a href="#werden-beim-cache-leeren-passwörter-lesezeichen-oder-persönliche-dateien-gelöscht">Werden beim Cache-Leeren Passwörter, Lesezeichen oder persönliche Dateien gelöscht?</a></li><li class="toc-h3"><a href="#wird-mein-mac-durch-das-löschen-von-systemdaten-oder-caches-schneller">Wird mein Mac durch das Löschen von Systemdaten oder Caches schneller?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · App Sandbox</div>
+            <div class="toc-cta-title">CleanBit für macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Vor jeder Bestätigung klar sehen, was entfernt wird. Scan &amp; erste 2 Bereinigungen gratis.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Im Mac App Store laden</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 Sprachen · Einmalkauf möglich</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 Sprachen · Exklusiv im Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/de/guides/">Guides</a>
+        <a href="/tools/disk-check/">Speicher-Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/de/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>
