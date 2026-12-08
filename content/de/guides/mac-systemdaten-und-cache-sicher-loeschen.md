@@ -4,7 +4,7 @@ description: Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches & Speicher
 target_query: mac systemdaten bereinigen
 category: Mac-Speicher
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 alt_slug: mac-system-data-huge-how-to-clear
 image: /assets/screens/en-space.webp
 ai_disclosure: Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Speicher-Messwerte wurden auf einem realen Entwickler-Mac erhoben.
@@ -125,7 +125,7 @@ Dominieren `~/Library/Developer`, `~/Library/Caches` oder Projektverzeichnisse d
 
 ## Teil 3: Benutzer-Systemdaten & Caches visuell mit CleanBit prüfen und bereinigen
 
-Ich bin der Entwickler von **CleanBit: Disk Space Cleaner** (v1.0.1, macOS 15+, 9 Sprachen inkl. Deutsch) – einer nativen SwiftUI-App, die ausschließlich über den **Mac App Store** innerhalb von Apples **App Sandbox** verteilt wird: ohne Root-Passwort, ohne dauerhaften Hintergrund-Helper und mit optionalem Festplattenvollzugriff.
+Ich bin der Entwickler von **CleanBit: Disk Space Cleaner** (v1.0.2, macOS 15+, 9 Oberflächensprachen inkl. Deutsch) – einer nativen SwiftUI-App, die ausschließlich über den **Mac App Store** innerhalb von Apples **App Sandbox** verteilt wird: ohne Root-Passwort, ohne dauerhaften Hintergrund-Helper und mit optionalem Festplattenvollzugriff.
 
 Statt eine unklare Gesamtzahl neben einen blinden Löschknopf zu stellen, lässt sich der Benutzer-Anteil von Systemdaten und Caches mit CleanBit in drei nachvollziehbaren Schritten aufräumen:
 
@@ -148,7 +148,7 @@ Statt eine unklare Gesamtzahl neben einen blinden Löschknopf zu stellen, lässt
 
 - Sie möchten Mac-Cleaner mit Einmalkauf, App Sandbox und kostenlose Optionen direkt vergleichen? Lesen Sie unseren deutschen Vergleich **[Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](/de/guides/beste-cleaner-app-mac-app-store/)** oder besuchen Sie die [CleanBit-Startseite auf Deutsch](/de/).
 - Lieber zuerst rein schreibgeschützt im Terminal nachmessen? Nutzen Sie den [Mac Speicher-Check-Befehlsgenerator](/tools/disk-check/).
-- Englische Vertiefungen zu einzelnen Ursachen: [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/) und [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/).
+- Weitere Sprachversionen und Vertiefungen: [Mac "System Data" Is Huge: What It Is and How to Clear It Safely (Englisch)](/guides/mac-system-data-huge-how-to-clear/), [Is It Safe to Delete `~/Library/Caches` on a Mac? (Englisch)](/guides/is-it-safe-to-delete-library-caches-mac/) und [Mac の「システムデータ」を減らす安全な方法（Japanisch）](/ja/guides/mac-system-data-huge-how-to-clear/).
 
 ## Häufige Fragen (FAQ)
 

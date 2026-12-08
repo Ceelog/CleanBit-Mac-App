@@ -131,7 +131,7 @@ const COPY = {
       },
       {
         q: 'What macOS version and languages are supported?',
-        a: 'CleanBit is built natively with SwiftUI for macOS 15 (Sequoia) and later. Version 1.0.1 supports 9 languages following your macOS system language: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, Spanish, and Russian.'
+        a: 'CleanBit is built natively with SwiftUI for macOS 15 (Sequoia) and later. Version 1.0.2 supports 9 interface languages following your macOS system language: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, Spanish, and Russian.'
       }
     ],
     guidesIndexTitle: 'Mac Storage & Developer Cleanup Guides',
@@ -272,7 +272,7 @@ const COPY = {
       },
       {
         q: '支持哪些 macOS 版本和语言？',
-        a: 'CleanBit 使用 SwiftUI 原生开发，支持 macOS 15 及以上版本。1.0.1 起支持 9 种语言（跟随系统语言）：英语、简体中文、繁体中文、日语、韩语、法语、德语、西班牙语和俄语。'
+        a: 'CleanBit 使用 SwiftUI 原生开发，支持 macOS 15 及以上版本。当前 1.0.2 版本支持 9 种界面语言（跟随系统语言）：英语、简体中文、繁体中文、日语、韩语、法语、德语、西班牙语和俄语。'
       }
     ],
     guidesIndexTitle: 'Mac 磁盘空间与开发者清理指南',
@@ -413,7 +413,7 @@ const COPY = {
       },
       {
         q: '対応 macOS バージョンと対応言語は？',
-        a: 'SwiftUI でネイティブ開発されており、macOS 15（Sequoia）以降に対応します。v1.0.1 よりシステム言語に連動した 9 言語（英語、簡体字中国語、繁体字中国語、日本語、韓国語、フランス語、ドイツ語、スペイン語、ロシア語）に対応しています。'
+        a: 'SwiftUI でネイティブ開発されており、macOS 15（Sequoia）以降に対応します。現行の v1.0.2 はシステム言語に連動した 9 言語（英語、簡体字中国語、繁体字中国語、日本語、韓国語、フランス語、ドイツ語、スペイン語、ロシア語）の UI に対応しています。'
       }
     ],
     guidesIndexTitle: 'Mac ストレージ＆開発環境クリーンアップガイド',
@@ -554,7 +554,7 @@ const COPY = {
       },
       {
         q: 'Welche macOS-Version und Sprachen werden unterstützt?',
-        a: 'CleanBit ist nativ mit SwiftUI für macOS 15 (Sequoia) und neuer entwickelt. Ab Version 1.0.1 werden 9 Systemsprachen unterstützt: Englisch, Chinesisch (vereinfacht & traditionell), Japanisch, Koreanisch, Französisch, Deutsch, Spanisch und Russisch.'
+        a: 'CleanBit ist nativ mit SwiftUI für macOS 15 (Sequoia) und neuer entwickelt. Version 1.0.2 unterstützt 9 Oberflächensprachen (entsprechend Ihrer macOS-Systemsprache): Englisch, Chinesisch (vereinfacht & traditionell), Japanisch, Koreanisch, Französisch, Deutsch, Spanisch und Russisch.'
       }
     ],
     guidesIndexTitle: 'Mac-Speicher & Entwickler-Guides',
@@ -954,7 +954,7 @@ export function renderHome(lang, guides, ctx) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'CleanBit: Disk Space Cleaner',
-    softwareVersion: '1.0.1',
+    softwareVersion: '1.0.2',
     operatingSystem: 'macOS 15+',
     applicationCategory: 'UtilitiesApplication',
     inLanguage: ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'fr', 'de', 'es', 'ru'],

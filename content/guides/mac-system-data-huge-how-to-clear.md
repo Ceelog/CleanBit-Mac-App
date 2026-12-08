@@ -4,7 +4,7 @@ description: Mac System Data taking 100+ GB? Learn what lives inside System Data
 target_query: how to clear system data on mac
 category: Mac Storage
 date: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-08
 image: /assets/screens/en-space.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -118,7 +118,7 @@ If `~/Library/Developer`, `~/Library/Caches`, or `~/Library/Containers` dominate
 
 ## Part 3: Inspecting and Cleaning the User-Space Portion Visually with CleanBit
 
-I'm the developer of **CleanBit: Disk Space Cleaner** (v1.0.1, macOS 15+, 9 languages), a native SwiftUI disk cleaner distributed exclusively on the **Mac App Store** inside Apple's **App Sandbox**—no root password, no persistent background helper daemon, and Full Disk Access strictly optional.
+I'm the developer of **CleanBit: Disk Space Cleaner** (v1.0.2, macOS 15+, 9 interface languages), a native SwiftUI disk cleaner distributed exclusively on the **Mac App Store** inside Apple's **App Sandbox**—no root password, no persistent background helper daemon, and Full Disk Access strictly optional.
 
 Instead of lumping files into an opaque "System Junk" number, CleanBit lets you tackle the user-space portion of System Data in three transparent steps:
 
@@ -141,7 +141,7 @@ Instead of lumping files into an opaque "System Junk" number, CleanBit lets you 
 
 - Need to pick a tool across free, open-source, or App Store options? Compare them in [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/), [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/), [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/), [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/), and [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/).
 - Want to audit your drive from Terminal right now with zero installs? Generate a custom read-only script with the [Mac Disk Check Audit Generator](/tools/disk-check/).
-- Looking for a German guide? Read [Mac Systemdaten bereinigen & Cache sicher leeren](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/).
+- Looking for another language? Read [Mac Systemdaten bereinigen & Cache sicher leeren (Deutsch)](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/) or [Mac の「システムデータ」を減らす安全な方法（日本語）](/ja/guides/mac-system-data-huge-how-to-clear/).
 
 ## Frequently Asked Questions
 

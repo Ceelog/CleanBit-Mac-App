@@ -7,6 +7,13 @@
     <description>Xcode、node_modules、AI コーディングツールなど Mac のディスク容量整理ガイド。</description>
     <language>ja</language>
     <item>
+      <title>Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）</title>
+      <link>https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。</description>
+    </item>
+    <item>
       <title>Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法</title>
       <link>https://getcleanbit.app/ja/guides/mac-cache-delete-safely/</link>
       <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-cache-delete-safely/</guid>

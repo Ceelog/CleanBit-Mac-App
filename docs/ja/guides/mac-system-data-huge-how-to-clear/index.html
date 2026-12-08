@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026） — CleanBit</title>
+  <meta name="description" content="Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。" />
+  <link rel="canonical" href="https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (日本語)" href="https://getcleanbit.app/ja/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026） — CleanBit" />
+  <meta property="og:description" content="Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。" />
+  <meta property="og:url" content="https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026） — CleanBit" />
+  <meta name="twitter:description" content="Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。" />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）","description":"Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"ja","author":{"@type":"Organization","name":"CleanBit 開発者","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/","image":"https://getcleanbit.app/assets/screens/en-space.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://getcleanbit.app/ja/guides/"},{"@type":"ListItem","position":3,"name":"Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）","item":"https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mac の「システムデータ」が 100 GB 以上に肥大化するのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"macOS はアプリ・書類・写真・メールに当てはまらないデータをまとめて「システムデータ」に集計します。100 GB を超える主な原因は、APFS ローカルスナップショット（Time Machine）、~/Library/Caches や ~/Library/Application Support に溜まったキャッシュ・削除済みアプリの残留データ、Xcode の DerivedData やシミュレータ、Docker 仮想ディスクやローカル AI モデル、適用待ちの macOS アップデート、そしてクラッシュが多い環境での com.apple.coresymbolicationd 肥大などです。"}},{"@type":"Question","name":"Mac の「システムデータ」は削除しても安全ですか？","acceptedAnswer":{"@type":"Answer","text":"/System・/Library/Caches・/private/var などのシステムフォルダを闇雲に削除するのは危険です。一方で、ホームフォルダ内の確認済みユーザー領域（不要な .dmg/.pkg インストーラ、アプリ終了後のサードパーティ製キャッシュ、削除済みアプリの残留フォルダ、再生成可能な Xcode／パッケージキャッシュ）をゴミ箱経由で整理するのは安全です。"}},{"@type":"Question","name":"ゴミ箱を空にしても「システムデータ」が減らないのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"主な理由は 2 つあります。1 つ目は APFS ローカルスナップショット が削除済みファイルのブロックを保持し続けているケースで、Time Machine バックアップを完了するか空き容量が減ると macOS が自動解放します。2 つ目は ストレージ画面の集計遅延 で、Spotlight のインデックス更新が終わるまで数分待つ、または再起動することで表示が反映されます。"}},{"@type":"Question","name":"APFS スナップショットや coresymbolicationd が原因か確認する方法は？","acceptedAnswer":{"@type":"Answer","text":"sudo を使わない 2 つの読み取り専用コマンドで確認できます。tmutil listlocalsnapshots / でローカルの Time Machine スナップショット一覧を、symbolscache status で root 所有の com.apple.coresymbolicationd キャッシュ容量を確認できます。どちらもファイルを削除しません。"}},{"@type":"Question","name":"Mac App Store のクリーナーアプリで「システムデータ」は全部消せますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。Mac App Store で配布されるアプリはすべて Apple の App Sandbox 内で動作し root 権限を持たないため、APFS ローカルスナップショットや /System/Library/Caches、OS アップデート一時領域には触れません。CleanBit のようなサンドボックスアプリが担うのは、ホームフォルダ内にあるユーザーキャッシュ・残留ファイル・古いインストーラ・開発／AI データの安全な可視化と整理です。"}},{"@type":"Question","name":"「システムデータ」を減らすと Mac の動作は速くなりますか？","acceptedAnswer":{"@type":"Answer","text":"空き容量が十分にある Mac でキャッシュを消しても、CPU 性能が上がったり RAM が増えたりすることはありません（キャッシュ再生成のため初回起動はむしろ少し遅くなることがあります）。一方で、SSD の空き容量が 10〜15% 未満まで逼迫している状態では、空き容量を回復することで macOS の仮想メモリ（スワップ）やアップデート処理の余裕が戻り、不安定さやフリーズの解消につながります。"}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/ja/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/ja/#features">機能</a>
+        <a href="/ja/#safety">安全性</a>
+        <a href="/ja/guides/" class="active">ガイド</a>
+        <a href="/tools/disk-check/" class="">容量チェック</a>
+        <a href="/ja/#pricing">料金</a>
+        <a href="/support/" class="">サポート</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/" hreflang="en">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/mac-system-data-huge-how-to-clear/" hreflang="ja" class="is-current" aria-current="page">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/ja/">CleanBit</a>
+        <span>/</span>
+        <a href="/ja/guides/">ガイド</a>
+        <span>/</span>
+        <span>Mac ストレージ</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac ストレージ</div>
+            <h1>Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）</h1>
+            <p class="article-lead">Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。</p>
+            <div class="article-meta">
+              <span>CleanBit 開発者</span>
+              <span>·</span>
+              <span>更新日 2026-12-08</span>
+              <span>·</span>
+              <span>5 分で読めます</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>macOS の「システムデータ」は、アプリ・書類・写真・メールなど明確なカテゴリに収まらないファイル全般の合計です。中身は大きく「<code>~/Library</code> 内のキャッシュ・アプリ残留・開発データなど自分で安全に減らせるユーザー領域」と、「APFS ローカルスナップショット・保留中の OS アップデート・<code>/System/Library/Caches</code> など macOS 側が管理する領域」に分かれます。</strong> まずは Terminal を使わない Finder・システム設定の手順でユーザー領域を整理でき、視覚的に中身と影響を確認しながらまとめて整理したい場合は、App Sandbox 対応の <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store 版 CleanBit</a></strong>（スキャン無制限・初回 2 回クリーン無料）も使えます。一方、APFS スナップショットやシステム保護領域はどのサンドボックスアプリでも直接削除できないため、macOS 標準機能や Apple 公式コマンドで確認します。</p>
+<p><strong>システム設定 → 一般 → ストレージ</strong> を開いたときに、灰色の <strong>「システムデータ」</strong> が 80 GB、150 GB、あるいは 300 GB 以上を占めていると、思わず強いコマンドや一括削除ツールで消したくなります。しかし、システムデータには消してよいキャッシュと OS 管理領域が混在しているため、<strong>「自分で安全に減らせる部分」と「OS に任せる部分」を切り分けること</strong> が最も確実で安全な近道です。</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>1 ファイルも消さずに原因を把握する：</strong> インストール不要・削除処理ゼロの読み取り専用コマンドを自動生成したい方は <a href="/tools/disk-check/">Mac ディスクチェックツール（<code>du</code>・<code>tmutil</code>・<code>symbolscache status</code> 対応）</a> を使えます。画面上でフォルダ容量と安全区分を確認したい方は <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store で CleanBit を無料スキャン試用する →</a></strong></p></aside>
+<h2 id="mac-のシステムデータが肥大化する-3-つの正体">Mac の「システムデータ」が肥大化する 3 つの正体<a class="heading-anchor" href="#mac-のシステムデータが肥大化する-3-つの正体" aria-label="Link to section">#</a></h2>
+<p>macOS のストレージ画面では「システムデータ」の内訳が表示されないため原因が見えにくくなります。実務上、肥大化している Mac のほとんどは次の 3 層に分類できます。</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">層（分類）</th><th style="text-align:left">よくある肥大化の原因</th><th style="text-align:left">主な保存場所</th><th style="text-align:left">手動で減らして安全？</th><th style="text-align:left">App Sandbox クリーナーで整理可能？</th></tr></thead><tbody><tr><td style="text-align:left"><strong>日常のユーザー領域</strong></td><td style="text-align:left">アプリ・ブラウザキャッシュ、削除済みアプリの残留データ、ログ、メール／メッセージの重い添付ファイル、古い <code>.dmg</code>/<code>.pkg</code> インストーラ</td><td style="text-align:left"><code>~/Library/Caches</code>、<code>~/Library/Application Support</code>、<code>~/Library/Containers</code>、<code>~/Library/Logs</code>、<code>~/Downloads</code></td><td style="text-align:left"><strong>はい</strong>（起動中アプリを終了し、中身を確認してからゴミ箱へ）</td><td style="text-align:left"><strong>はい</strong>（許可したホームフォルダ内；ゴミ箱・Safari・他アプリコンテナは任意のフルディスクアクセスで対応）</td></tr><tr><td style="text-align:left"><strong>開発・AI ツールの領域</strong></td><td style="text-align:left">Xcode <code>DerivedData</code>、古い <code>iOS DeviceSupport</code>、<code>CoreSimulator/Devices</code>、<code>npm</code>/<code>uv</code>/Homebrew キャッシュ、<code>node_modules</code>、Claude Code／Codex セッション、Docker <code>Docker.raw</code>、ローカル AI モデル</td><td style="text-align:left"><code>~/Library/Developer</code>、<code>~/.npm</code>、<code>~/.cache/uv</code>、<code>~/.claude</code>、<code>~/.codex</code>、各プロジェクトフォルダ、<code>~/.cache/huggingface</code></td><td style="text-align:left"><strong>多くは可</strong>（Docker や <code>pnpm store</code> は公式 CLI を使用；ローカルモデルは再ダウンロード不要なら残す）</td><td style="text-align:left"><strong>キャッシュ・ビルド成果物・AI セッションは可</strong>（CleanBit ではローカルモデル・<code>pnpm store</code>・Docker 仮想ディスクは<strong>表示のみ・削除不可</strong>）</td></tr><tr><td style="text-align:left"><strong>macOS システム管理・root 専用領域</strong></td><td style="text-align:left"><strong>APFS ローカルスナップショット（Time Machine）</strong>、保留中の macOS アップデート、<code>/private/tmp</code>、root 所有の <code>/System/Library/Caches/com.apple.coresymbolicationd/data</code>、iCloud Drive のローカル保持データ</td><td style="text-align:left">ホームフォルダ外（APFS ボリュームメタデータ、<code>/System/Library/Caches</code>、<code>/Library/Caches</code>）</td><td style="text-align:left"><strong><code>rm -rf</code> は厳禁</strong>（macOS の自動解放・再起動・Finder「ダウンロードを削除」・Apple 標準 <code>symbolscache</code> で対処）</td><td style="text-align:left"><strong>いいえ</strong>（Apple の App Sandbox 外のため、サンドボックス版アプリは削除できません）</td></tr></tbody></table></div>
+<h2 id="1-台の開発用-mac-で実測したシステムデータ周辺の内訳">1 台の開発用 Mac で実測した「システムデータ」周辺の内訳<a class="heading-anchor" href="#1-台の開発用-mac-で実測したシステムデータ周辺の内訳" aria-label="Link to section">#</a></h2>
+<p>ホームフォルダ内のキャッシュや開発データがどれほど急速に膨らむかを示すため、<strong>1 台の開発用 Mac</strong> で読み取り専用スキャンと <code>du</code> 計測を行った最新の実測値（2026 年 12 月計測）を共有します。</p>
+<ul><li><strong>CleanBit スキャンエンジン（サンドボックス外プローブ、所要 9.8 秒）</strong>：合計 <strong>160.57 GB</strong> を検出し、うち <strong>93.25 GB</strong> を安全に整理可能な推奨対象として特定しました。</li><li><strong>日常キャッシュ：</strong> アプリキャッシュ（<code>~/Library/Caches</code>）<strong>6.6 GB</strong> ＋ Chrome ディスクキャッシュ <strong>4.92 GB</strong></li><li><strong>Xcode・シミュレータ関連：</strong> Xcode <code>DerivedData</code> <strong>25.89 GB</strong>、古い <code>iOS DeviceSupport</code> <strong>40.21 GB</strong>（最新 2 版を保護しつつ <strong>25.9 GB</strong> を整理可能）、停止済みシミュレータ内キャッシュ <strong>34.09 GB</strong>（うち <strong>27.06 GB</strong> を整理可能）、Xcode Archives <strong>1.8 GB</strong>（要確認）</li><li><strong>パッケージマネージャ：</strong> <code>uv</code> キャッシュ <strong>12.35 GB</strong>、<code>npm</code> キャッシュ <strong>4.33 GB</strong>、Bun キャッシュ <strong>758.9 MB</strong>、SwiftPM キャッシュ <strong>601.6 MB</strong>、Homebrew ダウンロード <strong>456.3 MB</strong>、<code>pnpm store</code> <strong>7.69 GB</strong>（表示のみ：<code>pnpm store prune</code> で整理）</li><li><strong>AI ツール・ローカルモデル：</strong> 古い Claude Code バージョン <strong>1.03 GB</strong>（整理可能 <strong>667 MB</strong>）＋ Hugging Face モデル <strong>19.05 GB</strong>（表示のみ・削除不可）＋ PyTorch モデルキャッシュ <strong>377.7 MB</strong>（表示のみ）</li><li><strong>同一 Mac での <code>du</code> 計測（フォルダ全体の占有サイズであり、そのまま全部消せる容量ではありません）：</strong> ホーム内の 308 個の <code>node_modules</code> が合計 <strong>67.4 GB</strong>、<code>CoreSimulator/Devices</code> が <strong>51.7 GB</strong>、VS Code の Application Support が <strong>5.9 GB</strong>、<code>~/.codex</code> が <strong>4.8 GB</strong>、<code>~/.claude</code> が <strong>1.5 GB</strong>。</li></ul>
+<p>開発をしていない一般的な Mac でも、ブラウザキャッシュ、削除済みアプリの <code>~/Library/Application Support</code> 残留フォルダ、メッセージ／メールの動画添付ファイル、古い <code>.dmg</code> だけで 20〜60 GB に達するケースは珍しくありません。</p>
+<h2 id="パート-1terminal-を使わずにシステムデータを減らす-5-ステップfinderシステム設定">パート 1：Terminal を使わずに「システムデータ」を減らす 5 ステップ（Finder・システム設定）<a class="heading-anchor" href="#パート-1terminal-を使わずにシステムデータを減らす-5-ステップfinderシステム設定" aria-label="Link to section">#</a></h2>
+<p>コマンド操作に慣れていない日常ユーザーの方は、まず以下の 5 つを上から順に試してください。管理者パスワードや危険なシステム変更は一切不要です。</p>
+<h3 id="ステップ-1ストレージ計算の完了を待ち標準カテゴリから整理する">ステップ 1：ストレージ計算の完了を待ち、標準カテゴリから整理する<a class="heading-anchor" href="#ステップ-1ストレージ計算の完了を待ち標準カテゴリから整理する" aria-label="Link to section">#</a></h3>
+<ol><li><strong>システム設定 → 一般 → ストレージ</strong> を開き、2〜3 分待ちます（Spotlight の再計算中は未分類のデータが一時的に「システムデータ」へ合算されて大きく見えることがあります）。</li><li><strong>「書類」</strong> の横にある情報ボタン（<code>i</code>）から大容量ファイルや古いダウンロードを確認します。</li><li><strong>「メッセージ」</strong> と <strong>「メール」</strong> の <code>i</code> ボタンを開き、不要になった巨大な動画・画像添付ファイルを整理します。</li><li><strong>「ゴミ箱を自動的に空にする」</strong> をオンにするか、すでにゴミ箱へ入っている古いファイルを空にします。</li></ol>
+<h3 id="ステップ-2ダウンロードフォルダの古いインストーラを片付ける">ステップ 2：ダウンロードフォルダの古いインストーラを片付ける<a class="heading-anchor" href="#ステップ-2ダウンロードフォルダの古いインストーラを片付ける" aria-label="Link to section">#</a></h3>
+<p>すでにインストールを終えた <code>.dmg</code>・<code>.pkg</code>・<code>.iso</code>・<code>.xip</code> ファイルは、1 本で 500 MB〜数 GB を占有したまま残りがちです。</p>
+<ol><li><strong>Finder → ダウンロード</strong> を開き、<code>Command + 2</code>（リスト表示）に切り替えます。</li><li><strong>サイズ</strong> で並べ替えるか、検索欄で <code>.dmg</code> / <code>.pkg</code> を絞り込みます。</li><li>不要なインストーラを <code>Command + Delete</code> でゴミ箱へ移動し、確認後にゴミ箱を空にします。</li></ol>
+<h3 id="ステップ-3finder-から-librarycaches-と-libraryapplication-support-を安全に確認する">ステップ 3：Finder から <code>~/Library/Caches</code> と <code>~/Library/Application Support</code> を安全に確認する<a class="heading-anchor" href="#ステップ-3finder-から-librarycaches-と-libraryapplication-support-を安全に確認する" aria-label="Link to section">#</a></h3>
+<ol><li>まず開いているアプリをすべて終了（<code>Command + Q</code>）します（起動中のキャッシュを消すと不具合や再膨張の原因になります）。</li><li>Finder で <code>Shift + Command + G</code>（フォルダへ移動）を押し、<code>~/Library/Caches</code> と入力して <strong>Return</strong> を押します。</li><li>リスト表示（<code>Command + 2</code>）にして <code>Command + J</code> を開き、<strong>「すべてのサイズを計算」</strong> にチェックを入れます。</li><li>サイズが大きいフォルダのうち、<strong>起動していない明確なサードパーティ製アプリのフォルダだけ</strong> を選びます（<code>com.apple.*</code>、パスワード管理、クラウド同期、正体不明のフォルダはスキップ）。<code>Command + Delete</code> でいったん <strong>ゴミ箱へ移動</strong> し、アプリが正常起動することを確認してからゴミ箱を空にします（詳しいフォルダ別ルールは <a href="/ja/guides/mac-cache-delete-safely/">Mac のキャッシュ削除は安全？容量を減らす手順</a> をご覧ください）。</li><li>次に <code>Shift + Command + G</code> で <code>~/Library/Application Support</code> を開き、<strong>すでにアンインストール済みのアプリが残した巨大フォルダだけ</strong>（旧動画編集ソフトや削除済みゲーム等）を同様に確認します。現在使っているアプリのフォルダは絶対に消さないでください。</li></ol>
+<h3 id="ステップ-4icloud-drive-のローカル保持だけを手放すクラウドから消さない">ステップ 4：iCloud Drive のローカル保持だけを手放す（クラウドから消さない）<a class="heading-anchor" href="#ステップ-4icloud-drive-のローカル保持だけを手放すクラウドから消さない" aria-label="Link to section">#</a></h3>
+<p>iCloud Drive のファイルがローカル SSD を圧迫している場合は、<strong>Finder → iCloud Drive</strong> でオフライン不要な大容量フォルダを右クリックし、<strong>「ダウンロードを削除」</strong> を選びます。クラウド上にはデータを残したまま Mac の空き容量だけを取り戻せます（<strong>「ゴミ箱に入れる」は全デバイスから消えるため絶対に選ばないでください</strong>）。</p>
+<h3 id="ステップ-5保留中の-macos-アップデートを完了しtime-machine-接続後に再起動する">ステップ 5：保留中の macOS アップデートを完了し、Time Machine 接続後に再起動する<a class="heading-anchor" href="#ステップ-5保留中の-macos-アップデートを完了しtime-machine-接続後に再起動する" aria-label="Link to section">#</a></h3>
+<ul><li>ダウンロード済みの <strong>macOS アップデート</strong> は適用するまで 10〜20 GB がシステムデータに留まります。</li><li><strong>Time Machine</strong> を使っている場合、バックアップ用外付けドライブを接続して 1 回バックアップを完了させると、溜まっていた <strong>APFS ローカルスナップショット</strong> が整理されやすくなります。</li><li>最後に <strong>Mac を再起動</strong> すると、<code>/private/tmp</code> や一時的なスワップファイルが macOS によって解放されます。</li></ul>
+<h2 id="パート-2見えない-100-gb-超を特定する読み取り専用-terminal-チェック">パート 2：見えない 100 GB 超を特定する読み取り専用 Terminal チェック<a class="heading-anchor" href="#パート-2見えない-100-gb-超を特定する読み取り専用-terminal-チェック" aria-label="Link to section">#</a></h2>
+<p>パート 1 を試しても「Finder で見える合計容量とストレージ画面の差が 50〜200 GB 以上ある」という場合は、Terminal で次の <strong>100% 読み取り専用コマンド</strong> を実行して隠れた原因を特定します。いずれもファイルを 1 つも削除しません。</p>
+<h3 id="1-apfs-ローカルスナップショットの有無を確認する">1. APFS ローカルスナップショットの有無を確認する<a class="heading-anchor" href="#1-apfs-ローカルスナップショットの有無を確認する" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># ローカルの APFS スナップショット一覧を表示（読み取り専用）
+tmutil listlocalsnapshots /</code></pre></div>
+<p><code>com.apple.TimeMachine.*</code> が大量に並んでいる場合、大きなファイルを削除した直後でもスナップショットがデータブロックを保持しているため、システムデータが減らないことがあります。通常は空き容量が逼迫すると macOS が自動で解放しますが、急ぐ場合は macOS に対して安全に間引きを依頼できます。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 任意：macOS に最大 20 GB 分のローカルスナップショット解放を依頼
+tmutil thinlocalsnapshots / 20000000000 1</code></pre></div>
+<h3 id="2-root-専用-coresymbolicationd-キャッシュ肥大を確認するsudo-不要">2. root 専用 <code>coresymbolicationd</code> キャッシュ肥大を確認する（<code>sudo</code> 不要）<a class="heading-anchor" href="#2-root-専用-coresymbolicationd-キャッシュ肥大を確認するsudo-不要" aria-label="Link to section">#</a></h3>
+<p>開発やテストでアプリのクラッシュ・Xcode テストが頻発した Mac では、root 所有の <code>/System/Library/Caches/com.apple.coresymbolicationd/data</code> が <strong>100〜200 GB 以上</strong> に膨れ上がることがあります。通常の <code>du</code> やサンドボックスアプリからは中身が見えないため、「どこにも巨大フォルダがないのにシステムデータだけ 200 GB」という現象の典型的な盲点です。</p>
+<p>サイズ確認だけであれば <strong><code>sudo</code> なし</strong> で Apple 標準の <code>symbolscache</code> コマンドが使えます。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># coresymbolicationd シンボルキャッシュの現在サイズを確認（読み取り専用・root 不要）
+symbolscache status</code></pre></div>
+<p>数百 MB 程度であれば正常なので触る必要はありません。数十〜数百 GB に異常肥大している場合のみ、Apple 標準コマンド（<code>sudo symbolscache delete</code>）でクリアして再起動してください。</p>
+<h3 id="3-library-内で最も容量を使っている上位フォルダを調べる読み取り専用">3. <code>~/Library</code> 内で最も容量を使っている上位フォルダを調べる（読み取り専用）<a class="heading-anchor" href="#3-library-内で最も容量を使っている上位フォルダを調べる読み取り専用" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># ユーザー Library 内の容量上位 15 フォルダを表示（読み取り専用）
+du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -15</code></pre></div>
+<p><code>~/Library/Developer</code>・<code>~/Library/Caches</code>・<code>~/Library/Containers</code> が上位を占めていた場合は、<a href="/ja/guides/mac-cache-delete-safely/">Mac のキャッシュ削除ガイド</a> や英語の専門ガイド（<a href="/guides/is-xcode-deriveddata-safe-to-delete/">Xcode <code>DerivedData</code></a>、<a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/"><code>iOS DeviceSupport</code>・シミュレータ</a>、<a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/"><code>node_modules</code> 整理</a>、<a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code / Cursor / Codex</a>、<a href="/guides/claude-code-worktrees-disk-space-mac/">Git worktree</a>）もご活用ください。</p>
+<h2 id="パート-3ユーザー領域のシステムデータを-cleanbit-で視覚的に確認整理する">パート 3：ユーザー領域の「システムデータ」を CleanBit で視覚的に確認・整理する<a class="heading-anchor" href="#パート-3ユーザー領域のシステムデータを-cleanbit-で視覚的に確認整理する" aria-label="Link to section">#</a></h2>
+<p>私は <strong>CleanBit: Disk Space Cleaner</strong>（v1.0.2、macOS 15 以降、日本語を含む 9 言語 UI 対応）を開発しています。<strong>Mac App Store 専売・Apple App Sandbox 対応</strong> のネイティブ SwiftUI アプリで、root パスワードも常駐バックグラウンドヘルパーも不要、フルディスクアクセスも任意です。v1.0.2 では一部の不完全なアプリや外付けディスク上のリンク切れアプリが存在しても他アプリの残留データ整理をブロックしないよう、アンインストール検出もさらに安定化しました。</p>
+<p>中身の見えない「システムジャンク」を 1 ボタンで消すのではなく、CleanBit では次の 3 ステップでユーザー領域のシステムデータを安全に整理できます。</p>
+<ol><li><strong>無料のスマートスキャンで 3 段階に仕分け：</strong> 検出結果を <strong>「推奨」</strong>（アプリキャッシュ〔起動中アプリは自動ロック〕、ブラウザキャッシュ〔Cookie・履歴・パスワードは触らない〕、Xcode <code>DerivedData</code>、古い <code>iOS DeviceSupport</code>、停止済みシミュレータキャッシュ、12 種以上のパッケージキャッシュ、古い Claude Code バージョン）、<strong>「要確認」</strong>（初期未選択・<strong>必ずゴミ箱へ移動</strong>：古い <code>.dmg</code>/<code>.pkg</code> インストーラ、削除済みアプリ残留、Git 追跡を自動除外した <code>node_modules</code>/<code>target</code>/<code>.build</code>/<code>.venv</code>、期間指定できる Claude Code／Codex セッション）、<strong>「表示のみ」</strong>（Hugging Face・Ollama・LM Studio 等のローカルモデル、<code>pnpm store</code>、Docker 仮想ディスク：把握専用で削除不可）に分けて表示します。</li><li><strong>「容量分析」で巨大フォルダを階層ドリルダウン：</strong> Terminal を使わずにホームフォルダ内のどのディレクトリが何十 GB 占めているかをツリー表示で追いかけられ、<strong>「大きなファイル」</strong> やバイト完全一致の <strong>「重複ファイル」</strong>（各組最低 1 つを必ず保持）も同時に確認できます。</li><li><strong>削除直前の確認画面で「ゴミ箱へ移動」と「完全に削除」を明確分離：</strong> 実行直前にパス・ファイル実体・起動状態を再チェックし、ゴミ箱行きと完全削除の件数・サイズを分けて提示します（推奨キャッシュも設定でゴミ箱移動へ変更可能）。ファイル名・パス・内容が Mac の外へ送信されることはありません。</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-space.webp" alt="CleanBit の容量分析画面：ホームフォルダ内の大容量ディレクトリを階層ごとに確認" loading="lazy" decoding="async" /><figcaption>CleanBit の容量分析なら、Terminal を使わずにホームフォルダ内の巨大ディレクトリを階層ごとに確認できます。</figcaption></figure>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit の削除前確認画面：ゴミ箱へ移動と完全に削除を明確に分離して表示" loading="lazy" decoding="async" /><figcaption>要確認項目・ビルド成果物・AI セッション・アンインストール対象は必ずゴミ箱へ移動され、実行前に内訳が明示されます。</figcaption></figure>
+<p><strong>料金：</strong> スマートスキャン、容量分析、大きなファイル・重複確認、さらに <strong>最初の 2 回のクリーンは無料</strong>（アカウント登録不要）です。継続して回数無制限で使う場合は、月額（US 参考 $4.99）・年額（US 参考 $19.99）・<strong>買い切り Lifetime（US 参考 $29.99）</strong> から選べます（日本円の実価格は Mac App Store 上の表示をご確認ください）。</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>正直にお伝えしている App Sandbox の境界（CleanBit では消せないもの）：</strong> CleanBit は root 権限を使わず Apple の App Sandbox 内で動作するため、<strong>APFS ローカルスナップショット、保留中の macOS アップデート、<code>/System/Library/Caches</code>（<code>com.apple.coresymbolicationd</code> を含む）、<code>/Library/Caches</code>、<code>/private/tmp</code>、iCloud Drive 同期ファイルは削除できません。</strong> また、メモリ解放や「Mac の高速化」、ウイルス対策といった誇張機能は搭載していません。</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store で CleanBit を無料スキャン試用する →</a></strong></p>
+<h2 id="関連ガイドツール比較">関連ガイド・ツール比較<a class="heading-anchor" href="#関連ガイドツール比較" aria-label="Link to section">#</a></h2>
+<ul><li>日本語で無料・買い切り・App Sandbox 版の違いを比較したい方：<strong><a href="/ja/guides/best-mac-cleaner-apps-comparison/">Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証</a></strong></li><li><code>~/Library/Caches</code> やブラウザキャッシュの個別手順を知りたい方：<strong><a href="/ja/guides/mac-cache-delete-safely/">Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法</a></strong></li><li>CleanBit の機能と安全設計の全体像：<a href="/ja/">CleanBit 日本語トップページ</a></li><li>インストール不要で現在の占有箇所を Terminal で確認したい方：<a href="/tools/disk-check/">Mac ディスクチェックツール（読み取り専用）</a></li><li>英語・ドイツ語版ガイド：<a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely（英語）</a> ／ <a href="/de/guides/mac-systemdaten-und-cache-sicher-loeschen/">Mac Systemdaten bereinigen &amp; Cache sicher leeren（ドイツ語）</a></li></ul>
+<h2 id="よくある質問faq">よくある質問（FAQ）<a class="heading-anchor" href="#よくある質問faq" aria-label="Link to section">#</a></h2>
+<h3 id="mac-のシステムデータが-100-gb-以上に肥大化するのはなぜですか">Mac の「システムデータ」が 100 GB 以上に肥大化するのはなぜですか？<a class="heading-anchor" href="#mac-のシステムデータが-100-gb-以上に肥大化するのはなぜですか" aria-label="Link to section">#</a></h3>
+<p>macOS はアプリ・書類・写真・メールに当てはまらないデータをまとめて「システムデータ」に集計します。100 GB を超える主な原因は、<strong>APFS ローカルスナップショット（Time Machine）</strong>、<code>~/Library/Caches</code> や <code>~/Library/Application Support</code> に溜まったキャッシュ・削除済みアプリの残留データ、<strong>Xcode の <code>DerivedData</code> やシミュレータ</strong>、Docker 仮想ディスクやローカル AI モデル、適用待ちの macOS アップデート、そしてクラッシュが多い環境での <code>com.apple.coresymbolicationd</code> 肥大などです。</p>
+<h3 id="mac-のシステムデータは削除しても安全ですか">Mac の「システムデータ」は削除しても安全ですか？<a class="heading-anchor" href="#mac-のシステムデータは削除しても安全ですか" aria-label="Link to section">#</a></h3>
+<p><code>/System</code>・<code>/Library/Caches</code>・<code>/private/var</code> などのシステムフォルダを闇雲に削除するのは危険です。一方で、ホームフォルダ内の確認済みユーザー領域（不要な <code>.dmg</code>/<code>.pkg</code> インストーラ、アプリ終了後のサードパーティ製キャッシュ、削除済みアプリの残留フォルダ、再生成可能な Xcode／パッケージキャッシュ）をゴミ箱経由で整理するのは安全です。</p>
+<h3 id="ゴミ箱を空にしてもシステムデータが減らないのはなぜですか">ゴミ箱を空にしても「システムデータ」が減らないのはなぜですか？<a class="heading-anchor" href="#ゴミ箱を空にしてもシステムデータが減らないのはなぜですか" aria-label="Link to section">#</a></h3>
+<p>主な理由は 2 つあります。1 つ目は <strong>APFS ローカルスナップショット</strong> が削除済みファイルのブロックを保持し続けているケースで、Time Machine バックアップを完了するか空き容量が減ると macOS が自動解放します。2 つ目は <strong>ストレージ画面の集計遅延</strong> で、Spotlight のインデックス更新が終わるまで数分待つ、または再起動することで表示が反映されます。</p>
+<h3 id="apfs-スナップショットや-coresymbolicationd-が原因か確認する方法は">APFS スナップショットや <code>coresymbolicationd</code> が原因か確認する方法は？<a class="heading-anchor" href="#apfs-スナップショットや-coresymbolicationd-が原因か確認する方法は" aria-label="Link to section">#</a></h3>
+<p><code>sudo</code> を使わない 2 つの読み取り専用コマンドで確認できます。<code>tmutil listlocalsnapshots /</code> でローカルの Time Machine スナップショット一覧を、<code>symbolscache status</code> で root 所有の <code>com.apple.coresymbolicationd</code> キャッシュ容量を確認できます。どちらもファイルを削除しません。</p>
+<h3 id="mac-app-store-のクリーナーアプリでシステムデータは全部消せますか">Mac App Store のクリーナーアプリで「システムデータ」は全部消せますか？<a class="heading-anchor" href="#mac-app-store-のクリーナーアプリでシステムデータは全部消せますか" aria-label="Link to section">#</a></h3>
+<p>いいえ。Mac App Store で配布されるアプリはすべて Apple の <strong>App Sandbox</strong> 内で動作し root 権限を持たないため、APFS ローカルスナップショットや <code>/System/Library/Caches</code>、OS アップデート一時領域には触れません。CleanBit のようなサンドボックスアプリが担うのは、ホームフォルダ内にあるユーザーキャッシュ・残留ファイル・古いインストーラ・開発／AI データの安全な可視化と整理です。</p>
+<h3 id="システムデータを減らすと-mac-の動作は速くなりますか">「システムデータ」を減らすと Mac の動作は速くなりますか？<a class="heading-anchor" href="#システムデータを減らすと-mac-の動作は速くなりますか" aria-label="Link to section">#</a></h3>
+<p>空き容量が十分にある Mac でキャッシュを消しても、CPU 性能が上がったり RAM が増えたりすることはありません（キャッシュ再生成のため初回起動はむしろ少し遅くなることがあります）。一方で、SSD の空き容量が 10〜15% 未満まで逼迫している状態では、空き容量を回復することで macOS の仮想メモリ（スワップ）やアップデート処理の余裕が戻り、不安定さやフリーズの解消につながります。</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>視覚的に確認してから安全に整理したい方へ</h3>
+              <p>CleanBit は App Sandbox 対応の Mac App Store ツールです。削除前にすべての項目と影響を確認でき、スキャンと初回 2 回のクリーンは無料です。</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store でダウンロード</a>
+          </aside>
+
+          <p class="disclosure-note">CleanBit 開発者が AI 補助を用いて執筆し、1 台の開発用 Mac での実測データに基づいて作成しています。</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">関連ガイド</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/ja/guides/mac-cache-delete-safely/">
+                <div>
+                  <div class="guide-meta"><span>Mac ストレージ</span><span>·</span><span>3 分で読めます</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法</h3>
+                </div>
+                <span class="guide-more">ガイドを読む →</span>
+              </a><a class="card guide-card" href="/ja/guides/best-mac-cleaner-apps-comparison/">
+                <div>
+                  <div class="guide-meta"><span>比較・選び方</span><span>·</span><span>6 分で読めます</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証</h3>
+                </div>
+                <span class="guide-more">ガイドを読む →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">目次</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#mac-のシステムデータが肥大化する-3-つの正体">Mac の「システムデータ」が肥大化する 3 つの正体</a></li><li class="toc-h2"><a href="#1-台の開発用-mac-で実測したシステムデータ周辺の内訳">1 台の開発用 Mac で実測した「システムデータ」周辺の内訳</a></li><li class="toc-h2"><a href="#パート-1terminal-を使わずにシステムデータを減らす-5-ステップfinderシステム設定">パート 1：Terminal を使わずに「システムデータ」を減らす 5 ステップ（Finder・システム設定）</a></li><li class="toc-h3"><a href="#ステップ-1ストレージ計算の完了を待ち標準カテゴリから整理する">ステップ 1：ストレージ計算の完了を待ち、標準カテゴリから整理する</a></li><li class="toc-h3"><a href="#ステップ-2ダウンロードフォルダの古いインストーラを片付ける">ステップ 2：ダウンロードフォルダの古いインストーラを片付ける</a></li><li class="toc-h3"><a href="#ステップ-3finder-から-librarycaches-と-libraryapplication-support-を安全に確認する">ステップ 3：Finder から ~/Library/Caches と ~/Library/Application Support を安全に確認する</a></li><li class="toc-h3"><a href="#ステップ-4icloud-drive-のローカル保持だけを手放すクラウドから消さない">ステップ 4：iCloud Drive のローカル保持だけを手放す（クラウドから消さない）</a></li><li class="toc-h3"><a href="#ステップ-5保留中の-macos-アップデートを完了しtime-machine-接続後に再起動する">ステップ 5：保留中の macOS アップデートを完了し、Time Machine 接続後に再起動する</a></li><li class="toc-h2"><a href="#パート-2見えない-100-gb-超を特定する読み取り専用-terminal-チェック">パート 2：見えない 100 GB 超を特定する読み取り専用 Terminal チェック</a></li><li class="toc-h3"><a href="#1-apfs-ローカルスナップショットの有無を確認する">1. APFS ローカルスナップショットの有無を確認する</a></li><li class="toc-h3"><a href="#2-root-専用-coresymbolicationd-キャッシュ肥大を確認するsudo-不要">2. root 専用 coresymbolicationd キャッシュ肥大を確認する（sudo 不要）</a></li><li class="toc-h3"><a href="#3-library-内で最も容量を使っている上位フォルダを調べる読み取り専用">3. ~/Library 内で最も容量を使っている上位フォルダを調べる（読み取り専用）</a></li><li class="toc-h2"><a href="#パート-3ユーザー領域のシステムデータを-cleanbit-で視覚的に確認整理する">パート 3：ユーザー領域の「システムデータ」を CleanBit で視覚的に確認・整理する</a></li><li class="toc-h2"><a href="#関連ガイドツール比較">関連ガイド・ツール比較</a></li><li class="toc-h2"><a href="#よくある質問faq">よくある質問（FAQ）</a></li><li class="toc-h3"><a href="#mac-のシステムデータが-100-gb-以上に肥大化するのはなぜですか">Mac の「システムデータ」が 100 GB 以上に肥大化するのはなぜですか？</a></li><li class="toc-h3"><a href="#mac-のシステムデータは削除しても安全ですか">Mac の「システムデータ」は削除しても安全ですか？</a></li><li class="toc-h3"><a href="#ゴミ箱を空にしてもシステムデータが減らないのはなぜですか">ゴミ箱を空にしても「システムデータ」が減らないのはなぜですか？</a></li><li class="toc-h3"><a href="#apfs-スナップショットや-coresymbolicationd-が原因か確認する方法は">APFS スナップショットや coresymbolicationd が原因か確認する方法は？</a></li><li class="toc-h3"><a href="#mac-app-store-のクリーナーアプリでシステムデータは全部消せますか">Mac App Store のクリーナーアプリで「システムデータ」は全部消せますか？</a></li><li class="toc-h3"><a href="#システムデータを減らすと-mac-の動作は速くなりますか">「システムデータ」を減らすと Mac の動作は速くなりますか？</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · App Sandbox</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">確認するまで何も削除しません。スキャン無料・初回 2 回クリーン無料。</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store で見る</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 言語対応 · 買い切り対応</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 言語対応 · Mac App Store 専売。
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/tools/disk-check/">容量チェック</a>
+        <a href="/support/">サポート</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/ja/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>

@@ -10,7 +10,7 @@
 - Mac App Store: https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website&mt=8
 - Product Demo Video (YouTube): https://www.youtube.com/watch?v=SQDQhvJGRfY
 - Requirements: macOS 15+, App Sandbox (no root, no background helper daemon)
-- Version & Languages: v1.0.1 supports 9 languages (English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, Spanish, Russian) following macOS system language, plus per-group cleaning in Smart Scan.
+- Version & Languages: v1.0.2 supports 9 interface languages (English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, Spanish, Russian) following macOS system language, plus per-group cleaning in Smart Scan and safer uninstalled-app detection.
 - Pricing: Free scanning & 2 free cleans; $4.99/mo, $19.99/yr, or $29.99 lifetime one-time purchase
 - Safety Model: Recommended caches rebuild automatically (deleted permanently by default, Trash optional); Review items, project build artifacts, manual selections, and uninstalled apps always move to Trash; Info Only items (local AI models, pnpm store, Docker disk image) are never deleted.
 
@@ -33,6 +33,7 @@
 - [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/): 实测并对比 2026 年主流 Mac 清理工具与 CleanMyMac 替代方案：涵盖 Mac App Store 沙盒买断、免费开源、可视化空间分析与开发者命令行工具，讲清权限与边界。
 
 ## Japanese Guides
+- [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/): Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。
 - [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/): Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）を安全に削除して容量を減らす手順を解説。Finder 操作、開発用 Mac の実測データ、注意点付き。
 - [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/): 2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。
 

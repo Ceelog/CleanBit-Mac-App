@@ -23,7 +23,7 @@ CleanBit is a native SwiftUI disk space cleaner built for macOS 15+ and distribu
   - **AI Tools & Sessions:** Old Claude Code versions, Claude desktop caches, and date-filtered Claude Code / Codex sessions; local models (Hugging Face, Ollama, LM Studio) are listed as info-only
 - **Space Analysis, Large Files, Duplicates & App Uninstaller:** Visual folder map, Spotlight-assisted large file search, byte-identical duplicate finder (always keeping at least one copy), and clean app removal.
 - **Sandboxed & Honest:** Runs in macOS App Sandbox with no root privileges and no background helper daemon. File names, paths, and file contents never leave your Mac.
-- **9 Languages & Per-Group Cleaning (v1.0.1):** Supports English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, Spanish, and Russian (following macOS system language), plus per-group cleaning inside Smart Scan.
+- **9 Interface Languages & Per-Group Cleaning (v1.0.2):** Supports English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, Spanish, and Russian (following macOS system language), plus per-group cleaning inside Smart Scan and safer uninstalled-app detection.
 
 ## Guides
 
@@ -45,6 +45,7 @@ Practical Mac storage guides with manual Terminal and Finder steps:
 - [Mac 上怎么找出并安全清理旧的 `node_modules`？](https://getcleanbit.app/zh/guides/mac-delete-node-modules/)
 - [Mac Systemdaten bereinigen & Cache sicher leeren (2026)](https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/)
+- [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/)
 - [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/)
 - [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/)
 
