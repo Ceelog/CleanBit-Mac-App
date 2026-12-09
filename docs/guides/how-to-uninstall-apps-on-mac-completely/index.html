@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely) — CleanBit</title>
+  <meta name="description" content="Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely) — CleanBit" />
+  <meta property="og:description" content="Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-uninstall.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely) — CleanBit" />
+  <meta name="twitter:description" content="Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-uninstall.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)","description":"Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/","image":"https://getcleanbit.app/assets/screens/en-uninstall.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)","item":"https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does dragging an app to the Trash completely uninstall it on a Mac?","acceptedAnswer":{"@type":"Answer","text":"No. Dragging /Applications/AppName.app to the Trash removes only the application bundle. Supporting files—such as ~/Library/Caches, ~/Library/Application Support, ~/Library/Containers, ~/Library/Preferences, logs, and login agents—remain on your Mac until you remove them manually, run the app's official uninstaller, or use an app uninstaller."}},{"@type":"Question","name":"Where are leftover app files stored on macOS?","acceptedAnswer":{"@type":"Answer","text":"For most user-installed apps, leftovers live inside your personal Library folder (~/Library): primarily ~/Library/Application Support, ~/Library/Caches, ~/Library/Containers, ~/Library/Group Containers, ~/Library/Preferences (and ByHost), ~/Library/Saved Application State, ~/Library/Logs, ~/Library/HTTPStorages, ~/Library/WebKit, and ~/Library/LaunchAgents. Apps installed via .pkg installers can also place system-wide helpers in /Library/LaunchDaemons or /Library/Application Support."}},{"@type":"Question","name":"Is it safe to delete folders inside ~/Library/Application Support?","acceptedAnswer":{"@type":"Answer","text":"Only when you are certain the folder belongs exclusively to an app you have uninstalled and no longer need its local data, projects, or settings. Never delete folders belonging to apps you still use, Apple system folders (com.apple.*), or shared vendor directories (like Adobe or Microsoft) when sibling apps remain installed. Always move folders to the Trash first rather than deleting permanently so you can right-click → Put Back if needed."}},{"@type":"Question","name":"Why can't a sandboxed Mac App Store uninstaller delete system daemons or App Store app bundles?","acceptedAnswer":{"@type":"Answer","text":"Apple's App Sandbox intentionally prevents Mac App Store utilities from requesting root privileges or modifying protected /Library system directories, and apps like CleanBit also protect Mac App Store and Apple .app bundles from automated bundle deletion. For standard third-party apps, a sandboxed uninstaller can safely move the .app bundle and user-space ~/Library leftovers to the Trash; for .pkg apps that installed root-level daemons or drivers, the vendor's official uninstaller is always the safest tool."}},{"@type":"Question","name":"How do I remove leftover files from an app I already deleted weeks ago?","acceptedAnswer":{"@type":"Answer","text":"You can inspect ~/Library/Application Support, ~/Library/Caches, ~/Library/Containers, and ~/Library/Preferences in Finder (Shift + Command + G, List view with Calculate all sizes) and move folders belonging to clearly uninstalled apps to the Trash—or run CleanBit Smart Scan, which flags orphaned Uninstalled App leftovers in the Review tier (unchecked by default, moved to Trash only after you confirm)."}},{"@type":"Question","name":"Should I use a Mac App Store uninstaller or a free standalone tool like AppCleaner or Pearcleaner?","acceptedAnswer":{"@type":"Answer","text":"If you only want a free, single-purpose app uninstaller outside the Mac App Store, AppCleaner (freeware) and Pearcleaner (open source) are well-regarded choices—AppCleaner focuses strictly on drag-and-drop uninstalls, while Pearcleaner also finds orphaned files and Homebrew apps. If you prefer a Mac App Store–sandboxed app with no root helper that combines app uninstallation with everyday cache cleanup, visual space analysis, duplicate finding, and developer/AI coding cleanup in one tool (with 2 free cleans and a one-time lifetime option), CleanBit is built for that workflow."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-uninstall-apps-on-mac-completely/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac Storage</div>
+            <h1>How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)</h1>
+            <p class="article-lead">Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-09</span>
+              <span>·</span>
+              <span>12 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>Dragging an app from <code>/Applications</code> to the Trash only removes the <code>.app</code> bundle—it leaves behind caches, preferences, sandbox containers, logs, and <code>Application Support</code> data inside <code>~/Library</code> (and sometimes system-wide launch agents or daemons).</strong> To uninstall a Mac app completely, quit the app first, run its official uninstaller if it came from a <code>.pkg</code> installer, move the <code>.app</code> bundle to the Trash, and review only the matching leftover folders in <code>~/Library</code>—or inspect all of them visually in a sandboxed Mac App Store utility like <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Try CleanBit on the Mac App Store</a> — unlimited free scan and first 2 cleans free) so personal data stays unchecked by default and every removed item goes to the Trash.</p>
+<p>Most everyday Mac apps leave only a few megabytes behind, so dragging to the Trash is harmless for small utilities. Where leftovers genuinely hurt your storage is with Electron apps, creative suites, IDEs, browsers, messaging clients, games, and AI coding tools—whose <code>~/Library/Application Support</code> or <code>~/Library/Caches</code> folders can quietly stay at <strong>2–10+ GB</strong> long after the <code>.app</code> is gone.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to inspect where your Mac storage went without deleting a single file?</strong> Generate a zero-install, 100% read-only Terminal audit command with our <a href="/tools/disk-check/">Mac Disk Check tool</a>, or scan your apps and orphaned leftovers visually in <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<h2 id="why-dragging-a-mac-app-to-the-trash-leaves-files-behind">Why Dragging a Mac App to the Trash Leaves Files Behind<a class="heading-anchor" href="#why-dragging-a-mac-app-to-the-trash-leaves-files-behind" aria-label="Link to section">#</a></h2>
+<p>macOS keeps an application&#39;s executable code separate from the files it creates while running. Deleting <code>/Applications/Example.app</code> removes the app bundle itself, while its supporting files remain spread across your user Library (<code>~/Library</code>)—and, for apps installed via <code>.pkg</code> installers, occasionally in the root <code>/Library</code> directory:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Location</th><th style="text-align:left">What Lives Here</th><th style="text-align:left">Typical Risk When Removing</th><th style="text-align:left">Can Sandboxed App Store Uninstallers Inspect It?</th></tr></thead><tbody><tr><td style="text-align:left"><code>~/Library/Caches/</code></td><td style="text-align:left">Rebuildable web assets, thumbnails, update downloads (e.g., <code>.ShipIt</code>)</td><td style="text-align:left"><strong>Low</strong> (rebuilds if you reinstall; quit app first)</td><td style="text-align:left"><strong>Yes</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Logs/</code></td><td style="text-align:left">Diagnostic and crash logs</td><td style="text-align:left"><strong>Low</strong></td><td style="text-align:left"><strong>Yes</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Application Support/</code></td><td style="text-align:left">App databases, plugins, Electron caches, local workspaces, models</td><td style="text-align:left"><strong>Medium–High</strong> (may hold local settings, profiles, or projects—verify before deleting)</td><td style="text-align:left"><strong>Yes</strong> (inside user-authorized home folder)</td></tr><tr><td style="text-align:left"><code>~/Library/Containers/</code> &amp; <code>~/Library/Group Containers/</code></td><td style="text-align:left">Sandboxed app data and shared App Group data (<code>&lt;TeamID&gt;.&lt;bundleID&gt;</code>)</td><td style="text-align:left"><strong>Medium–High</strong> (contains user data; shared groups may serve companion apps)</td><td style="text-align:left"><strong>Yes</strong> (with optional Full Disk Access)</td></tr><tr><td style="text-align:left"><code>~/Library/Preferences/</code> (&amp; <code>ByHost/</code>)</td><td style="text-align:left"><code>.plist</code> settings files</td><td style="text-align:left"><strong>Low–Medium</strong> (resets preferences if you reinstall)</td><td style="text-align:left"><strong>Yes</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Saved Application State/</code></td><td style="text-align:left">Window positions and resume state (<code>.savedState</code>)</td><td style="text-align:left"><strong>Low</strong></td><td style="text-align:left"><strong>Yes</strong></td></tr><tr><td style="text-align:left"><code>~/Library/HTTPStorages/</code>, <code>WebKit/</code>, <code>Cookies/</code></td><td style="text-align:left">App-specific web storage and session cookies</td><td style="text-align:left"><strong>Medium</strong> (signs you out if you reinstall)</td><td style="text-align:left"><strong>Yes</strong></td></tr><tr><td style="text-align:left"><code>~/Library/LaunchAgents/</code> &amp; <code>~/Library/Application Scripts/</code></td><td style="text-align:left">Per-user login helpers and app scripts</td><td style="text-align:left"><strong>Medium</strong> (verify exact bundle ID; do not touch active companions)</td><td style="text-align:left"><strong>Yes</strong></td></tr><tr><td style="text-align:left"><code>/Library/LaunchDaemons/</code>, <code>/Library/Application Support/</code>, <code>/Library/Extensions/</code></td><td style="text-align:left">System-wide root helpers, VPNs, drivers, license services</td><td style="text-align:left"><strong>High</strong> (requires administrator password or vendor uninstaller)</td><td style="text-align:left"><strong>No</strong> (strictly outside Apple&#39;s App Sandbox)</td></tr></tbody></table></div>
+<h2 id="real-numbers-from-one-developer-mac">Real Numbers from One Developer Mac<a class="heading-anchor" href="#real-numbers-from-one-developer-mac" aria-label="Link to section">#</a></h2>
+<p>To illustrate how large app support folders and caches grow outside <code>/Applications</code>, here is what we measured on <strong>one developer Mac</strong> (read-only <code>du</code> folder totals plus CleanBit&#39;s read-only scan engine—note that <code>du</code> directory size shows total footprint, not what should be blindly deleted):</p>
+<ul><li><strong>Single-app support &amp; tool directories (<code>du</code> totals):</strong> <strong>5.9 GB</strong> inside VS Code&#39;s <code>~/Library/Application Support</code> folder alone, <strong>4.8 GB</strong> in <code>~/.codex</code>, <strong>1.5 GB</strong> in <code>~/.claude</code>, and <strong>983 MB</strong> in <code>~/.local/share/claude</code> (plus <strong>17.7 GB</strong> in <code>~/.cache/huggingface</code> for local models).</li><li><strong>CleanBit read-only Smart Scan engine:</strong> Discovered <strong>160.57 GB</strong> across built-in rules and marked <strong>93.25 GB</strong> as safely cleanable in 9.8 seconds—including <strong>6.6 GB</strong> across 74 user <code>App Caches</code> (<code>~/Library/Caches</code>), <strong>4.92 GB</strong> of Chrome Disk Cache, <strong>25.89 GB</strong> of Xcode <code>DerivedData</code>, <strong>40.21 GB</strong> of <code>iOS DeviceSupport</code> (<strong>25.9 GB</strong> cleanable while keeping the 2 newest), and <strong>34.09 GB</strong> of Simulator device caches (<strong>27.06 GB</strong> cleanable).</li></ul>
+<p>Even on a non-developer Mac, leaving two or three old Electron apps, creative suites, or messaging clients behind in <code>~/Library/Application Support</code> and <code>~/Library/Caches</code> easily ties up 10–30 GB inside macOS&#39;s gray <strong>System Data</strong> bar.</p>
+<h2 id="part-1-how-to-uninstall-apps-completely-without-terminal-finder-steps">Part 1: How to Uninstall Apps Completely Without Terminal (Finder Steps)<a class="heading-anchor" href="#part-1-how-to-uninstall-apps-completely-without-terminal-finder-steps" aria-label="Link to section">#</a></h2>
+<p>If you prefer not to use Terminal, follow these four Finder steps in order. Nothing here requires administrator commands for standard drag-installed apps.</p>
+<h3 id="step-1-quit-the-app-completely-including-menu-bar-helpers">Step 1: Quit the app completely (including menu bar helpers)<a class="heading-anchor" href="#step-1-quit-the-app-completely-including-menu-bar-helpers" aria-label="Link to section">#</a></h3>
+<ol><li>Press <code>Command + Q</code> while the app is focused, or right-click its Dock icon and choose <strong>Quit</strong>.</li><li>Check the <strong>menu bar</strong> at the top right for helper icons belonging to that app and quit them too.</li><li>If macOS says the app cannot be moved to the Trash because it is still open, open <strong>Activity Monitor</strong> (via Spotlight), search the app&#39;s name, select its process, and click the stop (<code>X</code>) button → <strong>Quit</strong>.</li></ol>
+<h3 id="step-2-check-for-a-built-in-vendor-uninstaller-first">Step 2: Check for a built-in vendor uninstaller first<a class="heading-anchor" href="#step-2-check-for-a-built-in-vendor-uninstaller-first" aria-label="Link to section">#</a></h3>
+<p>Before dragging anything manually, check whether the app came with its own uninstaller—especially if you originally installed it with a <code>.pkg</code> installer that asked for your Mac password (such as Adobe Creative Cloud, Microsoft Office, Docker Desktop, VPN clients, audio/printer drivers, or endpoint security suites):</p>
+<ul><li>Look inside <strong>Finder → Applications</strong> for a folder with the app&#39;s name containing an <code>Uninstall &lt;App&gt;</code> utility, or open the original <code>.dmg</code> installer image to see if it includes an uninstaller.</li><li>Vendor uninstallers know how to cleanly unregister <strong>root-level <code>/Library/LaunchDaemons</code> and System Extensions</strong> that manual Trash drags and sandboxed utilities cannot touch.</li></ul>
+<h3 id="step-3-remove-the-app-bundle">Step 3: Remove the <code>.app</code> bundle<a class="heading-anchor" href="#step-3-remove-the-app-bundle" aria-label="Link to section">#</a></h3>
+<ul><li><strong>For apps downloaded from the web:</strong> Open <strong>Finder → Applications</strong>, select the <code>.app</code>, and press <code>Command + Delete</code> (or drag it to the <strong>Trash</strong>).</li><li><strong>For Mac App Store apps:</strong> Open <strong>Launchpad</strong>, click and hold any icon until apps jiggle, and click the <code>X</code> beside the app—or move it to the <strong>Trash</strong> from <code>/Applications</code> (macOS will ask for your password or Touch ID).</li><li><strong>For Homebrew Cask installs (if applicable):</strong> Run <code>brew uninstall --cask &lt;app-name&gt;</code> in Terminal so Homebrew stays in sync.</li></ul>
+<h3 id="step-4-inspect-and-remove-matching-leftovers-in-library-via-finder">Step 4: Inspect and remove matching leftovers in <code>~/Library</code> via Finder<a class="heading-anchor" href="#step-4-inspect-and-remove-matching-leftovers-in-library-via-finder" aria-label="Link to section">#</a></h3>
+<ol><li>Open <strong>Finder</strong>, press <code>Shift + Command + G</code> (Go to Folder), and paste <code>~/Library</code> (make sure you include the tilde <code>~</code>, which opens your personal Library rather than the system <code>/Library</code>).</li><li>Check these four folders first—they hold 90%+ of leftover disk usage:</li></ol>
+<ul><li><code>~/Library/Application Support</code></li><li><code>~/Library/Caches</code></li><li><code>~/Library/Containers</code></li><li><code>~/Library/Preferences</code></li></ul>
+<ol><li>Switch to List view (<code>Command + 2</code>), press <code>Command + J</code>, and enable <strong>Calculate all sizes</strong> so large leftover folders stand out immediately.</li><li>Select <strong>only</strong> files or folders whose name or reverse-domain bundle ID (such as <code>com.vendor.appname</code>) unambiguously matches the app you just removed, and press <code>Command + Delete</code> to move them to the <strong>Trash</strong>.</li></ol>
+<aside class="callout callout-warning"><div class="callout-title">WARNING</div><p><strong>What NOT to delete in <code>~/Library</code>:</strong></p><p>- <strong>Never delete <code>com.apple.*</code> folders</strong> or macOS subsystem directories (<code>CloudKit</code>, <code>FontRegistry</code>, <code>Keychains</code>, <code>Mobile Documents</code>).</p><p>- <strong>Do not delete shared vendor folders</strong> (such as <code>Adobe</code>, <code>Microsoft</code>, <code>Google</code>, <code>JetBrains</code>) if you still use other apps from that same vendor.</p><p>- <strong>Watch out for side-by-side channels</strong> (e.g., Chrome + Chrome Canary, VS Code + VS Code Insiders, or a Beta build alongside Stable)—they can share data or match similar folder names.</p><p>- <strong>Move items to the Trash first, do not empty immediately.</strong> Use your Mac normally for a day to confirm no other app is affected; if anything looks off, open Trash, right-click the item, and choose <strong>Put Back</strong>.</p></aside>
+<h2 id="part-2-read-only-terminal-check-for-exact-bundle-ids-leftovers">Part 2: Read-Only Terminal Check for Exact Bundle IDs &amp; Leftovers<a class="heading-anchor" href="#part-2-read-only-terminal-check-for-exact-bundle-ids-leftovers" aria-label="Link to section">#</a></h2>
+<p>If you are comfortable with Terminal and want to verify every matching file <strong>before</strong> touching anything, grab the app&#39;s exact <code>CFBundleIdentifier</code> before deleting the <code>.app</code> bundle—then run 100% read-only searches:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 1. Read the app&#39;s exact bundle identifier BEFORE moving it to the Trash (read-only)
+mdls -name kMDItemCFBundleIdentifier -raw &quot;/Applications/Example.app&quot; &amp;&amp; echo &quot;&quot;
+
+# 2. Search your user Library for matching folders/files (read-only, replace bundle ID)
+find ~/Library -maxdepth 2 -iname &quot;*com.vendor.example*&quot; 2&gt;/dev/null
+
+# 3. Check if any user or system launch agents/daemons reference the app (read-only)
+ls -la ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons 2&gt;/dev/null | grep -i &quot;example&quot;</code></pre></div>
+<p>If step 3 shows an entry under <code>/Library/LaunchDaemons</code> (notice no <code>~</code>), that is a system-wide background daemon—use the vendor&#39;s official uninstaller (or <code>launchctl bootout</code> per the vendor&#39;s documentation) rather than blindly deleting the <code>.plist</code>.</p>
+<p>For a broader read-only view of all oversized folders in your home directory, see our <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge guide</a> or our guide on <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a>.</p>
+<h2 id="part-3-uninstalling-apps-and-catching-leftovers-visually-with-cleanbit">Part 3: Uninstalling Apps and Catching Leftovers Visually with CleanBit<a class="heading-anchor" href="#part-3-uninstalling-apps-and-catching-leftovers-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.2, macOS 15+, 9 interface languages), a native SwiftUI disk cleaner distributed exclusively on the <strong>Mac App Store</strong> inside Apple&#39;s <strong>App Sandbox</strong>—no root password and no background helper daemon.</p>
+<p>CleanBit handles both <strong>fresh uninstalls</strong> (via the <strong>App Uninstaller</strong> tab) and <strong>orphaned leftovers</strong> from apps you already dragged to the Trash weeks ago (via <strong>Smart Scan</strong>):</p>
+<figure class="prose-figure"><img src="/assets/screens/en-uninstall.webp" alt="CleanBit App Uninstaller showing app bundle, caches, and unchecked personal data before moving to Trash" loading="lazy" decoding="async" /><figcaption>CleanBit App Uninstaller separates disposable caches from personal app data and moves every removed item to the Trash.</figcaption></figure>
+<ol><li><strong>Inspect exact associated files:</strong> Open <strong>App Uninstaller</strong> in CleanBit (you grant <code>/Applications</code> access via macOS&#39;s standard folder picker only when using this feature). Select an app to see its <code>.app</code> bundle alongside matching leftovers across 12 <code>~/Library</code> locations—<code>Caches</code>, <code>Logs</code>, <code>Application Support</code>, <code>Preferences</code> (including exact <code>ByHost</code> UUID plists), <code>Saved Application State</code>, <code>HTTPStorages</code>, <code>WebKit</code>, <code>Cookies</code>, <code>LaunchAgents</code>, <code>Application Scripts</code>, <code>Containers</code>, and <code>Group Containers</code>.</li><li><strong>Built-in guardrails against false matches and shared suites:</strong> CleanBit matches strictly by exact reverse-DNS bundle ID, 10-character Team ID Group Containers, and exact full-name variants (excluding 50+ generic words like <code>code</code>, <code>sync</code>, <code>helper</code>, <code>cache</code>, <code>google</code>, or <code>adobe</code>). If another copy, companion sub-product, or Beta/Nightly/Canary channel of the same app family is still installed, CleanBit automatically protects shared data so removing one channel does not wipe another. In <strong>v1.0.2</strong>, uninstalled-app detection also ignores <code>.app</code>-named installer aliases and prevents a single unreadable or disconnected <code>.app</code> bundle from locking unrelated apps&#39; leftovers.</li><li><strong>Personal data stays unchecked by default, and everything goes to Trash:</strong> Disposable caches and logs are pre-selected, while <strong>Preferences, Application Support, Containers, Group Containers, Saved State, Cookies, WebKit, and LaunchAgents remain unchecked by default</strong> so you opt in intentionally. Every item removed through App Uninstaller—and every orphaned leftover rule in Smart Scan—<strong>always moves to the Trash</strong> (never permanently deleted, even if you enable permanent deletion for safe caches), so you can always use <strong>Put Back</strong>.</li><li><strong>Already deleted the app earlier?</strong> Run <strong>Smart Scan</strong> and check the <strong>Uninstalled App</strong> rules (<code>Uninstalled App Data</code>, <code>Containers</code>, <code>Preferences</code>, <code>Network Storage</code>, and <code>Web Data</code>), which sit in the <strong>Review</strong> tier (never pre-selected) and move to the Trash only when you confirm.</li></ol>
+<p><strong>Pricing:</strong> Unlimited Smart Scan, Space Analysis, Large Files, Duplicate detection, and App Uninstaller inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store. Continued unlimited cleaning is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 one-time lifetime purchase</strong>.</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest Sandbox Boundaries — What CleanBit Does (and Does Not) Remove:</strong></p><p>- <strong>Apple built-in apps, Mac App Store apps (including wrapped iPhone/iPad apps), and CleanBit itself:</strong> CleanBit protects their <code>.app</code> bundles from deletion. Remove Mac App Store <code>.app</code> bundles in Finder or Launchpad; CleanBit can still inspect and clean their caches and user-Library leftovers (grant optional <strong>Full Disk Access</strong> to inspect other apps&#39; <code>~/Library/Containers</code>).</p><p>- <strong>Root-level system files (<code>/Library/LaunchDaemons</code>, <code>/Library/Extensions</code>, <code>/Library/Application Support</code>):</strong> Because CleanBit runs inside Apple&#39;s App Sandbox without root privileges, it cannot remove system-wide daemons or kernel/system extensions. Always run the vendor&#39;s official uninstaller for apps that installed root-level services.</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<h2 id="related-guides-comparisons">Related Guides &amp; Comparisons<a class="heading-anchor" href="#related-guides-comparisons" aria-label="Link to section">#</a></h2>
+<ul><li>Comparing uninstallers and Mac cleaners across free, open-source, and Mac App Store options? Read <a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a> (covers <strong>AppCleaner</strong> and <strong>Pearcleaner</strong> alongside CleanBit), <a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a>, and <a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives for Mac (2026)</a>.</li><li>Still seeing huge gray storage after removing old apps? Read <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a> and <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is It Safe to Delete <code>~/Library/Caches</code> on a Mac?</a>.</li><li>Developer or AI coding Mac? Check <a href="/guides/best-developer-disk-cleaners-mac/">Best Developer Disk Cleaners for Mac (CLI &amp; GUI)</a> or generate a read-only audit script with the <a href="/tools/disk-check/">Mac Disk Check tool</a>.</li></ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="does-dragging-an-app-to-the-trash-completely-uninstall-it-on-a-mac">Does dragging an app to the Trash completely uninstall it on a Mac?<a class="heading-anchor" href="#does-dragging-an-app-to-the-trash-completely-uninstall-it-on-a-mac" aria-label="Link to section">#</a></h3>
+<p>No. Dragging <code>/Applications/AppName.app</code> to the Trash removes only the application bundle. Supporting files—such as <code>~/Library/Caches</code>, <code>~/Library/Application Support</code>, <code>~/Library/Containers</code>, <code>~/Library/Preferences</code>, logs, and login agents—remain on your Mac until you remove them manually, run the app&#39;s official uninstaller, or use an app uninstaller.</p>
+<h3 id="where-are-leftover-app-files-stored-on-macos">Where are leftover app files stored on macOS?<a class="heading-anchor" href="#where-are-leftover-app-files-stored-on-macos" aria-label="Link to section">#</a></h3>
+<p>For most user-installed apps, leftovers live inside your personal Library folder (<code>~/Library</code>): primarily <code>~/Library/Application Support</code>, <code>~/Library/Caches</code>, <code>~/Library/Containers</code>, <code>~/Library/Group Containers</code>, <code>~/Library/Preferences</code> (and <code>ByHost</code>), <code>~/Library/Saved Application State</code>, <code>~/Library/Logs</code>, <code>~/Library/HTTPStorages</code>, <code>~/Library/WebKit</code>, and <code>~/Library/LaunchAgents</code>. Apps installed via <code>.pkg</code> installers can also place system-wide helpers in <code>/Library/LaunchDaemons</code> or <code>/Library/Application Support</code>.</p>
+<h3 id="is-it-safe-to-delete-folders-inside-libraryapplication-support">Is it safe to delete folders inside <code>~/Library/Application Support</code>?<a class="heading-anchor" href="#is-it-safe-to-delete-folders-inside-libraryapplication-support" aria-label="Link to section">#</a></h3>
+<p>Only when you are certain the folder belongs exclusively to an app you have uninstalled and no longer need its local data, projects, or settings. Never delete folders belonging to apps you still use, Apple system folders (<code>com.apple.*</code>), or shared vendor directories (like <code>Adobe</code> or <code>Microsoft</code>) when sibling apps remain installed. Always move folders to the Trash first rather than deleting permanently so you can right-click → <strong>Put Back</strong> if needed.</p>
+<h3 id="why-cant-a-sandboxed-mac-app-store-uninstaller-delete-system-daemons-or-app-store-app-bundles">Why can&#39;t a sandboxed Mac App Store uninstaller delete system daemons or App Store app bundles?<a class="heading-anchor" href="#why-cant-a-sandboxed-mac-app-store-uninstaller-delete-system-daemons-or-app-store-app-bundles" aria-label="Link to section">#</a></h3>
+<p>Apple&#39;s App Sandbox intentionally prevents Mac App Store utilities from requesting root privileges or modifying protected <code>/Library</code> system directories, and apps like CleanBit also protect Mac App Store and Apple <code>.app</code> bundles from automated bundle deletion. For standard third-party apps, a sandboxed uninstaller can safely move the <code>.app</code> bundle and user-space <code>~/Library</code> leftovers to the Trash; for <code>.pkg</code> apps that installed root-level daemons or drivers, the vendor&#39;s official uninstaller is always the safest tool.</p>
+<h3 id="how-do-i-remove-leftover-files-from-an-app-i-already-deleted-weeks-ago">How do I remove leftover files from an app I already deleted weeks ago?<a class="heading-anchor" href="#how-do-i-remove-leftover-files-from-an-app-i-already-deleted-weeks-ago" aria-label="Link to section">#</a></h3>
+<p>You can inspect <code>~/Library/Application Support</code>, <code>~/Library/Caches</code>, <code>~/Library/Containers</code>, and <code>~/Library/Preferences</code> in Finder (<code>Shift + Command + G</code>, List view with <strong>Calculate all sizes</strong>) and move folders belonging to clearly uninstalled apps to the Trash—or run <strong>CleanBit Smart Scan</strong>, which flags orphaned <code>Uninstalled App</code> leftovers in the <strong>Review</strong> tier (unchecked by default, moved to Trash only after you confirm).</p>
+<h3 id="should-i-use-a-mac-app-store-uninstaller-or-a-free-standalone-tool-like-appcleaner-or-pearcleaner">Should I use a Mac App Store uninstaller or a free standalone tool like AppCleaner or Pearcleaner?<a class="heading-anchor" href="#should-i-use-a-mac-app-store-uninstaller-or-a-free-standalone-tool-like-appcleaner-or-pearcleaner" aria-label="Link to section">#</a></h3>
+<p>If you only want a free, single-purpose app uninstaller outside the Mac App Store, <strong>AppCleaner</strong> (freeware) and <strong>Pearcleaner</strong> (open source) are well-regarded choices—AppCleaner focuses strictly on drag-and-drop uninstalls, while Pearcleaner also finds orphaned files and Homebrew apps. If you prefer a <strong>Mac App Store–sandboxed</strong> app with no root helper that combines app uninstallation with everyday cache cleanup, visual space analysis, duplicate finding, and developer/AI coding cleanup in one tool (with 2 free cleans and a one-time lifetime option), <strong>CleanBit</strong> is built for that workflow.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/mac-system-data-huge-how-to-clear/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>12 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/is-it-safe-to-delete-library-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/best-disk-cleaners-mac-app-store/">
+                <div>
+                  <div class="guide-meta"><span>Buying Guides</span><span>·</span><span>15 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Best Disk Cleaners on the Mac App Store (2026): Sandboxed, No Root &amp; One-Time Purchase Options</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#why-dragging-a-mac-app-to-the-trash-leaves-files-behind">Why Dragging a Mac App to the Trash Leaves Files Behind</a></li><li class="toc-h2"><a href="#real-numbers-from-one-developer-mac">Real Numbers from One Developer Mac</a></li><li class="toc-h2"><a href="#part-1-how-to-uninstall-apps-completely-without-terminal-finder-steps">Part 1: How to Uninstall Apps Completely Without Terminal (Finder Steps)</a></li><li class="toc-h3"><a href="#step-1-quit-the-app-completely-including-menu-bar-helpers">Step 1: Quit the app completely (including menu bar helpers)</a></li><li class="toc-h3"><a href="#step-2-check-for-a-built-in-vendor-uninstaller-first">Step 2: Check for a built-in vendor uninstaller first</a></li><li class="toc-h3"><a href="#step-3-remove-the-app-bundle">Step 3: Remove the .app bundle</a></li><li class="toc-h3"><a href="#step-4-inspect-and-remove-matching-leftovers-in-library-via-finder">Step 4: Inspect and remove matching leftovers in ~/Library via Finder</a></li><li class="toc-h2"><a href="#part-2-read-only-terminal-check-for-exact-bundle-ids-leftovers">Part 2: Read-Only Terminal Check for Exact Bundle IDs &amp; Leftovers</a></li><li class="toc-h2"><a href="#part-3-uninstalling-apps-and-catching-leftovers-visually-with-cleanbit">Part 3: Uninstalling Apps and Catching Leftovers Visually with CleanBit</a></li><li class="toc-h2"><a href="#related-guides-comparisons">Related Guides &amp; Comparisons</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#does-dragging-an-app-to-the-trash-completely-uninstall-it-on-a-mac">Does dragging an app to the Trash completely uninstall it on a Mac?</a></li><li class="toc-h3"><a href="#where-are-leftover-app-files-stored-on-macos">Where are leftover app files stored on macOS?</a></li><li class="toc-h3"><a href="#is-it-safe-to-delete-folders-inside-libraryapplication-support">Is it safe to delete folders inside ~/Library/Application Support?</a></li><li class="toc-h3"><a href="#why-cant-a-sandboxed-mac-app-store-uninstaller-delete-system-daemons-or-app-store-app-bundles">Why can&#39;t a sandboxed Mac App Store uninstaller delete system daemons or App Store app bundles?</a></li><li class="toc-h3"><a href="#how-do-i-remove-leftover-files-from-an-app-i-already-deleted-weeks-ago">How do I remove leftover files from an app I already deleted weeks ago?</a></li><li class="toc-h3"><a href="#should-i-use-a-mac-app-store-uninstaller-or-a-free-standalone-tool-like-appcleaner-or-pearcleaner">Should I use a Mac App Store uninstaller or a free standalone tool like AppCleaner or Pearcleaner?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>
