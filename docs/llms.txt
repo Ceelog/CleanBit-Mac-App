@@ -15,9 +15,9 @@
 - Safety Model: Recommended caches rebuild automatically (deleted permanently by default, Trash optional); Review items, project build artifacts, manual selections, and uninstalled apps always move to Trash; Info Only items (local AI models, pnpm store, Docker disk image) are never deleted.
 
 ## English Guides
+- [How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)](https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/): Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.
 - [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/): Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot & coresymbolicationd limits, and real Mac numbers.
 - [Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely](https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/): Yes—most files inside ~/Library/Caches are safe to clear on macOS, if you skip running apps and leave /Library/Caches alone. Includes commands and real Mac numbers.
-- [How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)](https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/): Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.
 - [Best Disk Cleaners on the Mac App Store (2026): Sandboxed, No Root & One-Time Purchase Options](https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/): Compare 7 sandboxed Mac App Store disk cleaners (2026)—including one-time purchase, free, and CleanMyMac or DaisyDisk alternatives with no root required.
 - [Best CleanMyMac Alternatives for Mac (2026): Sandboxed, One-Time Purchase & Open-Source Options](https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/): Compare 7 CleanMyMac alternatives for Mac in 2026—including free, open-source, sandboxed Mac App Store, and one-time purchase options with honest trade-offs.
 - [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026): Visual Maps, Tree Views & Sandboxed Options](https://getcleanbit.app/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/): Compare top Mac disk space analyzers and DaisyDisk alternatives in 2026: DaisyDisk, GrandPerspective, OmniDiskSweeper, Disk Inventory X, ncdu, and CleanBit.
@@ -39,6 +39,7 @@
 - [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/): 2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。
 
 ## German Guides
+- [Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)](https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/): App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check & Sandbox-App ohne Datenverlust.
 - [Mac Systemdaten bereinigen & Cache sicher leeren (2026)](https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/): Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches & Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten & Sandbox-Grenzen.
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/): Vergleich von 7 Sandbox-Cleaner-Apps im Mac App Store (2026) – inklusive CleanMyMac-Alternative, Einmalkauf ohne Abo, Kostenlos-Optionen & ehrlicher Grenzen.
 

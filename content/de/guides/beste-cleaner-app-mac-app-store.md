@@ -4,7 +4,7 @@ description: Vergleich von 7 Sandbox-Cleaner-Apps im Mac App Store (2026) – in
 target_query: cleaner app mac
 category: Kaufberatung
 date: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-10
 image: /assets/screens/en-smart-scan.webp
 competitor_list: true
 ai_disclosure: Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Preise, Versionen und Funktionsangaben wurden am 2026-12-01 anhand öffentlicher Einträge im deutschen und US-amerikanischen Mac App Store geprüft.
@@ -122,7 +122,7 @@ Weil Apple für den Mac App Store die **App Sandbox** vorschreibt, teilen alle s
 - **Was sicher geprüft und bereinigt werden kann:** Dateien innerhalb Ihres freigegebenen Benutzerordners (`~`) – darunter `~/Downloads` (alte `.dmg`/`.pkg`-Installer), `~/Library/Caches` und Browser-Caches (Details in unserem englischen Guide zu [`~/Library/Caches`](/guides/is-it-safe-to-delete-library-caches-mac/)), `~/Library/Logs`, Xcode (`~/Library/Developer`), Paketmanager-Caches, Projekt-Ordner wie `node_modules` und Claude-Code-Worktrees, große persönliche Dateien, Duplikate sowie App-Reste.
 - **Was Sandbox-Apps NICHT antasten können:** Geschützte Systemverzeichnisse (`/System/Library/Caches`, `/Library/Caches`), `/private/tmp` und **lokale APFS-Snapshots** (oft der eigentliche Auslöser für einen riesigen Balken „Systemdaten“ in den Systemeinstellungen – mehr dazu in unserem deutschen Guide [Mac Systemdaten bereinigen & Cache sicher leeren](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)). Diese Bereiche verwaltet macOS selbst oder gibt sie bei Speicherknappheit automatisch frei.
 
-Sie möchten zuerst **ohne Installation** prüfen, wohin Ihr Speicherplatz tatsächlich geflossen ist? Nutzen Sie unseren kostenlosen, schreibgeschützten [Mac Speicher-Check-Befehlsgenerator](/tools/disk-check/) (`du` und `find`, null Löschbefehle). Für tiefere Entwickler-Workflows mit `npkill`, `kondo`, `docker` und `xcrun simctl` lohnt sich zudem unser englischer Vergleich [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/).
+Sie möchten zuerst **ohne Installation** prüfen, wohin Ihr Speicherplatz tatsächlich geflossen ist? Nutzen Sie unseren kostenlosen, schreibgeschützten [Mac Speicher-Check-Befehlsgenerator](/tools/disk-check/) (`du` und `find`, null Löschbefehle). Weitere deutsche Schritt-für-Schritt-Anleitungen: [Mac Systemdaten bereinigen & Cache sicher leeren](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/) und [Programme auf dem Mac komplett deinstallieren (ohne Reste in `~/Library`)](/de/guides/programme-auf-mac-komplett-deinstallieren/). Für tiefere Entwickler-Workflows mit `npkill`, `kondo`, `docker` und `xcrun simctl` lohnt sich zudem unser englischer Vergleich [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/).
 
 ## Häufige Fragen (FAQ)
 

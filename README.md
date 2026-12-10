@@ -44,6 +44,7 @@ Practical Mac storage guides with manual Terminal and Finder steps:
 - [Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It](https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/)
 - [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/)
 - [Mac 上怎么找出并安全清理旧的 `node_modules`？](https://getcleanbit.app/zh/guides/mac-delete-node-modules/)
+- [Programme auf dem Mac komplett deinstallieren (ohne Reste in `~/Library`)](https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/)
 - [Mac Systemdaten bereinigen & Cache sicher leeren (2026)](https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/)
 - [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/)

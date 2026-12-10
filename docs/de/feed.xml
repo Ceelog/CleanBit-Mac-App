@@ -7,6 +7,13 @@
     <description>Praxisnahe Anleitungen zum sicheren Freigeben von Mac-Speicherplatz für Entwickler.</description>
     <language>de</language>
     <item>
+      <title>Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)</title>
+      <link>https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check &amp; Sandbox-App ohne Datenverlust.</description>
+    </item>
+    <item>
       <title>Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026)</title>
       <link>https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/</link>
       <guid isPermaLink="true">https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/</guid>

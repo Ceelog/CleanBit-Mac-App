@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library) — CleanBit</title>
+  <meta name="description" content="App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check &amp; Sandbox-App ohne Datenverlust." />
+  <link rel="canonical" href="https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (Deutsch)" href="https://getcleanbit.app/de/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library) — CleanBit" />
+  <meta property="og:description" content="App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check &amp; Sandbox-App ohne Datenverlust." />
+  <meta property="og:url" content="https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-uninstall.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library) — CleanBit" />
+  <meta name="twitter:description" content="App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check &amp; Sandbox-App ohne Datenverlust." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-uninstall.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)","description":"App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check & Sandbox-App ohne Datenverlust.","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"de","author":{"@type":"Organization","name":"CleanBit-Entwickler","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/","image":"https://getcleanbit.app/assets/screens/en-uninstall.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/de/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/de/guides/"},{"@type":"ListItem","position":3,"name":"Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)","item":"https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Reicht es auf dem Mac, ein Programm in den Papierkorb zu ziehen?","acceptedAnswer":{"@type":"Answer","text":"Für sehr kleine Apps oft ja, für größere Programme meist nicht. Das Verschieben von /Applications/Programm.app in den Papierkorb löscht nur das Programm-Paket selbst. Begleitdaten wie ~/Library/Caches, ~/Library/Application Support, ~/Library/Containers, ~/Library/Preferences, Logs und Anmelde-Agenten bleiben auf dem Mac zurück, bis Sie sie manuell entfernen, den Hersteller-Uninstaller nutzen oder einen App-Uninstaller einsetzen."}},{"@type":"Question","name":"Wo speichert macOS Reste deinstallierter Programme?","acceptedAnswer":{"@type":"Answer","text":"Bei den meisten Apps liegen die Reste in Ihrer persönlichen Benutzer-Library (~/Library): vor allem in ~/Library/Application Support, ~/Library/Caches, ~/Library/Containers, ~/Library/Group Containers, ~/Library/Preferences (samt ByHost), ~/Library/Saved Application State, ~/Library/Logs, ~/Library/HTTPStorages, ~/Library/WebKit und ~/Library/LaunchAgents. Programme aus .pkg-Installern können zusätzlich systemweite Dienste in /Library/LaunchDaemons oder /Library/Application Support ablegen."}},{"@type":"Question","name":"Darf ich Ordner in ~/Library/Application Support einfach löschen?","acceptedAnswer":{"@type":"Answer","text":"Nur dann, wenn Sie sicher sind, dass der Ordner ausschließlich zu einer bereits deinstallierten App gehört und Sie keine lokalen Projekte, Profile oder Einstellungen mehr benötigen. Löschen Sie niemals Ordner laufender oder genutzter Programme, Apple-Ordner (com.apple.*) oder gemeinsame Hersteller-Ordner (wie Adobe oder Microsoft), solange weitere Programme desselben Anbieters installiert sind. Verschieben Sie Ordner immer zuerst in den Papierkorb, um sie bei Bedarf per Zurücklegen wiederherzustellen."}},{"@type":"Question","name":"Warum kann ein Sandbox-Uninstaller aus dem Mac App Store keine System-Daemons oder App-Store-Apps löschen?","acceptedAnswer":{"@type":"Answer","text":"Apples App Sandbox verhindert bewusst, dass Mac-App-Store-Apps Root-Rechte anfordern oder geschützte Systemverzeichnisse unter /Library verändern; zudem schützen Tools wie CleanBit Apple- und Mac-App-Store-.app-Pakete vor automatischem Löschen. Bei normalen Drittanbieter-Apps verschiebt ein Sandbox-Uninstaller das .app-Paket und die Benutzer-Reste in ~/Library sicher in den Papierkorb; bei .pkg-Programmen mit Root-Daemons oder Treibern bleibt der offizielle Hersteller-Uninstaller der sicherste Weg."}},{"@type":"Question","name":"Wie finde ich Reste von Programmen, die ich schon vor Monaten gelöscht habe?","acceptedAnswer":{"@type":"Answer","text":"Sie können in ~/Library/Application Support, ~/Library/Caches, ~/Library/Containers und ~/Library/Preferences per Finder (Shift + Command + G, Listenansicht + Alle Größen berechnen) nach eindeutig verwaisten Ordnern suchen – oder den CleanBit Smart Scan ausführen, der verwaiste Reste in der Stufe Prüfen auflistet (nie vorausgewählt; erst nach Ihrer Bestätigung in den Papierkorb verschoben)."}},{"@type":"Question","name":"Mac-App-Store-Uninstaller oder kostenloses Einzeltool wie AppCleaner oder Pearcleaner?","acceptedAnswer":{"@type":"Answer","text":"Wenn Sie ausschließlich ein kostenloses Einzelwerkzeug außerhalb des Mac App Store suchen, sind AppCleaner (Freeware, Fokus auf Drag-and-Drop-Deinstallation) und Pearcleaner (Open Source, erkennt auch verwaiste Dateien und Homebrew-Apps) bewährte Optionen. Wenn Sie dagegen eine Mac-App-Store-Sandbox-App ohne Root-Helper bevorzugen, die App-Deinstallation mit Alltags-Cache-Bereinigung, visueller Speicheranalyse, Duplikat-Suche sowie Entwickler- und KI-Coding-Regeln vereint (mit 2 Gratis-Bereinigungen und Einmalkauf-Option), ist CleanBit genau dafür gebaut."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/de/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/de/#features">Funktionen</a>
+        <a href="/de/#safety">Sicherheit</a>
+        <a href="/de/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Speicher-Check</a>
+        <a href="/de/#pricing">Preise</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/" hreflang="en">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/programme-auf-mac-komplett-deinstallieren/" hreflang="de" class="is-current" aria-current="page">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/de/">CleanBit</a>
+        <span>/</span>
+        <a href="/de/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac-Speicher</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac-Speicher</div>
+            <h1>Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)</h1>
+            <p class="article-lead">App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check &amp; Sandbox-App ohne Datenverlust.</p>
+            <div class="article-meta">
+              <span>CleanBit-Entwickler</span>
+              <span>·</span>
+              <span>Aktualisiert 2026-12-10</span>
+              <span>·</span>
+              <span>12 Min. Lesezeit</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>Wenn Sie eine App unter macOS einfach aus dem Ordner „Programme“ in den Papierkorb ziehen, entfernen Sie nur das <code>.app</code>-Paket – Caches, Einstellungen, Sandbox-Container, Logs und <code>Application Support</code>-Daten bleiben in <code>~/Library</code> (und bei <code>.pkg</code>-Installern teils auch als System-Daemons in <code>/Library</code>) zurück.</strong> Um Programme auf dem Mac wirklich komplett zu deinstallieren, beenden Sie die App zuerst vollständig, nutzen bei <code>.pkg</code>-Software den offiziellen Hersteller-Uninstaller, verschieben das <code>.app</code>-Paket in den Papierkorb und prüfen anschließend gezielt die zugehörigen Restordner in <code>~/Library</code> – oder lassen sich alle Reste visuell in einer Sandbox-App aus dem Mac App Store wie <strong>CleanBit</strong> anzeigen (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit im Mac App Store laden</a> – unbegrenztes Scannen und erste 2 Bereinigungen kostenlos), bei der persönliche App-Daten standardmäßig abgewählt bleiben und jeder entfernte Eintrag wiederherstellbar im Papierkorb landet.</p>
+<p>Bei kleinen Alltags-Utilities hinterlässt das einfache Ziehen in den Papierkorb oft nur wenige Megabyte und ist unkritisch. Wirklich spürbar wird App-Ballast dagegen bei Electron-Apps, Kreativ-Suiten, IDEs, Browsern, Messengern, Spielen und KI-Coding-Tools: Deren Ordner unter <code>~/Library/Application Support</code> oder <code>~/Library/Caches</code> belegen nicht selten <strong>2 bis über 10 GB</strong>, lange nachdem die eigentliche App entfernt wurde.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Erst nachsehen, nichts blind löschen:</strong> Möchten Sie ohne Installation prüfen, wohin Ihr Mac-Speicher geflossen ist? Unser kostenloser, zu 100 % schreibgeschützter <a href="/tools/disk-check/">Mac Speicher-Check-Befehlsgenerator</a> erzeugt sichere Terminal-Prüfbefehle (null Löschbefehle). Oder prüfen Sie installierte Apps samt verwaisten Resten visuell mit <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit im Mac App Store →</a></strong>.</p></aside>
+<h2 id="warum-in-den-papierkorb-legen-beim-mac-app-reste-zurücklässt">Warum „In den Papierkorb legen“ beim Mac App-Reste zurücklässt<a class="heading-anchor" href="#warum-in-den-papierkorb-legen-beim-mac-app-reste-zurücklässt" aria-label="Link to section">#</a></h2>
+<p>macOS trennt das ausführbare Programm-Paket strikt von den Daten, die eine App im Betrieb erzeugt. Das Löschen von <code>/Applications/Beispiel.app</code> entfernt lediglich das Bundle selbst, während die zugehörigen Dateien über Ihre persönliche Library (<code>~/Library</code>) verteilt bleiben – und bei Programmen mit <code>.pkg</code>-Installer vereinzelt auch im systemweiten Ordner <code>/Library</code>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Speicherort</th><th style="text-align:left">Was dort liegt</th><th style="text-align:left">Risiko beim Entfernen</th><th style="text-align:left">Können App-Store-Sandbox-Uninstaller das prüfen?</th></tr></thead><tbody><tr><td style="text-align:left"><code>~/Library/Caches/</code></td><td style="text-align:left">Wiederaufbaubare Web-Daten, Vorschaubilder, Update-Downloads (z. B. <code>.ShipIt</code>)</td><td style="text-align:left"><strong>Niedrig</strong> (baut sich bei Neuinstallation neu auf; App vorher beenden)</td><td style="text-align:left"><strong>Ja</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Logs/</code></td><td style="text-align:left">Diagnose- und Absturzprotokolle</td><td style="text-align:left"><strong>Niedrig</strong></td><td style="text-align:left"><strong>Ja</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Application Support/</code></td><td style="text-align:left">App-Datenbanken, Plug-ins, Electron-Caches, lokale Projekte oder Modelle</td><td style="text-align:left"><strong>Mittel–Hoch</strong> (kann lokale Profile, Projekte oder Einstellungen enthalten – vorher prüfen)</td><td style="text-align:left"><strong>Ja</strong> (im freigegebenen Benutzerordner)</td></tr><tr><td style="text-align:left"><code>~/Library/Containers/</code> &amp; <code>~/Library/Group Containers/</code></td><td style="text-align:left">Sandbox-App-Daten und geteilte App-Group-Daten (<code>&lt;TeamID&gt;.&lt;BundleID&gt;</code>)</td><td style="text-align:left"><strong>Mittel–Hoch</strong> (enthält Nutzerdaten; Group Containers können Begleit-Apps versorgen)</td><td style="text-align:left"><strong>Ja</strong> (optional mit Festplattenvollzugriff)</td></tr><tr><td style="text-align:left"><code>~/Library/Preferences/</code> (&amp; <code>ByHost/</code>)</td><td style="text-align:left"><code>.plist</code>-Einstellungsdateien</td><td style="text-align:left"><strong>Niedrig–Mittel</strong> (setzt Einstellungen bei Neuinstallation zurück)</td><td style="text-align:left"><strong>Ja</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Saved Application State/</code></td><td style="text-align:left">Gespeicherte Fensterpositionen (<code>.savedState</code>)</td><td style="text-align:left"><strong>Niedrig</strong></td><td style="text-align:left"><strong>Ja</strong></td></tr><tr><td style="text-align:left"><code>~/Library/HTTPStorages/</code>, <code>WebKit/</code>, <code>Cookies/</code></td><td style="text-align:left">App-eigener Web-Speicher und Sitzungs-Cookies</td><td style="text-align:left"><strong>Mittel</strong> (meldet Sie bei Neuinstallation ab)</td><td style="text-align:left"><strong>Ja</strong></td></tr><tr><td style="text-align:left"><code>~/Library/LaunchAgents/</code> &amp; <code>~/Library/Application Scripts/</code></td><td style="text-align:left">Benutzer-Anmeldehelfer und App-Skripte</td><td style="text-align:left"><strong>Mittel</strong> (exakte Bundle-ID prüfen; aktive Begleit-Apps nicht antasten)</td><td style="text-align:left"><strong>Ja</strong></td></tr><tr><td style="text-align:left"><code>/Library/LaunchDaemons/</code>, <code>/Library/Application Support/</code>, <code>/Library/Extensions/</code></td><td style="text-align:left">Systemweite Root-Hilfsdienste, VPNs, Treiber, Lizenzdienste</td><td style="text-align:left"><strong>Hoch</strong> (erfordert Admin-Passwort oder Hersteller-Uninstaller)</td><td style="text-align:left"><strong>Nein</strong> (strikt außerhalb der Apple App Sandbox)</td></tr></tbody></table></div>
+<h2 id="reale-messwerte-von-einem-entwickler-mac">Reale Messwerte von einem Entwickler-Mac<a class="heading-anchor" href="#reale-messwerte-von-einem-entwickler-mac" aria-label="Link to section">#</a></h2>
+<p>Wie viel Platz App-Daten und Caches außerhalb von <code>/Applications</code> beanspruchen können, zeigen schreibgeschützte Messungen auf <strong>einem realen Entwickler-Mac</strong> (getrennt nach <code>du</code>-Gesamtgrößen und CleanBit-Scan-Engine – beachten Sie, dass <code>du</code> die Gesamtbelegung misst und nicht pauschal als löschbar gilt):</p>
+<ul><li><strong>Einzelne App-Support- &amp; Tool-Ordner (<code>du</code>-Gesamtbelegung):</strong> Allein <strong>5,9 GB</strong> im <code>~/Library/Application Support</code>-Ordner von VS Code, <strong>4,8 GB</strong> in <code>~/.codex</code>, <strong>1,5 GB</strong> in <code>~/.claude</code> und <strong>983 MB</strong> in <code>~/.local/share/claude</code> (hinzu kommen <strong>17,7 GB</strong> in <code>~/.cache/huggingface</code> für lokale Modelle).</li><li><strong>CleanBit Scan-Engine (schreibgeschützter Probelauf):</strong> Entdeckte <strong>160,57 GB</strong> über eingebaute Regeln und stufte <strong>93,25 GB</strong> in 9,8 Sekunden als sicher bereinigbar ein – darunter <strong>6,6 GB</strong> über 74 Benutzer-<code>App Caches</code> (<code>~/Library/Caches</code>), <strong>4,92 GB</strong> Chrome-Disk-Cache, <strong>25,89 GB</strong> Xcode <code>DerivedData</code>, <strong>40,21 GB</strong> <code>iOS DeviceSupport</code> (<strong>25,9 GB</strong> bereinigbar, die 2 neuesten bleiben gesperrt) sowie <strong>34,09 GB</strong> Caches in Simulatoren (<strong>27,06 GB</strong> bereinigbar).</li></ul>
+<p>Auch auf einem normalen Arbeits- oder Uni-Mac reichen zwei oder drei alte Electron-Apps, Messenger oder Kreativ-Programme in <code>~/Library/Application Support</code> und <code>~/Library/Caches</code>, um unbemerkt 10 bis 30 GB im grauen Balken <strong>Systemdaten</strong> zu binden.</p>
+<h2 id="teil-1-programme-auf-dem-mac-ohne-terminal-komplett-deinstallieren-finder-schritte">Teil 1: Programme auf dem Mac ohne Terminal komplett deinstallieren (Finder-Schritte)<a class="heading-anchor" href="#teil-1-programme-auf-dem-mac-ohne-terminal-komplett-deinstallieren-finder-schritte" aria-label="Link to section">#</a></h2>
+<p>Wenn Sie das Terminal nicht nutzen möchten, arbeiten Sie diese vier Schritte im Finder der Reihe nach ab. Für normale Drag-and-Drop-Programme ist kein Administrator-Passwort erforderlich.</p>
+<h3 id="schritt-1-programm-vollständig-beenden-inklusive-menüleisten-helfer">Schritt 1: Programm vollständig beenden (inklusive Menüleisten-Helfer)<a class="heading-anchor" href="#schritt-1-programm-vollständig-beenden-inklusive-menüleisten-helfer" aria-label="Link to section">#</a></h3>
+<ol><li>Drücken Sie <code>Command + Q</code>, solange das Programm aktiv ist, oder klicken Sie mit der rechten Maustaste auf das Dock-Symbol → <strong>Beenden</strong>.</li><li>Prüfen Sie die <strong>Menüleiste</strong> oben rechts auf kleine Begleit-Symbole desselben Programms und beenden Sie diese ebenfalls.</li><li>Meldet macOS beim Löschen, das Objekt sei noch geöffnet, öffnen Sie die <strong>Aktivitätsanzeige</strong> (über Spotlight), suchen den Programmnamen, markieren den Prozess und klicken oben auf das Stopp-Symbol (<code>X</code>) → <strong>Beenden</strong>.</li></ol>
+<h3 id="schritt-2-zuerst-nach-einem-eingebauten-hersteller-uninstaller-suchen">Schritt 2: Zuerst nach einem eingebauten Hersteller-Uninstaller suchen<a class="heading-anchor" href="#schritt-2-zuerst-nach-einem-eingebauten-hersteller-uninstaller-suchen" aria-label="Link to section">#</a></h3>
+<p>Prüfen Sie vor dem manuellen Löschen immer, ob das Programm einen eigenen Uninstaller mitbringt – besonders wenn bei der Installation ein <code>.pkg</code>-Paket Ihr Mac-Passwort abgefragt hat (typisch für Adobe Creative Cloud, Microsoft Office, Docker Desktop, VPN-Clients, Audio-/Druckertreiber oder Sicherheits-Suiten):</p>
+<ul><li>Schauen Sie unter <strong>Finder → Programme</strong> nach einem Unterordner mit dem Programmnamen und einer App wie <code>Uninstall &lt;Programm&gt;</code>, oder öffnen Sie das ursprüngliche <code>.dmg</code>-Installationspaket.</li><li>Offizielle Hersteller-Uninstaller melden auch <strong>systemweite <code>/Library/LaunchDaemons</code> und Systemerweiterungen</strong> sauber ab, die weder der Papierkorb noch eine Sandbox-App anfassen dürfen.</li></ul>
+<h3 id="schritt-3-das-app-paket-entfernen">Schritt 3: Das <code>.app</code>-Paket entfernen<a class="heading-anchor" href="#schritt-3-das-app-paket-entfernen" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Programme aus dem Web:</strong> Öffnen Sie <strong>Finder → Programme</strong>, markieren Sie die <code>.app</code>-Datei und drücken Sie <code>Command + Rückschritt</code> (oder ziehen Sie sie in den <strong>Papierkorb</strong>).</li><li><strong>Programme aus dem Mac App Store:</strong> Öffnen Sie das <strong>Launchpad</strong>, halten Sie ein Symbol gedrückt, bis die Symbole wackeln, und klicken Sie auf das <code>X</code> neben der App – oder verschieben Sie die App aus <code>/Applications</code> in den <strong>Papierkorb</strong> (macOS fragt nach Passwort oder Touch ID).</li><li><strong>Installationen per Homebrew Cask (falls genutzt):</strong> Führen Sie im Terminal <code>brew uninstall --cask &lt;app-name&gt;</code> aus, damit Homebrew synchron bleibt.</li></ul>
+<h3 id="schritt-4-zugehörige-reste-in-library-sicher-im-finder-prüfen">Schritt 4: Zugehörige Reste in <code>~/Library</code> sicher im Finder prüfen<a class="heading-anchor" href="#schritt-4-zugehörige-reste-in-library-sicher-im-finder-prüfen" aria-label="Link to section">#</a></h3>
+<ol><li>Öffnen Sie den <strong>Finder</strong>, drücken Sie <code>Shift + Command + G</code> („Gehe zum Ordner“) und fügen Sie <code>~/Library</code> ein (die Tilde <code>~</code> ist wichtig – sie öffnet Ihre persönliche Benutzer-Library statt des Systemordners <code>/Library</code>).</li><li>Kontrollieren Sie zuerst diese vier Ordner – hier liegen über 90 % aller App-Reste:</li></ol>
+<ul><li><code>~/Library/Application Support</code></li><li><code>~/Library/Caches</code></li><li><code>~/Library/Containers</code></li><li><code>~/Library/Preferences</code></li></ul>
+<ol><li>Wechseln Sie mit <code>Command + 2</code> in die Listenansicht, drücken Sie <code>Command + J</code> und aktivieren Sie <strong>Alle Größen berechnen</strong>, damit große Restordner sofort auffallen.</li><li>Markieren Sie <strong>ausschließlich</strong> Dateien oder Ordner, deren Name oder Reverse-DNS-Bundle-ID (z. B. <code>com.hersteller.programmname</code>) eindeutig zur gerade gelöschten App gehört, und verschieben Sie sie mit <code>Command + Rückschritt</code> in den <strong>Papierkorb</strong>.</li></ol>
+<aside class="callout callout-warning"><div class="callout-title">WARNING</div><p><strong>Was Sie in <code>~/Library</code> NICHT löschen sollten:</strong></p><p>- <strong>Niemals <code>com.apple.*</code>-Ordner</strong> oder macOS-Systemordner (<code>CloudKit</code>, <code>FontRegistry</code>, <code>Keychains</code>, <code>Mobile Documents</code>) entfernen.</p><p>- <strong>Keine gemeinsamen Hersteller-Ordner</strong> (z. B. <code>Adobe</code>, <code>Microsoft</code>, <code>Google</code>, <code>JetBrains</code>) löschen, solange Sie andere Programme desselben Anbieters weiter nutzen.</p><p>- <strong>Achtung bei parallelen Kanälen</strong> (etwa Chrome + Chrome Canary, VS Code + VS Code Insiders oder Beta neben Stable): Sie teilen sich oft Konfigurationsdaten oder sehr ähnliche Ordnernamen.</p><p>- <strong>Papierkorb nicht sofort leeren:</strong> Nutzen Sie Ihren Mac einen Tag lang normal weiter. Vermissen Sie danach keine Einstellung, leeren Sie den Papierkorb – andernfalls genügt ein Rechtsklick im Papierkorb → <strong>Zurücklegen</strong>.</p></aside>
+<h2 id="teil-2-schreibgeschützter-terminal-check-für-exakte-bundle-ids-reste">Teil 2: Schreibgeschützter Terminal-Check für exakte Bundle-IDs &amp; Reste<a class="heading-anchor" href="#teil-2-schreibgeschützter-terminal-check-für-exakte-bundle-ids-reste" aria-label="Link to section">#</a></h2>
+<p>Wenn Sie das Terminal nutzen und vor dem Löschen jede zugehörige Datei eindeutig zuordnen möchten, lesen Sie die exakte <code>CFBundleIdentifier</code> aus, <strong>bevor</strong> Sie das <code>.app</code>-Paket in den Papierkorb verschieben – alle folgenden Befehle sind zu 100 % schreibgeschützt:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 1. Exakte Bundle-ID auslesen, BEVOR die App entfernt wird (schreibgeschützt)
+mdls -name kMDItemCFBundleIdentifier -raw &quot;/Applications/Beispiel.app&quot; &amp;&amp; echo &quot;&quot;
+
+# 2. Benutzer-Library nach passenden Ordnern/Dateien durchsuchen (Bundle-ID ersetzen, schreibgeschützt)
+find ~/Library -maxdepth 2 -iname &quot;*com.hersteller.beispiel*&quot; 2&gt;/dev/null
+
+# 3. Prüfen, ob Benutzer- oder System-Startdienste auf die App verweisen (schreibgeschützt)
+ls -la ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons 2&gt;/dev/null | grep -i &quot;beispiel&quot;</code></pre></div>
+<p>Taucht in Schritt 3 ein Treffer unter <code>/Library/LaunchDaemons</code> (ohne <code>~</code>) auf, handelt es sich um einen systemweiten Hintergrunddienst – nutzen Sie in diesem Fall den offiziellen Hersteller-Uninstaller (oder <code>launchctl bootout</code> gemäß Hersteller-Anleitung), statt die <code>.plist</code>-Datei blind zu löschen.</p>
+<p>Wenn der graue Balken <strong>Systemdaten</strong> auch nach dem Entfernen alter Programme sehr groß bleibt, helfen unsere deutschen Anleitungen <a href="/de/guides/mac-systemdaten-und-cache-sicher-loeschen/">Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026)</a> sowie der englische Guide zu <a href="/guides/is-it-safe-to-delete-library-caches-mac/"><code>~/Library/Caches</code></a>.</p>
+<h2 id="teil-3-programme-und-verwaiste-app-reste-visuell-mit-cleanbit-entfernen">Teil 3: Programme und verwaiste App-Reste visuell mit CleanBit entfernen<a class="heading-anchor" href="#teil-3-programme-und-verwaiste-app-reste-visuell-mit-cleanbit-entfernen" aria-label="Link to section">#</a></h2>
+<p>Ich bin der Entwickler von <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.2, macOS 15+, 9 Oberflächensprachen inkl. Deutsch), einer nativen SwiftUI-App ausschließlich im <strong>Mac App Store</strong> innerhalb von Apples <strong>App Sandbox</strong> – ohne Root-Passwort und ohne dauerhaften Hintergrund-Helper.</p>
+<p>CleanBit deckt sowohl <strong>gezielte Deinstallationen</strong> (über den Tab <strong>App-Uninstaller</strong>) als auch <strong>verwaiste Reste</strong> bereits früher gelöschter Programme (über den <strong>Smart Scan</strong>) ab:</p>
+<figure class="prose-figure"><img src="/assets/screens/en-uninstall.webp" alt="CleanBit App-Uninstaller zeigt App-Paket, Caches und abgewählte persönliche Daten vor dem Verschieben in den Papierkorb" loading="lazy" decoding="async" /><figcaption>CleanBit trennt löschbare Caches von persönlichen App-Daten und verschiebt jeden entfernten Eintrag in den Papierkorb.</figcaption></figure>
+<ol><li><strong>Zugehörige Dateien präzise einsehen:</strong> Öffnen Sie in CleanBit den <strong>App-Uninstaller</strong> (Zugriff auf <code>/Applications</code> gewähren Sie erst bei Bedarf über den normalen macOS-Öffnen-Dialog). Wählen Sie eine App aus, um das <code>.app</code>-Paket samt zugehöriger Reste an 12 <code>~/Library</code>-Orten zu sehen – <code>Caches</code>, <code>Logs</code>, <code>Application Support</code>, <code>Preferences</code> (inkl. exakter <code>ByHost</code>-UUID-Dateien), <code>Saved Application State</code>, <code>HTTPStorages</code>, <code>WebKit</code>, <code>Cookies</code>, <code>LaunchAgents</code>, <code>Application Scripts</code>, <code>Containers</code> und <code>Group Containers</code>.</li><li><strong>Schutz gegen Fehlzuordnungen und gemeinsame App-Familien:</strong> CleanBit gleicht streng über die exakte Reverse-DNS-Bundle-ID, 10-stellige Team-ID-Group-Containers sowie exakte Namensvarianten ab (und schließt über 50 generische Begriffe wie <code>code</code>, <code>sync</code>, <code>helper</code>, <code>cache</code>, <code>google</code> oder <code>adobe</code> aus). Ist eine weitere Kopie, ein Begleitprodukt oder ein Beta-/Canary-Kanal derselben Familie installiert, bleiben gemeinsame Daten automatisch geschützt. Seit <strong>v1.0.2</strong> ignoriert die Reste-Erkennung zudem <code>.app</code>-benannte Installer-Aliase und verhindert, dass ein einzelnes unlesbares oder auf einer abgesteckten externen Festplatte liegendes <code>.app</code>-Paket die Reste unbeteiligter Apps blockiert.</li><li><strong>Persönliche Daten bleiben abgewählt – und alles geht in den Papierkorb:</strong> Caches und Logs sind vorausgewählt, während <strong>Preferences, Application Support, Containers, Group Containers, Saved State, Cookies, WebKit und LaunchAgents standardmäßig abgewählt bleiben</strong>, damit Sie bewusst zustimmen. Jeder Eintrag aus dem App-Uninstaller – ebenso wie jede verwaiste Reste-Regel im Smart Scan – <strong>wandert immer in den Papierkorb</strong> (niemals endgültig gelöscht), sodass Sie ihn bei Bedarf per <strong>Zurücklegen</strong> wiederherstellen können.</li><li><strong>App schon vor Wochen gelöscht?</strong> Starten Sie den <strong>Smart Scan</strong> und prüfen Sie die Regeln für <strong>Deinstallierte Apps</strong> (<em>Uninstalled App Data</em>, <em>Containers</em>, <em>Preferences</em>, <em>Network Storage</em> und <em>Web Data</em>). Sie liegen in der Stufe <strong>Prüfen</strong> (nie vorausgewählt) und landen erst nach Ihrer Bestätigung im Papierkorb.</li></ol>
+<p><strong>Preise:</strong> Unbegrenztes Scannen, Speicheranalyse, Große Dateien, Duplikat-Suche und Inspektion im App-Uninstaller – plus Ihre <strong>ersten 2 Bereinigungen</strong> – sind im Mac App Store <strong>kostenlos</strong>. Unbegrenzte weitere Bereinigungen sind optional für <strong>$4,99/Monat</strong>, <strong>$19,99/Jahr</strong> oder als <strong>Lifetime-Einmalkauf ($29,99)</strong> verfügbar (US-Referenzpreise; exakte Euro-Beträge zeigt der deutsche Mac App Store vor dem Kauf an).</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Ehrliche Sandbox-Grenzen – was CleanBit entfernt (und was bewusst nicht):</strong></p><p>- <strong>Apple-eigene Programme, Mac-App-Store-Apps (inkl. iPhone-/iPad-Apps) und CleanBit selbst:</strong> CleanBit schützt deren <code>.app</code>-Pakete vor dem Löschen. Entfernen Sie Mac-App-Store-Apps wie gewohnt über Finder oder Launchpad; zugehörige Caches und Benutzer-Library-Reste kann CleanBit dennoch prüfen (mit optionalem <strong>Festplattenvollzugriff</strong> auch <code>~/Library/Containers</code> anderer Apps).</p><p>- <strong>Systemweite Root-Dateien (<code>/Library/LaunchDaemons</code>, <code>/Library/Extensions</code>, <code>/Library/Application Support</code>):</strong> Da CleanBit ohne Root-Rechte in Apples App Sandbox läuft, entfernt die App keine systemweiten Daemons oder Erweiterungen. Nutzen Sie für <code>.pkg</code>-Software mit Root-Diensten stets den offiziellen Hersteller-Uninstaller.</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit im Mac App Store laden →</a></strong></p>
+<h2 id="weiterführende-guides-vergleiche">Weiterführende Guides &amp; Vergleiche<a class="heading-anchor" href="#weiterführende-guides-vergleiche" aria-label="Link to section">#</a></h2>
+<ul><li>Mac-Cleaner im App Store mit Einmalkauf und App Sandbox direkt vergleichen? Lesen Sie <strong><a href="/de/guides/beste-cleaner-app-mac-app-store/">Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox &amp; Einmalkauf im Vergleich</a></strong> oder besuchen Sie die <a href="/de/">CleanBit-Startseite auf Deutsch</a>.</li><li>Nach dem Deinstallieren noch immer viele graue Systemdaten? Weiter zu <strong><a href="/de/guides/mac-systemdaten-und-cache-sicher-loeschen/">Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026)</a></strong> oder direkt zum schreibgeschützten <a href="/tools/disk-check/">Mac Speicher-Check-Befehlsgenerator</a>.</li><li>Englische Version und weitere Vergleiche: <a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely (Englisch)</a> und <a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a> (vergleicht unter anderem <strong>AppCleaner</strong> und <strong>Pearcleaner</strong> mit CleanBit).</li></ul>
+<h2 id="häufige-fragen-faq">Häufige Fragen (FAQ)<a class="heading-anchor" href="#häufige-fragen-faq" aria-label="Link to section">#</a></h2>
+<h3 id="reicht-es-auf-dem-mac-ein-programm-in-den-papierkorb-zu-ziehen">Reicht es auf dem Mac, ein Programm in den Papierkorb zu ziehen?<a class="heading-anchor" href="#reicht-es-auf-dem-mac-ein-programm-in-den-papierkorb-zu-ziehen" aria-label="Link to section">#</a></h3>
+<p>Für sehr kleine Apps oft ja, für größere Programme meist nicht. Das Verschieben von <code>/Applications/Programm.app</code> in den Papierkorb löscht nur das Programm-Paket selbst. Begleitdaten wie <code>~/Library/Caches</code>, <code>~/Library/Application Support</code>, <code>~/Library/Containers</code>, <code>~/Library/Preferences</code>, Logs und Anmelde-Agenten bleiben auf dem Mac zurück, bis Sie sie manuell entfernen, den Hersteller-Uninstaller nutzen oder einen App-Uninstaller einsetzen.</p>
+<h3 id="wo-speichert-macos-reste-deinstallierter-programme">Wo speichert macOS Reste deinstallierter Programme?<a class="heading-anchor" href="#wo-speichert-macos-reste-deinstallierter-programme" aria-label="Link to section">#</a></h3>
+<p>Bei den meisten Apps liegen die Reste in Ihrer persönlichen Benutzer-Library (<code>~/Library</code>): vor allem in <code>~/Library/Application Support</code>, <code>~/Library/Caches</code>, <code>~/Library/Containers</code>, <code>~/Library/Group Containers</code>, <code>~/Library/Preferences</code> (samt <code>ByHost</code>), <code>~/Library/Saved Application State</code>, <code>~/Library/Logs</code>, <code>~/Library/HTTPStorages</code>, <code>~/Library/WebKit</code> und <code>~/Library/LaunchAgents</code>. Programme aus <code>.pkg</code>-Installern können zusätzlich systemweite Dienste in <code>/Library/LaunchDaemons</code> oder <code>/Library/Application Support</code> ablegen.</p>
+<h3 id="darf-ich-ordner-in-libraryapplication-support-einfach-löschen">Darf ich Ordner in <code>~/Library/Application Support</code> einfach löschen?<a class="heading-anchor" href="#darf-ich-ordner-in-libraryapplication-support-einfach-löschen" aria-label="Link to section">#</a></h3>
+<p>Nur dann, wenn Sie sicher sind, dass der Ordner ausschließlich zu einer bereits deinstallierten App gehört und Sie keine lokalen Projekte, Profile oder Einstellungen mehr benötigen. Löschen Sie niemals Ordner laufender oder genutzter Programme, Apple-Ordner (<code>com.apple.*</code>) oder gemeinsame Hersteller-Ordner (wie <code>Adobe</code> oder <code>Microsoft</code>), solange weitere Programme desselben Anbieters installiert sind. Verschieben Sie Ordner immer zuerst in den Papierkorb, um sie bei Bedarf per <strong>Zurücklegen</strong> wiederherzustellen.</p>
+<h3 id="warum-kann-ein-sandbox-uninstaller-aus-dem-mac-app-store-keine-system-daemons-oder-app-store-apps-löschen">Warum kann ein Sandbox-Uninstaller aus dem Mac App Store keine System-Daemons oder App-Store-Apps löschen?<a class="heading-anchor" href="#warum-kann-ein-sandbox-uninstaller-aus-dem-mac-app-store-keine-system-daemons-oder-app-store-apps-löschen" aria-label="Link to section">#</a></h3>
+<p>Apples <strong>App Sandbox</strong> verhindert bewusst, dass Mac-App-Store-Apps Root-Rechte anfordern oder geschützte Systemverzeichnisse unter <code>/Library</code> verändern; zudem schützen Tools wie CleanBit Apple- und Mac-App-Store-<code>.app</code>-Pakete vor automatischem Löschen. Bei normalen Drittanbieter-Apps verschiebt ein Sandbox-Uninstaller das <code>.app</code>-Paket und die Benutzer-Reste in <code>~/Library</code> sicher in den Papierkorb; bei <code>.pkg</code>-Programmen mit Root-Daemons oder Treibern bleibt der offizielle Hersteller-Uninstaller der sicherste Weg.</p>
+<h3 id="wie-finde-ich-reste-von-programmen-die-ich-schon-vor-monaten-gelöscht-habe">Wie finde ich Reste von Programmen, die ich schon vor Monaten gelöscht habe?<a class="heading-anchor" href="#wie-finde-ich-reste-von-programmen-die-ich-schon-vor-monaten-gelöscht-habe" aria-label="Link to section">#</a></h3>
+<p>Sie können in <code>~/Library/Application Support</code>, <code>~/Library/Caches</code>, <code>~/Library/Containers</code> und <code>~/Library/Preferences</code> per Finder (<code>Shift + Command + G</code>, Listenansicht + <strong>Alle Größen berechnen</strong>) nach eindeutig verwaisten Ordnern suchen – oder den <strong>CleanBit Smart Scan</strong> ausführen, der verwaiste Reste in der Stufe <strong>Prüfen</strong> auflistet (nie vorausgewählt; erst nach Ihrer Bestätigung in den Papierkorb verschoben).</p>
+<h3 id="mac-app-store-uninstaller-oder-kostenloses-einzeltool-wie-appcleaner-oder-pearcleaner">Mac-App-Store-Uninstaller oder kostenloses Einzeltool wie AppCleaner oder Pearcleaner?<a class="heading-anchor" href="#mac-app-store-uninstaller-oder-kostenloses-einzeltool-wie-appcleaner-oder-pearcleaner" aria-label="Link to section">#</a></h3>
+<p>Wenn Sie ausschließlich ein kostenloses Einzelwerkzeug außerhalb des Mac App Store suchen, sind <strong>AppCleaner</strong> (Freeware, Fokus auf Drag-and-Drop-Deinstallation) und <strong>Pearcleaner</strong> (Open Source, erkennt auch verwaiste Dateien und Homebrew-Apps) bewährte Optionen. Wenn Sie dagegen eine <strong>Mac-App-Store-Sandbox-App</strong> ohne Root-Helper bevorzugen, die App-Deinstallation mit Alltags-Cache-Bereinigung, visueller Speicheranalyse, Duplikat-Suche sowie Entwickler- und KI-Coding-Regeln vereint (mit 2 Gratis-Bereinigungen und Einmalkauf-Option), ist <strong>CleanBit</strong> genau dafür gebaut.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Lieber visuell prüfen und sicher bereinigen?</h3>
+              <p>CleanBit ist ein Sandbox-Tool aus dem Mac App Store: Jeder Eintrag zeigt Zweck und Auswirkung – Scannen und die ersten 2 Bereinigungen sind kostenlos.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Im Mac App Store laden</a>
+          </aside>
+
+          <p class="disclosure-note">Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Speicher-Messwerte wurden auf einem realen Entwickler-Mac erhoben.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Ähnliche Guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/de/guides/mac-systemdaten-und-cache-sicher-loeschen/">
+                <div>
+                  <div class="guide-meta"><span>Mac-Speicher</span><span>·</span><span>12 Min. Lesezeit</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026)</h3>
+                </div>
+                <span class="guide-more">Guide lesen →</span>
+              </a><a class="card guide-card" href="/de/guides/beste-cleaner-app-mac-app-store/">
+                <div>
+                  <div class="guide-meta"><span>Kaufberatung</span><span>·</span><span>14 Min. Lesezeit</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox &amp; Einmalkauf im Vergleich</h3>
+                </div>
+                <span class="guide-more">Guide lesen →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">Auf dieser Seite</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#warum-in-den-papierkorb-legen-beim-mac-app-reste-zurücklässt">Warum „In den Papierkorb legen“ beim Mac App-Reste zurücklässt</a></li><li class="toc-h2"><a href="#reale-messwerte-von-einem-entwickler-mac">Reale Messwerte von einem Entwickler-Mac</a></li><li class="toc-h2"><a href="#teil-1-programme-auf-dem-mac-ohne-terminal-komplett-deinstallieren-finder-schritte">Teil 1: Programme auf dem Mac ohne Terminal komplett deinstallieren (Finder-Schritte)</a></li><li class="toc-h3"><a href="#schritt-1-programm-vollständig-beenden-inklusive-menüleisten-helfer">Schritt 1: Programm vollständig beenden (inklusive Menüleisten-Helfer)</a></li><li class="toc-h3"><a href="#schritt-2-zuerst-nach-einem-eingebauten-hersteller-uninstaller-suchen">Schritt 2: Zuerst nach einem eingebauten Hersteller-Uninstaller suchen</a></li><li class="toc-h3"><a href="#schritt-3-das-app-paket-entfernen">Schritt 3: Das .app-Paket entfernen</a></li><li class="toc-h3"><a href="#schritt-4-zugehörige-reste-in-library-sicher-im-finder-prüfen">Schritt 4: Zugehörige Reste in ~/Library sicher im Finder prüfen</a></li><li class="toc-h2"><a href="#teil-2-schreibgeschützter-terminal-check-für-exakte-bundle-ids-reste">Teil 2: Schreibgeschützter Terminal-Check für exakte Bundle-IDs &amp; Reste</a></li><li class="toc-h2"><a href="#teil-3-programme-und-verwaiste-app-reste-visuell-mit-cleanbit-entfernen">Teil 3: Programme und verwaiste App-Reste visuell mit CleanBit entfernen</a></li><li class="toc-h2"><a href="#weiterführende-guides-vergleiche">Weiterführende Guides &amp; Vergleiche</a></li><li class="toc-h2"><a href="#häufige-fragen-faq">Häufige Fragen (FAQ)</a></li><li class="toc-h3"><a href="#reicht-es-auf-dem-mac-ein-programm-in-den-papierkorb-zu-ziehen">Reicht es auf dem Mac, ein Programm in den Papierkorb zu ziehen?</a></li><li class="toc-h3"><a href="#wo-speichert-macos-reste-deinstallierter-programme">Wo speichert macOS Reste deinstallierter Programme?</a></li><li class="toc-h3"><a href="#darf-ich-ordner-in-libraryapplication-support-einfach-löschen">Darf ich Ordner in ~/Library/Application Support einfach löschen?</a></li><li class="toc-h3"><a href="#warum-kann-ein-sandbox-uninstaller-aus-dem-mac-app-store-keine-system-daemons-oder-app-store-apps-löschen">Warum kann ein Sandbox-Uninstaller aus dem Mac App Store keine System-Daemons oder App-Store-Apps löschen?</a></li><li class="toc-h3"><a href="#wie-finde-ich-reste-von-programmen-die-ich-schon-vor-monaten-gelöscht-habe">Wie finde ich Reste von Programmen, die ich schon vor Monaten gelöscht habe?</a></li><li class="toc-h3"><a href="#mac-app-store-uninstaller-oder-kostenloses-einzeltool-wie-appcleaner-oder-pearcleaner">Mac-App-Store-Uninstaller oder kostenloses Einzeltool wie AppCleaner oder Pearcleaner?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · App Sandbox</div>
+            <div class="toc-cta-title">CleanBit für macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Vor jeder Bestätigung klar sehen, was entfernt wird. Scan &amp; erste 2 Bereinigungen gratis.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Im Mac App Store laden</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 Sprachen · Einmalkauf möglich</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 Sprachen · Exklusiv im Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/de/guides/">Guides</a>
+        <a href="/tools/disk-check/">Speicher-Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/de/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>

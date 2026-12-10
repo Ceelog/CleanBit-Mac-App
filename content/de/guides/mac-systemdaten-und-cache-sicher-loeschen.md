@@ -4,7 +4,7 @@ description: Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches & Speicher
 target_query: mac systemdaten bereinigen
 category: Mac-Speicher
 date: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-10
 alt_slug: mac-system-data-huge-how-to-clear
 image: /assets/screens/en-space.webp
 ai_disclosure: Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Speicher-Messwerte wurden auf einem realen Entwickler-Mac erhoben.
@@ -146,6 +146,7 @@ Statt eine unklare Gesamtzahl neben einen blinden Löschknopf zu stellen, lässt
 
 ## Weiterführende Guides & Vergleiche
 
+- Alte Programme sauber entfernen? Lesen Sie unsere neue Schritt-für-Schritt-Anleitung **[Programme auf dem Mac komplett deinstallieren (ohne Reste in `~/Library`)](/de/guides/programme-auf-mac-komplett-deinstallieren/)**.
 - Sie möchten Mac-Cleaner mit Einmalkauf, App Sandbox und kostenlose Optionen direkt vergleichen? Lesen Sie unseren deutschen Vergleich **[Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](/de/guides/beste-cleaner-app-mac-app-store/)** oder besuchen Sie die [CleanBit-Startseite auf Deutsch](/de/).
 - Lieber zuerst rein schreibgeschützt im Terminal nachmessen? Nutzen Sie den [Mac Speicher-Check-Befehlsgenerator](/tools/disk-check/).
 - Weitere Sprachversionen und Vertiefungen: [Mac "System Data" Is Huge: What It Is and How to Clear It Safely (Englisch)](/guides/mac-system-data-huge-how-to-clear/), [Is It Safe to Delete `~/Library/Caches` on a Mac? (Englisch)](/guides/is-it-safe-to-delete-library-caches-mac/) und [Mac の「システムデータ」を減らす安全な方法（Japanisch）](/ja/guides/mac-system-data-huge-how-to-clear/).

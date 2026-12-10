@@ -7,6 +7,13 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)</title>
+      <link>https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.</description>
+    </item>
+    <item>
       <title>Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</title>
       <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
@@ -19,13 +26,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
       <description>Yes—most files inside ~/Library/Caches are safe to clear on macOS, if you skip running apps and leave /Library/Caches alone. Includes commands and real Mac numbers.</description>
-    </item>
-    <item>
-      <title>How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)</title>
-      <link>https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.</description>
     </item>
     <item>
       <title>Best Disk Cleaners on the Mac App Store (2026): Sandboxed, No Root &amp; One-Time Purchase Options</title>
