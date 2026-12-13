@@ -4,7 +4,7 @@ description: Dragging a Mac app to the Trash leaves caches and support files in 
 target_query: how to uninstall apps on mac completely
 category: Mac Storage
 date: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-13
 image: /assets/screens/en-uninstall.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -125,6 +125,7 @@ CleanBit handles both **fresh uninstalls** (via the **App Uninstaller** tab) and
 
 ## Related Guides & Comparisons
 
+- Need a broader step-by-step storage cleanup checklist for everyday and developer files? Read [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](/guides/how-to-free-up-disk-space-on-mac/).
 - Comparing uninstallers and Mac cleaners across free, open-source, and Mac App Store options? Read [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/) (covers **AppCleaner** and **Pearcleaner** alongside CleanBit), [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/), and [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/).
 - Still seeing huge gray storage after removing old apps? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/) and [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/).
 - Developer or AI coding Mac? Check [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/) or generate a read-only audit script with the [Mac Disk Check tool](/tools/disk-check/).

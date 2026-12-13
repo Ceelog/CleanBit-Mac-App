@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026) — CleanBit</title>
+  <meta name="description" content="Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026) — CleanBit" />
+  <meta property="og:description" content="Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026) — CleanBit" />
+  <meta name="twitter:description" content="Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)","description":"Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/","image":"https://getcleanbit.app/assets/screens/en-smart-scan.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)","item":"https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much free disk space should I keep on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Aim to keep at least 10–15% of your SSD free (or 20–40 GB minimum on a 256 GB MacBook). macOS needs spare headroom for virtual memory swap files, APFS snapshots, app updates, and major macOS upgrades—which often require 25–40+ GB of temporary space during installation."}},{"@type":"Question","name":"What is the fastest safe way to free up space on a Mac without deleting personal files?","acceptedAnswer":{"@type":"Answer","text":"Start with four low-risk targets that rarely hold personal documents: (1) empty the Trash, (2) delete old .dmg/.pkg installers in ~/Downloads, (3) clear non-running third-party app and browser caches in ~/Library/Caches, and (4) if you code, clear Xcode DerivedData, old iOS DeviceSupport, and rebuildable package manager caches (npm, uv, Homebrew)."}},{"@type":"Question","name":"Why did my Mac storage not go down after I deleted large files?","acceptedAnswer":{"@type":"Answer","text":"Three common causes: (1) the files are still sitting in the Trash—empty the Trash to reclaim the blocks; (2) APFS local Time Machine snapshots are temporarily retaining the deleted blocks until a Time Machine backup runs or macOS automatically thins them; or (3) System Settings → Storage has not finished recalculating Spotlight metadata yet (wait a few minutes or restart)."}},{"@type":"Question","name":"Is it safe to use a Mac cleaner app to free up disk space?","acceptedAnswer":{"@type":"Answer","text":"It depends on how transparent the tool is and what permissions it asks for. Be wary of apps that demand root passwords for routine home-folder cleanup or bundle opaque \"System Junk\" checkboxes without explaining what will be deleted. Sandboxed Mac App Store utilities like CleanBit run without root privileges, explain every item before you confirm, and send review items, build artifacts, and uninstalled apps to the Trash so you can put them back."}},{"@type":"Question","name":"Does freeing up disk space make a Mac faster?","acceptedAnswer":{"@type":"Answer","text":"Clearing caches does not \"free RAM\" or increase CPU clock speed on a healthy Mac—in fact, apps may open slightly slower once while rebuilding their caches. However, if your startup SSD is critically full (under ~10% free space), reclaiming space lets macOS create virtual memory swap files and install updates normally again, which resolves severe low-storage slowdowns and freezes."}},{"@type":"Question","name":"Can I free up disk space on a Mac without using Terminal?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can reclaim most everyday storage entirely through System Settings → General → Storage, Finder (Downloads, Shift + Command + G → ~/Library/Caches, Command + F large-file search, and iCloud Drive's *Remove Download*), or a visual Mac App Store utility like CleanBit—no Terminal commands required."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-free-up-disk-space-on-mac/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac Storage</div>
+            <h1>How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</h1>
+            <p class="article-lead">Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-13</span>
+              <span>·</span>
+              <span>13 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>To free up disk space on a Mac safely, start with Apple&#39;s built-in Storage settings, empty the Trash, delete old <code>.dmg</code> and <code>.pkg</code> installers in Downloads, remove unused apps along with their <code>~/Library</code> leftovers, and offload local iCloud Drive downloads—before touching any caches or Terminal commands.</strong> If you prefer to inspect everything visually in one place rather than hunting folder by folder, you can also run a free read-only scan with a Mac App Store–sandboxed tool like <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Try CleanBit on the Mac App Store</a> — unlimited free scan and first 2 cleans free), where every item explains what it is and what happens before you confirm.</p>
+<p>When your MacBook warns <strong>&quot;Your disk is almost full&quot;</strong> or refuses to install a macOS update, the temptation is to delete random folders in <code>~/Library</code> or run aggressive <code>sudo</code> commands copied from forums. In practice, 80% of recoverable space comes from predictable, low-risk buckets that you can clear safely without risking system stability or personal files.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to audit where your gigabytes went before deleting a single file?</strong> Generate a zero-install, 100% read-only Terminal inspection script with our <a href="/tools/disk-check/">Mac Disk Check tool</a>, or scan your folders visually with <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<h2 id="where-mac-disk-space-actually-goes-priority-map">Where Mac Disk Space Actually Goes (Priority Map)<a class="heading-anchor" href="#where-mac-disk-space-actually-goes-priority-map" aria-label="Link to section">#</a></h2>
+<p>Work from top to bottom. Starting with low-risk, high-yield items prevents accidental data loss and usually recovers 15–100+ GB right away:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Priority</th><th style="text-align:left">Storage Bucket</th><th style="text-align:right">Typical Space</th><th style="text-align:left">Risk Level</th><th style="text-align:left">Best Method</th></tr></thead><tbody><tr><td style="text-align:left"><strong>1</strong></td><td style="text-align:left">Trash, old <code>.dmg</code>/<code>.pkg</code>/<code>.iso</code> installers in <code>~/Downloads</code>, huge Messages/Mail attachments</td><td style="text-align:right">5–40 GB</td><td style="text-align:left"><strong>Very Low</strong></td><td style="text-align:left">Finder + System Settings → Storage</td></tr><tr><td style="text-align:left"><strong>2</strong></td><td style="text-align:left">Forgotten large files (exports, screen recordings, archives) &amp; byte-identical duplicates</td><td style="text-align:right">5–80 GB</td><td style="text-align:left"><strong>Low</strong> (verify before deleting)</td><td style="text-align:left">Finder Search / Space Analysis</td></tr><tr><td style="text-align:left"><strong>3</strong></td><td style="text-align:left">Unused apps + leftover folders in <code>~/Library/Application Support</code> &amp; <code>Caches</code></td><td style="text-align:right">2–30 GB</td><td style="text-align:left"><strong>Low–Medium</strong> (move to Trash first)</td><td style="text-align:left">Official uninstaller / Finder / App Uninstaller</td></tr><tr><td style="text-align:left"><strong>4</strong></td><td style="text-align:left">Non-running app &amp; browser caches (<code>~/Library/Caches</code>, Chrome/Safari disk cache)</td><td style="text-align:right">3–15 GB</td><td style="text-align:left"><strong>Low</strong> (quit apps first; rebuilds automatically)</td><td style="text-align:left">Finder or sandboxed cleaner</td></tr><tr><td style="text-align:left"><strong>5</strong></td><td style="text-align:left">Local iCloud Drive downloads (files already synced to iCloud)</td><td style="text-align:right">5–100+ GB</td><td style="text-align:left"><strong>Very Low</strong> (use <em>Remove Download</em>, never <em>Move to Trash</em>)</td><td style="text-align:left">Finder → iCloud Drive</td></tr><tr><td style="text-align:left"><strong>6</strong></td><td style="text-align:left">Developer &amp; AI coding caches (Xcode <code>DerivedData</code>, Simulators, <code>node_modules</code>, <code>npm</code>/<code>uv</code>, Claude/Codex sessions)</td><td style="text-align:right">20–150+ GB</td><td style="text-align:left"><strong>Low–Medium</strong> (skip Git-tracked files; use native CLI for <code>pnpm</code>/Docker)</td><td style="text-align:left">Targeted CLI or developer-aware cleaner</td></tr><tr><td style="text-align:left"><strong>7</strong></td><td style="text-align:left">APFS local Time Machine snapshots, pending macOS updates, <code>/System/Library/Caches</code></td><td style="text-align:right">10–80 GB</td><td style="text-align:left"><strong>Do not <code>rm -rf</code></strong></td><td style="text-align:left">Finish Time Machine backup / install updates / reboot</td></tr></tbody></table></div>
+<h2 id="real-numbers-from-one-developer-mac">Real Numbers from One Developer Mac<a class="heading-anchor" href="#real-numbers-from-one-developer-mac" aria-label="Link to section">#</a></h2>
+<p>To show how fast everyday caches and developer directories stack up on a real machine, here is what we measured on <strong>one developer Mac</strong> (read-only CleanBit scan engine plus separate <code>du</code> directory totals—note that <code>du</code> shows total folder footprint, not what should be blindly deleted):</p>
+<ul><li><strong>CleanBit read-only Smart Scan engine:</strong> Discovered <strong>160.57 GB</strong> across built-in rules and flagged <strong>93.25 GB</strong> as safely cleanable in 9.8 seconds, including:</li><li><strong>Everyday user caches &amp; browsers:</strong> <strong>6.6 GB</strong> across 74 user <code>App Caches</code> (<code>~/Library/Caches</code>) and <strong>4.92 GB</strong> of Chrome Disk Cache</li><li><strong>Xcode &amp; iOS Simulators:</strong> <strong>25.89 GB</strong> of <code>DerivedData</code>, <strong>40.21 GB</strong> of <code>iOS DeviceSupport</code> (<strong>25.9 GB</strong> cleanable while keeping the 2 newest), and <strong>34.09 GB</strong> of Simulator device caches (<strong>27.06 GB</strong> cleanable)</li><li><strong>Package managers &amp; AI tools:</strong> <strong>12.35 GB</strong> of <code>uv</code> cache, <strong>4.33 GB</strong> of <code>npm</code> cache, <strong>758.9 MB</strong> of Bun cache, <strong>456.3 MB</strong> of Homebrew downloads, <strong>1.03 GB</strong> of old Claude Code versions (<strong>667 MB</strong> cleanable), plus <strong>7.69 GB</strong> <code>pnpm</code> store and <strong>19.05 GB</strong> Hugging Face models (both <strong>Info Only</strong>, never deleted)</li><li><strong>Separate <code>du</code> directory totals on the same Mac:</strong> <strong>67.4 GB</strong> across 308 <code>node_modules</code> folders, <strong>51.7 GB</strong> in <code>CoreSimulator/Devices</code>, <strong>37.4 GB</strong> in <code>iOS DeviceSupport</code>, <strong>24.1 GB</strong> in <code>DerivedData</code>, <strong>17.7 GB</strong> in <code>~/.cache/huggingface</code>, <strong>11.5 GB</strong> in <code>uv</code> cache, <strong>5.9 GB</strong> in VS Code <code>Application Support</code>, and <strong>4.8 GB</strong> in <code>~/.codex</code>.</li></ul>
+<p>Even on a non-developer Mac used mainly for office work, browsing, design, or study, old <code>.dmg</code> installers, browser caches, Messages video attachments, unused apps, and forgotten exports routinely tie up 20–60 GB.</p>
+<h2 id="part-1-free-up-disk-space-without-terminal-6-graphical-steps">Part 1: Free Up Disk Space Without Terminal (6 Graphical Steps)<a class="heading-anchor" href="#part-1-free-up-disk-space-without-terminal-6-graphical-steps" aria-label="Link to section">#</a></h2>
+<p>These six steps use only <strong>System Settings</strong> and <strong>Finder</strong>. No Terminal commands and no administrator passwords are required for standard cleanup.</p>
+<h3 id="step-1-audit-apples-built-in-storage-panel-and-empty-the-trash">Step 1: Audit Apple&#39;s built-in Storage panel and empty the Trash<a class="heading-anchor" href="#step-1-audit-apples-built-in-storage-panel-and-empty-the-trash" aria-label="Link to section">#</a></h3>
+<ol><li>Open <strong>System Settings → General → Storage</strong> and give macOS 2–3 minutes to finish calculating categories.</li><li>Empty your <strong>Trash</strong> (right-click the Trash icon in the Dock → <strong>Empty Trash</strong>)—deleted files keep occupying full disk space until the Trash is emptied.</li><li>Click the info (<code>i</code>) icon beside <strong>Messages</strong> and <strong>Mail</strong> to sort large video or photo attachments and delete ones you no longer need.</li><li>Click the info (<code>i</code>) icon beside <strong>Documents</strong> → <strong>Large Files</strong> and <strong>Downloads</strong> to spot oversized files immediately.</li><li>Turn on <strong>Empty Trash Automatically</strong> (clears items older than 30 days) if you tend to forget.</li></ol>
+<h3 id="step-2-delete-old-installers-sitting-in-downloads">Step 2: Delete old installers sitting in <code>~/Downloads</code><a class="heading-anchor" href="#step-2-delete-old-installers-sitting-in-downloads" aria-label="Link to section">#</a></h3>
+<p>Almost every Mac accumulates gigabytes of <code>.dmg</code>, <code>.pkg</code>, <code>.iso</code>, and <code>.xip</code> installers from apps that were installed months ago:</p>
+<ol><li>Open <strong>Finder → Downloads</strong> and switch to List view (<code>Command + 2</code>).</li><li>Click the <strong>Size</strong> column header to bring the largest files to the top (or search <code>.dmg</code> / <code>.pkg</code> inside Downloads).</li><li>Move finished installers to the <strong>Trash</strong> (<code>Command + Delete</code>), then empty the Trash.</li></ol>
+<h3 id="step-3-find-forgotten-large-folders-and-files-in-finder">Step 3: Find forgotten large folders and files in Finder<a class="heading-anchor" href="#step-3-find-forgotten-large-folders-and-files-in-finder" aria-label="Link to section">#</a></h3>
+<ol><li>Open <strong>Finder</strong>, go to your Home folder (<code>Shift + Command + H</code>), and switch to List view (<code>Command + 2</code>).</li><li>Press <code>Command + J</code> (Show View Options) and check <strong>Calculate all sizes</strong>.</li><li>Wait a moment for folder sizes to populate, then sort by <strong>Size</strong> to spot oversized exports, old zip archives, screen recordings, or duplicate media folders.</li><li>To search specifically for large files across your home folder, press <code>Command + F</code>, set the scope to your Home folder, click the filter dropdown → <strong>Other…</strong> → <strong>File Size</strong>, and choose <strong>is greater than 500 MB</strong> (or <strong>1 GB</strong>).</li></ol>
+<h3 id="step-4-uninstall-unused-apps-cleanly-not-just-the-app-icon">Step 4: Uninstall unused apps cleanly (not just the <code>.app</code> icon)<a class="heading-anchor" href="#step-4-uninstall-unused-apps-cleanly-not-just-the-app-icon" aria-label="Link to section">#</a></h3>
+<p>Dragging an app to the Trash leaves behind <code>~/Library/Application Support</code>, <code>~/Library/Caches</code>, and <code>~/Library/Containers</code> folders—which for Electron apps, creative suites, IDEs, or messaging apps can easily stay at 2–10+ GB:</p>
+<ol><li>Quit the app completely (<code>Command + Q</code>), including any menu bar helpers.</li><li>If the app came from a <code>.pkg</code> installer (Adobe, Office, VPNs, Docker, drivers), run its built-in vendor uninstaller first.</li><li>Otherwise, move the <code>.app</code> bundle to the Trash, then press <code>Shift + Command + G</code> in Finder to inspect <code>~/Library/Application Support</code> and <code>~/Library/Caches</code> for folders matching that exact uninstalled app—always moving them to the Trash first so you can right-click → <strong>Put Back</strong> if needed.</li></ol>
+<p>For exact safety rules and bundle-ID checks, see our full guide on <a href="/guides/how-to-uninstall-apps-on-mac-completely/">how to uninstall apps on a Mac completely</a>.</p>
+<h3 id="step-5-clear-safe-user-space-app-and-browser-caches">Step 5: Clear safe user-space app and browser caches<a class="heading-anchor" href="#step-5-clear-safe-user-space-app-and-browser-caches" aria-label="Link to section">#</a></h3>
+<ol><li>Quit all open browsers and heavy apps first (<code>Command + Q</code>) so no app is writing to its cache.</li><li>In <strong>Finder</strong>, press <code>Shift + Command + G</code>, type <code>~/Library/Caches</code> (make sure you include the <code>~</code>), and press <strong>Return</strong>.</li><li>Turn on <strong>Calculate all sizes</strong> (<code>Command + J</code>), sort by <strong>Size</strong>, and move only large <strong>third-party, non-running</strong> app cache folders to the <strong>Trash</strong>—skip all <code>com.apple.*</code> folders, password managers, cloud sync apps, and anything you do not recognize.</li><li>Use your apps normally for a day before emptying the Trash. Note that clearing browser disk caches does <strong>not</strong> remove bookmarks or saved passwords if you avoid deleting profile/cookie folders.</li></ol>
+<p>See our detailed breakdown on <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a> before cleaning manually.</p>
+<h3 id="step-6-offload-local-icloud-drive-downloads-and-finish-pending-macos-updates">Step 6: Offload local iCloud Drive downloads and finish pending macOS updates<a class="heading-anchor" href="#step-6-offload-local-icloud-drive-downloads-and-finish-pending-macos-updates" aria-label="Link to section">#</a></h3>
+<ul><li><strong>iCloud Drive:</strong> Open <strong>Finder → iCloud Drive</strong>, find large synced folders you do not need offline, right-click, and choose <strong>Remove Download</strong>. <strong>Never choose Move to Trash</strong>—that deletes the file from iCloud and every synced Apple device.</li><li><strong>Pending updates &amp; swap files:</strong> Check <strong>System Settings → General → Software Update</strong> to finish any downloaded macOS update, plug in your Time Machine drive if you use one, and <strong>restart your Mac</strong> so macOS clears temporary swap files and <code>/private/tmp</code>.</li></ul>
+<h2 id="part-2-read-only-terminal-audit-for-developers-power-users">Part 2: Read-Only Terminal Audit (For Developers &amp; Power Users)<a class="heading-anchor" href="#part-2-read-only-terminal-audit-for-developers-power-users" aria-label="Link to section">#</a></h2>
+<p>If your storage is still tight—especially if you use Xcode, Node.js, Python, Docker, or AI coding tools—run these <strong>100% read-only</strong> commands first to see exactly what is taking space before deleting anything:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 1. Top-level footprint of your home directory (read-only)
+du -sh ~/* 2&gt;/dev/null | sort -hr | head -n 15
+
+# 2. Largest subfolders inside ~/Library (read-only)
+du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -n 15
+
+# 3. Common developer &amp; AI coding directories (read-only)
+du -sh ~/Library/Developer/Xcode/DerivedData \
+       ~/Library/Developer/Xcode/&quot;iOS DeviceSupport&quot; \
+       ~/Library/Developer/CoreSimulator/Devices \
+       ~/.npm ~/Library/Caches/uv ~/.cache/huggingface \
+       ~/.claude ~/.codex 2&gt;/dev/null | sort -hr
+
+# 4. Check APFS local Time Machine snapshots (read-only, no sudo)
+tmutil listlocalsnapshots /</code></pre></div>
+<p>Depending on what shows up at the top:</p>
+<ul><li><strong>Xcode <code>DerivedData</code> / Simulators / <code>iOS DeviceSupport</code>:</strong> Follow <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Is Xcode DerivedData Safe to Delete?</a> and <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">iOS DeviceSupport and Simulators Taking 40 GB?</a>.</li><li><strong>Old <code>node_modules</code> or Git worktrees:</strong> Follow <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">How to Find and Delete Old <code>node_modules</code> Folders on a Mac</a> and <a href="/guides/claude-code-worktrees-disk-space-mac/">Claude Code Worktrees Filling Your Disk?</a>.</li><li><strong>AI coding tools (Claude Code, Cursor, Codex):</strong> Follow <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor and Codex Eating Disk Space on Your Mac?</a>.</li><li><strong><code>pnpm</code> store or Docker:</strong> Use their native commands (<code>pnpm store prune</code> and <code>docker system df</code> / <code>docker system prune</code>) rather than deleting internal store folders manually.</li><li><strong>Huge gray &quot;System Data&quot; bar:</strong> Follow <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a>.</li></ul>
+<h2 id="what-not-to-delete-when-clearing-mac-disk-space">What NOT to Delete When Clearing Mac Disk Space<a class="heading-anchor" href="#what-not-to-delete-when-clearing-mac-disk-space" aria-label="Link to section">#</a></h2>
+<p>Avoid these four traps—none of them require third-party &quot;deep system cleaners&quot;:</p>
+<ul><li><strong>Never delete <code>/System</code>, <code>/Library/Caches</code>, or <code>/private/var</code>:</strong> These belong to macOS; removing them can break apps or macOS itself.</li><li><strong>Never <code>rm -rf</code> APFS local snapshots:</strong> macOS automatically purges local Time Machine snapshots when free space drops or once a Time Machine backup completes.</li><li><strong>Never delete synced iCloud Drive files via Trash:</strong> Always use Finder&#39;s <strong>Remove Download</strong> so the cloud copy stays intact.</li><li><strong>Be cautious with local AI model folders (<code>~/.cache/huggingface</code>, Ollama, LM Studio):</strong> Deleting model weights frees 10–100+ GB, but you will have to re-download gigabytes later—only delete models you intentionally no longer use.</li></ul>
+<h2 id="part-3-free-up-mac-disk-space-visually-with-cleanbit">Part 3: Free Up Mac Disk Space Visually with CleanBit<a class="heading-anchor" href="#part-3-free-up-mac-disk-space-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.2, macOS 15+, 9 interface languages), a native SwiftUI disk cleaner distributed exclusively on the <strong>Mac App Store</strong> inside Apple&#39;s <strong>App Sandbox</strong>—no root password, no background helper daemon, and Full Disk Access strictly optional.</p>
+<p>Instead of hiding files behind an opaque &quot;System Junk&quot; score, CleanBit lets you inspect and reclaim user-space storage in three transparent steps:</p>
+<figure class="prose-figure"><img src="/assets/screens/en-smart-scan.webp" alt="CleanBit Smart Scan showing three safety tiers and per-item explanations before cleaning" loading="lazy" decoding="async" /><figcaption>CleanBit Smart Scan groups results into Recommended, Review, and Info Only—with plain-language impact notes on every item.</figcaption></figure>
+<ol><li><strong>Run a free Smart Scan:</strong> Results are separated into <strong>Recommended</strong> (rebuildable caches—app caches with running apps automatically locked, browser disk caches without touching cookies/history/passwords, Xcode <code>DerivedData</code>, old <code>iOS DeviceSupport</code>, shut-down simulator caches, 12+ package manager caches, old Claude Code versions), <strong>Review</strong> (never pre-selected; <strong>always moved to the Trash</strong>—old Downloads installers, uninstalled app leftovers, Git-safe <code>node_modules</code>/<code>target</code>/<code>.build</code>/<code>.venv</code>, date-filtered Claude Code &amp; Codex sessions), and <strong>Info Only</strong> (local AI models, hard-linked <code>pnpm</code> store, Docker disk images—shown for awareness, never deletable). In <strong>v1.0.2</strong>, you can also clean individual groups one at a time.</li><li><strong>Spot hidden giants in Space Analysis, Large Files, Duplicates &amp; App Uninstaller:</strong> Drill down folder by folder in tree-view <strong>Space Analysis</strong>, filter old <strong>Large Files</strong>, find byte-identical <strong>Duplicates</strong> (always keeping at least one copy), or remove apps with their <code>~/Library</code> leftovers while personal data stays unchecked by default.</li><li><strong>Check the Confirmation Sheet before anything moves:</strong> CleanBit displays the exact split between items <strong>moving to the Trash</strong> and items <strong>permanently deleted</strong>, and re-verifies paths, running-app locks, and cloud-sync status immediately before cleaning.</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit confirmation sheet separating Trash items from permanent deletions before cleanup" loading="lazy" decoding="async" /><figcaption>CleanBit shows exactly how much moves to the Trash versus what is permanently deleted—nothing is removed until you confirm.</figcaption></figure>
+<p><strong>Pricing:</strong> Unlimited Smart Scan, Space Analysis, Large Files, Duplicate detection, and App Uninstaller inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store. Continued unlimited cleaning is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 one-time lifetime purchase</strong>.</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest Sandbox Boundaries — What CleanBit Cannot Clean:</strong> Because CleanBit stays inside Apple&#39;s App Sandbox without root privileges, it <strong>cannot and does not</strong> delete APFS local Time Machine snapshots, pending macOS updates, <code>/System/Library/Caches</code>, <code>/Library/Caches</code>, <code>/private/tmp</code>, or iCloud Drive synced files (CleanBit warns you to use Finder&#39;s <em>Remove Download</em> instead). CleanBit is strictly a disk space cleaner—it does not claim to &quot;free RAM,&quot; boost CPU speed, or run security-scanning checks.</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<h2 id="related-guides-comparisons">Related Guides &amp; Comparisons<a class="heading-anchor" href="#related-guides-comparisons" aria-label="Link to section">#</a></h2>
+<ul><li>Still seeing huge gray <strong>System Data</strong>? Read <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a>.</li><li>Clearing caches or removing old apps? Read <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is It Safe to Delete <code>~/Library/Caches</code> on a Mac?</a> and <a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely</a>.</li><li>Comparing Mac cleaners and disk analyzers? See <a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a>, <a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives for Mac (2026)</a>, <a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a>, <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a>, and <a href="/guides/best-developer-disk-cleaners-mac/">Best Developer Disk Cleaners for Mac (CLI &amp; GUI)</a>.</li><li>Prefer a zero-install command-line check? Try our read-only <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li></ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="how-much-free-disk-space-should-i-keep-on-a-mac">How much free disk space should I keep on a Mac?<a class="heading-anchor" href="#how-much-free-disk-space-should-i-keep-on-a-mac" aria-label="Link to section">#</a></h3>
+<p>Aim to keep at least <strong>10–15% of your SSD free</strong> (or <strong>20–40 GB minimum</strong> on a 256 GB MacBook). macOS needs spare headroom for virtual memory swap files, APFS snapshots, app updates, and major macOS upgrades—which often require 25–40+ GB of temporary space during installation.</p>
+<h3 id="what-is-the-fastest-safe-way-to-free-up-space-on-a-mac-without-deleting-personal-files">What is the fastest safe way to free up space on a Mac without deleting personal files?<a class="heading-anchor" href="#what-is-the-fastest-safe-way-to-free-up-space-on-a-mac-without-deleting-personal-files" aria-label="Link to section">#</a></h3>
+<p>Start with four low-risk targets that rarely hold personal documents: (1) empty the <strong>Trash</strong>, (2) delete old <code>.dmg</code>/<code>.pkg</code> installers in <code>~/Downloads</code>, (3) clear non-running third-party app and browser caches in <code>~/Library/Caches</code>, and (4) if you code, clear Xcode <code>DerivedData</code>, old <code>iOS DeviceSupport</code>, and rebuildable package manager caches (<code>npm</code>, <code>uv</code>, <code>Homebrew</code>).</p>
+<h3 id="why-did-my-mac-storage-not-go-down-after-i-deleted-large-files">Why did my Mac storage not go down after I deleted large files?<a class="heading-anchor" href="#why-did-my-mac-storage-not-go-down-after-i-deleted-large-files" aria-label="Link to section">#</a></h3>
+<p>Three common causes: (1) the files are still sitting in the <strong>Trash</strong>—empty the Trash to reclaim the blocks; (2) <strong>APFS local Time Machine snapshots</strong> are temporarily retaining the deleted blocks until a Time Machine backup runs or macOS automatically thins them; or (3) <strong>System Settings → Storage</strong> has not finished recalculating Spotlight metadata yet (wait a few minutes or restart).</p>
+<h3 id="is-it-safe-to-use-a-mac-cleaner-app-to-free-up-disk-space">Is it safe to use a Mac cleaner app to free up disk space?<a class="heading-anchor" href="#is-it-safe-to-use-a-mac-cleaner-app-to-free-up-disk-space" aria-label="Link to section">#</a></h3>
+<p>It depends on how transparent the tool is and what permissions it asks for. Be wary of apps that demand root passwords for routine home-folder cleanup or bundle opaque &quot;System Junk&quot; checkboxes without explaining what will be deleted. Sandboxed Mac App Store utilities like <strong>CleanBit</strong> run without root privileges, explain every item before you confirm, and send review items, build artifacts, and uninstalled apps to the Trash so you can put them back.</p>
+<h3 id="does-freeing-up-disk-space-make-a-mac-faster">Does freeing up disk space make a Mac faster?<a class="heading-anchor" href="#does-freeing-up-disk-space-make-a-mac-faster" aria-label="Link to section">#</a></h3>
+<p>Clearing caches does not &quot;free RAM&quot; or increase CPU clock speed on a healthy Mac—in fact, apps may open slightly slower once while rebuilding their caches. However, if your startup SSD is critically full (under ~10% free space), reclaiming space lets macOS create virtual memory swap files and install updates normally again, which resolves severe low-storage slowdowns and freezes.</p>
+<h3 id="can-i-free-up-disk-space-on-a-mac-without-using-terminal">Can I free up disk space on a Mac without using Terminal?<a class="heading-anchor" href="#can-i-free-up-disk-space-on-a-mac-without-using-terminal" aria-label="Link to section">#</a></h3>
+<p>Yes. You can reclaim most everyday storage entirely through <strong>System Settings → General → Storage</strong>, <strong>Finder</strong> (<code>Downloads</code>, <code>Shift + Command + G</code> → <code>~/Library/Caches</code>, <code>Command + F</code> large-file search, and iCloud Drive&#39;s <em>Remove Download</em>), or a visual Mac App Store utility like <strong>CleanBit</strong>—no Terminal commands required.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/mac-system-data-huge-how-to-clear/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>12 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-uninstall-apps-on-mac-completely/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>12 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/is-it-safe-to-delete-library-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#where-mac-disk-space-actually-goes-priority-map">Where Mac Disk Space Actually Goes (Priority Map)</a></li><li class="toc-h2"><a href="#real-numbers-from-one-developer-mac">Real Numbers from One Developer Mac</a></li><li class="toc-h2"><a href="#part-1-free-up-disk-space-without-terminal-6-graphical-steps">Part 1: Free Up Disk Space Without Terminal (6 Graphical Steps)</a></li><li class="toc-h3"><a href="#step-1-audit-apples-built-in-storage-panel-and-empty-the-trash">Step 1: Audit Apple&#39;s built-in Storage panel and empty the Trash</a></li><li class="toc-h3"><a href="#step-2-delete-old-installers-sitting-in-downloads">Step 2: Delete old installers sitting in ~/Downloads</a></li><li class="toc-h3"><a href="#step-3-find-forgotten-large-folders-and-files-in-finder">Step 3: Find forgotten large folders and files in Finder</a></li><li class="toc-h3"><a href="#step-4-uninstall-unused-apps-cleanly-not-just-the-app-icon">Step 4: Uninstall unused apps cleanly (not just the .app icon)</a></li><li class="toc-h3"><a href="#step-5-clear-safe-user-space-app-and-browser-caches">Step 5: Clear safe user-space app and browser caches</a></li><li class="toc-h3"><a href="#step-6-offload-local-icloud-drive-downloads-and-finish-pending-macos-updates">Step 6: Offload local iCloud Drive downloads and finish pending macOS updates</a></li><li class="toc-h2"><a href="#part-2-read-only-terminal-audit-for-developers-power-users">Part 2: Read-Only Terminal Audit (For Developers &amp; Power Users)</a></li><li class="toc-h2"><a href="#what-not-to-delete-when-clearing-mac-disk-space">What NOT to Delete When Clearing Mac Disk Space</a></li><li class="toc-h2"><a href="#part-3-free-up-mac-disk-space-visually-with-cleanbit">Part 3: Free Up Mac Disk Space Visually with CleanBit</a></li><li class="toc-h2"><a href="#related-guides-comparisons">Related Guides &amp; Comparisons</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#how-much-free-disk-space-should-i-keep-on-a-mac">How much free disk space should I keep on a Mac?</a></li><li class="toc-h3"><a href="#what-is-the-fastest-safe-way-to-free-up-space-on-a-mac-without-deleting-personal-files">What is the fastest safe way to free up space on a Mac without deleting personal files?</a></li><li class="toc-h3"><a href="#why-did-my-mac-storage-not-go-down-after-i-deleted-large-files">Why did my Mac storage not go down after I deleted large files?</a></li><li class="toc-h3"><a href="#is-it-safe-to-use-a-mac-cleaner-app-to-free-up-disk-space">Is it safe to use a Mac cleaner app to free up disk space?</a></li><li class="toc-h3"><a href="#does-freeing-up-disk-space-make-a-mac-faster">Does freeing up disk space make a Mac faster?</a></li><li class="toc-h3"><a href="#can-i-free-up-disk-space-on-a-mac-without-using-terminal">Can I free up disk space on a Mac without using Terminal?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>
