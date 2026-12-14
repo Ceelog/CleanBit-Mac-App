@@ -48,6 +48,7 @@ Practical Mac storage guides with manual Terminal and Finder steps:
 - [Programme auf dem Mac komplett deinstallieren (ohne Reste in `~/Library`)](https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/)
 - [Mac Systemdaten bereinigen & Cache sicher leeren (2026)](https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/)
+- [Mac・MacBook アプリの完全な消し方・アンインストール方法（`~/Library` 残りファイル対策）](https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/)
 - [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/)
 - [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/)
 - [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/)

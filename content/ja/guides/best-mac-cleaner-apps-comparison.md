@@ -4,7 +4,7 @@ description: 2026年版のMacクリーナーおすすめ7選を比較。CleanMyM
 target_query: mac クリーナー おすすめ
 category: 比較・選び方
 date: 2026-12-05
-updated: 2026-12-08
+updated: 2026-12-14
 image: /assets/screens/en-smart-scan.webp
 competitor_list: true
 ai_disclosure: CleanBit 開発者が AI 補助を用いて執筆しています。各アプリの価格・バージョン・配布形式は 2026-12-05 時点で公開されている Mac App Store 情報および公式サイト・GitHub リポジトリを確認した内容です。
@@ -128,6 +128,7 @@ CleanBit は「合計何 GB のゴミ」と 1 ボタンだけを見せる設計�
 
 さらに英語・他言語での詳細な比較記事も公開しています：
 - [CleanBit 日本語トップページ（機能・安全設計の詳細）](/ja/)
+- [Mac・MacBook アプリの完全な消し方・アンインストール方法（`~/Library` 残りファイル対策）](/ja/guides/mac-uninstall-apps-completely/)
 - [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](/ja/guides/mac-system-data-huge-how-to-clear/)
 - [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](/ja/guides/mac-cache-delete-safely/)
 - [Best Disk Cleaners on the Mac App Store (2026)（英語）](/guides/best-disk-cleaners-mac-app-store/)

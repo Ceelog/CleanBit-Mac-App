@@ -2,18 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getcleanbit.app/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/</loc>
-    <lastmod>2026-12-13</lastmod>
-  </url>
-  <url>
-    <loc>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/guides/</loc>
@@ -82,35 +82,39 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/guides/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/guides/mac-cache-delete-safely/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/guides/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/</loc>
@@ -122,18 +126,18 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/tools/disk-check/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/support/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/privacy/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/terms/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

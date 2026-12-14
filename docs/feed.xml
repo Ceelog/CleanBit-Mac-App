@@ -7,18 +7,18 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
-      <title>Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</title>
-      <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot &amp; coresymbolicationd limits, and real Mac numbers.</description>
-    </item>
-    <item>
       <title>How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)</title>
       <link>https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
       <description>Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.</description>
+    </item>
+    <item>
+      <title>Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</title>
+      <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot &amp; coresymbolicationd limits, and real Mac numbers.</description>
     </item>
     <item>
       <title>How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</title>

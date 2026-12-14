@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策） — CleanBit</title>
+  <meta name="description" content="Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。" />
+  <link rel="canonical" href="https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (日本語)" href="https://getcleanbit.app/ja/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策） — CleanBit" />
+  <meta property="og:description" content="Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。" />
+  <meta property="og:url" content="https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-uninstall.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策） — CleanBit" />
+  <meta name="twitter:description" content="Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。" />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-uninstall.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）","description":"Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"ja","author":{"@type":"Organization","name":"CleanBit 開発者","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/","image":"https://getcleanbit.app/assets/screens/en-uninstall.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/ja/"},{"@type":"ListItem","position":2,"name":"ガイド","item":"https://getcleanbit.app/ja/guides/"},{"@type":"ListItem","position":3,"name":"Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）","item":"https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mac・MacBook でアプリをゴミ箱に入れるだけでは完全に消えませんか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。/Applications/アプリ名.app をゴミ箱へ移すだけではアプリ本体しか削除されず、~/Library/Caches・~/Library/Application Support・~/Library/Preferences・~/Library/Saved Application State・~/Library/Containers・ログ・ログインヘルパーなどの関連ファイルが残ります。完全に整理するには、公式アンインストーラの利用、Finder での ~/Library 確認、または専用のアンインストール機能を使います。"}},{"@type":"Question","name":"アンインストール後の残りファイルは macOS のどこに保存されていますか？","acceptedAnswer":{"@type":"Answer","text":"通常インストールしたアプリの残りファイルは、主に個人用ライブラリ（~/Library）内の Application Support・Caches・Preferences（ByHost 含む）・Saved Application State・Containers・Group Containers・Logs・HTTPStorages・WebKit・LaunchAgents に保存されます。.pkg インストーラ経由のアプリは、システム側の /Library/LaunchDaemons や /Library/Application Support にファイルを置く場合もあります。"}},{"@type":"Question","name":"~/Library/Application Support のフォルダは消しても安全ですか？","acceptedAnswer":{"@type":"Answer","text":"すでにアンインストール済みで、そのアプリのローカルデータ・制作プロジェクト・設定を今後復元する必要がないと 確実に判断できるフォルダだけ なら削除可能です。現在使用中のアプリ、Apple 標準の com.apple.*、同じメーカーの別アプリが使う共有フォルダ（Adobe・Microsoft 等）は消さないでください。また、すぐ完全削除せずゴミ箱へ移して 1 日ほど様子を見ると安心です。"}},{"@type":"Question","name":"Mac App Store 版のアプリや Apple 標準アプリはなぜ専用アンインストーラーで本体削除できないのですか？","acceptedAnswer":{"@type":"Answer","text":"Apple の App Sandbox 仕様により、Mac App Store 配布アプリは root 権限の要求やシステム保護領域（/Library）の変更ができず、CleanBit でも安全のため Apple 標準アプリや Mac App Store アプリの .app 本体削除をブロックしています。Mac App Store アプリ本体は Launchpad や Finder から削除し、キャッシュや ~/Library の残りデータ確認（他アプリコンテナは任意のフルディスクアクセス許可時）に CleanBit を併用するのが最も安全です。"}},{"@type":"Question","name":"以前すでにゴミ箱へ捨てたアプリの残留データだけ後から見つけて消せますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Finder で Shift + Command + G から ~/Library/Application Support・~/Library/Caches・~/Library/Preferences・~/Library/Saved Application State を開き、サイズ順で不要な旧アプリ名フォルダを確認してゴミ箱へ移す方法と、CleanBit のスマートスキャン で「要確認」区分に検出されるアンインストール残留ルールから選んでゴミ箱へ移す方法があります。"}},{"@type":"Question","name":"無料の AppCleaner／Pearcleaner と CleanBit のどちらを選ぶべきですか？","acceptedAnswer":{"@type":"Answer","text":"Mac App Store 外から配布される無料のアプリ削除専用ツールだけを求めているなら、AppCleaner（ドラッグ＆ドロップの軽量フリーウェア）や Pearcleaner（ソース公開、孤立残留や Homebrew 対応）が定番です。一方、Mac App Store の App Sandbox 版（root 不要・常駐ヘルパーなし） で、アプリ削除に加えて日常キャッシュ整理、容量分析、重複検出、Xcode・node_modules・AI ツールキャッシュまで 1 本で管理したい場合（初回 2 回クリーン無料・買い切り選択可）は CleanBit が適しています。"}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/ja/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/ja/#features">機能</a>
+        <a href="/ja/#safety">安全性</a>
+        <a href="/ja/guides/" class="active">ガイド</a>
+        <a href="/tools/disk-check/" class="">容量チェック</a>
+        <a href="/ja/#pricing">料金</a>
+        <a href="/support/" class="">サポート</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-uninstall-apps-on-mac-completely/" hreflang="en">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/mac-uninstall-apps-completely/" hreflang="ja" class="is-current" aria-current="page">日本語</a><a href="/de/guides/programme-auf-mac-komplett-deinstallieren/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/ja/">CleanBit</a>
+        <span>/</span>
+        <a href="/ja/guides/">ガイド</a>
+        <span>/</span>
+        <span>Mac ストレージ</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac ストレージ</div>
+            <h1>Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）</h1>
+            <p class="article-lead">Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。</p>
+            <div class="article-meta">
+              <span>CleanBit 開発者</span>
+              <span>·</span>
+              <span>更新日 2026-12-14</span>
+              <span>·</span>
+              <span>5 分で読めます</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>Mac・MacBook でアプリを「アプリケーション」フォルダからゴミ箱へドラッグするだけでは、<code>.app</code> 本体しか消えず、<code>~/Library</code> 内にキャッシュ・設定ファイル（<code>.plist</code>）・Application Support データ・サンドボックスコンテナ・ログなどの残りファイルが残ります（<code>.pkg</code> インストーラで入れたアプリは <code>/Library</code> に常駐デーモンが残ることもあります）。</strong> アプリを安全に完全削除（アンインストール）するには、①アプリを完全終了、②公式アンインストーラの有無を確認、③<code>.app</code> 本体を削除、④Finder で <code>~/Library</code> の 4 大残留フォルダだけ確認してゴミ箱へ移すのが基本手順です。関連ファイルを画面上で一括確認したい場合は、Mac App Store 専売・App Sandbox 対応の <strong>CleanBit</strong>（<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store で CleanBit を試す</a>／スキャン無制限・初回 2 回クリーン無料）を使えば、個人データを初期未選択のまま保護しつつ削除対象をすべてゴミ箱へ移動できます。</p>
+<p>小規模なユーティリティアプリであれば、ゴミ箱へ捨てるだけでも残るファイルは数 MB 程度で実害はほとんどありません。ストレージを圧迫しやすいのは、Electron 製アプリ、動画・デザイン編集ソフト、IDE、ブラウザ、チャットアプリ、ゲーム、AI コーディングツールなどです。これらは <code>.app</code> 本体を消した後も、<code>~/Library/Application Support</code> や <code>~/Library/Caches</code> に <strong>2〜10 GB 以上</strong> のデータが残ったままになることがあります。</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>1 ファイルも消さずに現在の容量内訳を確認する：</strong> インストール不要・削除処理ゼロの読み取り専用コマンドを自動生成したい方は <a href="/tools/disk-check/">Mac ディスクチェックツール</a> を使えます。アプリごとの関連ファイルや削除済みアプリの残留データを視覚的に確認したい方は <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store で CleanBit を無料スキャン試用する →</a></strong></p></aside>
+<h2 id="mac-でアプリをゴミ箱に入れても残りファイルが消えない理由">Mac でアプリをゴミ箱に入れても残りファイルが消えない理由<a class="heading-anchor" href="#mac-でアプリをゴミ箱に入れても残りファイルが消えない理由" aria-label="Link to section">#</a></h2>
+<p>macOS はアプリの実行ファイル本体（<code>/Applications/Example.app</code>）と、アプリが動作中に作成するキャッシュ・設定・データファイルを別の場所に分けて保存します。そのため <code>.app</code> 本体を削除しても、個人用ライブラリ（<code>~/Library</code>）やシステム全体の <code>/Library</code> に以下のようなファイルが残ります。</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">保存場所</th><th style="text-align:left">主な中身</th><th style="text-align:left">削除時のリスク</th><th style="text-align:left">App Store サンドボックス版で確認可能？</th></tr></thead><tbody><tr><td style="text-align:left"><code>~/Library/Caches/</code></td><td style="text-align:left">再生成可能なキャッシュ、サムネイル、アップデート一時ファイル（<code>.ShipIt</code> 等）</td><td style="text-align:left"><strong>低</strong>（再インストール時に自動再生成。先にアプリを終了）</td><td style="text-align:left"><strong>はい</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Logs/</code></td><td style="text-align:left">診断ログ・クラッシュログ</td><td style="text-align:left"><strong>低</strong></td><td style="text-align:left"><strong>はい</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Application Support/</code></td><td style="text-align:left">アプリのデータベース、プラグイン、Electron キャッシュ、ローカル作業データやモデル</td><td style="text-align:left"><strong>中〜高</strong>（ローカル設定・プロフィール・制作データを含む場合があるため要確認）</td><td style="text-align:left"><strong>はい</strong>（許可したホームフォルダ内）</td></tr><tr><td style="text-align:left"><code>~/Library/Containers/</code>・<code>Group Containers/</code></td><td style="text-align:left">サンドボックス対応アプリのデータ、関連アプリ間共有データ（<code>&lt;TeamID&gt;.&lt;bundleID&gt;</code>）</td><td style="text-align:left"><strong>中〜高</strong>（ユーザーデータを含む。関連アプリが共有している場合あり）</td><td style="text-align:left"><strong>はい</strong>（任意のフルディスクアクセス許可時）</td></tr><tr><td style="text-align:left"><code>~/Library/Preferences/</code>（<code>ByHost/</code> 含む）</td><td style="text-align:left"><code>.plist</code> 設定ファイル</td><td style="text-align:left"><strong>低〜中</strong>（再インストール時に設定が初期化される）</td><td style="text-align:left"><strong>はい</strong></td></tr><tr><td style="text-align:left"><code>~/Library/Saved Application State/</code></td><td style="text-align:left">ウィンドウ位置や前回の作業状態の復元データ（<code>.savedState</code>）</td><td style="text-align:left"><strong>低</strong></td><td style="text-align:left"><strong>はい</strong></td></tr><tr><td style="text-align:left"><code>~/Library/HTTPStorages/</code>・<code>WebKit/</code>・<code>Cookies/</code></td><td style="text-align:left">アプリ固有の Web ストレージ・ログインセッション情報</td><td style="text-align:left"><strong>中</strong>（再インストール時に再ログインが必要）</td><td style="text-align:left"><strong>はい</strong></td></tr><tr><td style="text-align:left"><code>~/Library/LaunchAgents/</code>・<code>Application Scripts/</code></td><td style="text-align:left">ユーザー単位のログイン時起動ヘルパー・スクリプト</td><td style="text-align:left"><strong>中</strong>（正確な Bundle ID を確認し、稼働中の関連アプリは触らない）</td><td style="text-align:left"><strong>はい</strong></td></tr><tr><td style="text-align:left"><code>/Library/LaunchDaemons/</code>・<code>/Library/Application Support/</code>・<code>/Library/Extensions/</code></td><td style="text-align:left">システム全体の root 権限ヘルパー、VPN、ドライバ、ライセンス管理サービス</td><td style="text-align:left"><strong>高</strong>（管理者パスワードまたは公式アンインストーラが必要）</td><td style="text-align:left"><strong>いいえ</strong>（Apple App Sandbox 外のため不可）</td></tr></tbody></table></div>
+<h2 id="1-台の開発用-mac-で実測したアプリ周辺データの占有サイズ">1 台の開発用 Mac で実測したアプリ周辺データの占有サイズ<a class="heading-anchor" href="#1-台の開発用-mac-で実測したアプリ周辺データの占有サイズ" aria-label="Link to section">#</a></h2>
+<p><code>/Applications</code> の外にあるアプリ関連フォルダやキャッシュがどれくらい膨らむかを示すため、<strong>1 台の開発用 Mac</strong> で読み取り専用の <code>du</code> 計測と CleanBit スキャンエンジン計測を行いました（<code>du</code> の数値はフォルダ全体の占有量であり、そのまま全部削除可能という意味ではありません）。</p>
+<ul><li><strong>単体アプリのサポート・ツール領域（<code>du</code> 計測）：</strong> VS Code の <code>~/Library/Application Support</code> フォルダ単体で <strong>5.9 GB</strong>、その他 <code>~/.codex</code> が <strong>4.8 GB</strong>、<code>~/.claude</code> が <strong>1.5 GB</strong>、<code>~/.local/share/claude</code> が <strong>983 MB</strong>（さらにローカルモデル用 <code>~/.cache/huggingface</code> が <strong>17.7 GB</strong>）。</li><li><strong>CleanBit 読み取り専用スマートスキャン（サンドボックス外プローブ、所要 9.8 秒）：</strong> 標準ルール全体で <strong>160.57 GB</strong> を検出し、うち <strong>93.25 GB</strong> を安全に整理可能な推奨対象と判定しました。内訳は、74 件の <code>App Caches</code>（<code>~/Library/Caches</code>）が <strong>6.6 GB</strong>、Chrome ディスクキャッシュが <strong>4.92 GB</strong>、Xcode <code>DerivedData</code> が <strong>25.89 GB</strong>、<code>iOS DeviceSupport</code> が <strong>40.21 GB</strong>（最新 2 版を保護しつつ <strong>25.9 GB</strong> を整理可能）、停止済みシミュレータ内キャッシュが <strong>34.09 GB</strong>（うち <strong>27.06 GB</strong> を整理可能）でした。</li></ul>
+<p>開発をしていない一般的な MacBook でも、使わなくなった Electron 製アプリ・チャットツール・クリエイティブ系アプリを 2〜3 本消した後の残留フォルダだけで、<code>~/Library/Application Support</code> と <code>~/Library/Caches</code> に 10〜30 GB が残り、灰色の <strong>「システムデータ」</strong> を押し上げることは珍しくありません。</p>
+<h2 id="パート-1terminal-不要finder-だけで-mac-アプリを完全削除する-4-ステップ">パート 1：Terminal 不要・Finder だけで Mac アプリを完全削除する 4 ステップ<a class="heading-anchor" href="#パート-1terminal-不要finder-だけで-mac-アプリを完全削除する-4-ステップ" aria-label="Link to section">#</a></h2>
+<p>コマンド操作を使いたくない方は、以下の 4 ステップを上から順に実行してください。通常ドラッグで入れたアプリであれば管理者パスワードも不要です。</p>
+<h3 id="ステップ-1アプリを完全に終了するメニューバー常駐も含む">ステップ 1：アプリを完全に終了する（メニューバー常駐も含む）<a class="heading-anchor" href="#ステップ-1アプリを完全に終了するメニューバー常駐も含む" aria-label="Link to section">#</a></h3>
+<ol><li>対象アプリを開いた状態で <code>Command + Q</code> を押すか、Dock のアイコンを右クリックして <strong>「終了」</strong> を選びます。</li><li>画面右上の <strong>メニューバー</strong> に同じアプリの常駐アイコンが残っていないか確認し、あればそちらも終了します。</li><li>ゴミ箱に入れようとした際に「開いているため操作を完了できません」と表示された場合は、Spotlight から <strong>アクティビティモニタ</strong> を開き、アプリ名で検索してプロセスを選択 → 上部の停止（<code>X</code>）ボタン → <strong>「終了」</strong> をクリックします。</li></ol>
+<h3 id="ステップ-2メーカー公式アンインストーラがあるか先に確認する">ステップ 2：メーカー公式アンインストーラがあるか先に確認する<a class="heading-anchor" href="#ステップ-2メーカー公式アンインストーラがあるか先に確認する" aria-label="Link to section">#</a></h3>
+<p>手動でゴミ箱へ移す前に、そのアプリに専用の公式アンインストーラが付属していないか確認します。特に初回インストール時に <code>.pkg</code> インストーラで Mac の管理者パスワードを入力したアプリ（Adobe Creative Cloud、Microsoft Office、Docker Desktop、VPN クライアント、プリンタ／オーディオドライバ、セキュリティソフト等）は必ず確認してください。</p>
+<ul><li><strong>Finder → アプリケーション</strong> にそのアプリのフォルダがあり、<code>Uninstall &lt;アプリ名&gt;</code> のような専用アプリが入っていればそちらを実行します（または配布元の <code>.dmg</code> や公式サイトのアンインストール手順を使用）。</li><li>公式アンインストーラを使えば、ゴミ箱ドラッグや App Sandbox アプリでは触れない <strong>root 領域（<code>/Library/LaunchDaemons</code> やシステム機能拡張）</strong> まで正しく解除できます。</li></ul>
+<h3 id="ステップ-3アプリ本体appを削除する">ステップ 3：アプリ本体（<code>.app</code>）を削除する<a class="heading-anchor" href="#ステップ-3アプリ本体appを削除する" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Web サイトから直接ダウンロードしたアプリ：</strong> <strong>Finder → アプリケーション</strong> を開き、対象アプリを選んで <code>Command + Delete</code> を押す（または <strong>ゴミ箱</strong> へドラッグ）します。</li><li><strong>Mac App Store から入れたアプリ：</strong> <strong>Launchpad</strong> を開いてアイコンが揺れるまで長押しし、左上の <code>X</code> をクリックします。あるいは <strong>Finder → アプリケーション</strong> からゴミ箱へ移動します（パスワードまたは Touch ID の確認が出ます）。</li><li><strong>Homebrew Cask で入れた場合（開発者向け）：</strong> 管理の整合性を保つため、Terminal で <code>brew uninstall --cask &lt;app-name&gt;</code> を実行します。</li></ul>
+<h3 id="ステップ-4finder-で-library-の-4-大残留フォルダを確認して整理する">ステップ 4：Finder で <code>~/Library</code> の 4 大残留フォルダを確認して整理する<a class="heading-anchor" href="#ステップ-4finder-で-library-の-4-大残留フォルダを確認して整理する" aria-label="Link to section">#</a></h3>
+<ol><li><strong>Finder</strong> をアクティブにして <code>Shift + Command + G</code>（フォルダへ移動）を押し、<code>~/Library</code> と入力して <strong>Return</strong> を押します（先頭のチルダ <code>~</code> を必ず入れてください。<code>/</code> 始まりのシステム側 <code>/Library</code> ではなく個人用ライブラリが開きます）。</li><li>まず残留ファイルの大半が集中する次の <strong>4 大フォルダ</strong>（＋サンドボックスアプリの場合は <code>Containers</code>）を確認します。</li></ol>
+<ul><li><code>~/Library/Application Support</code></li><li><code>~/Library/Caches</code></li><li><code>~/Library/Preferences</code></li><li><code>~/Library/Saved Application State</code></li><li>（必要に応じて <code>~/Library/Containers</code>）</li></ul>
+<ol><li><code>Command + 2</code>（リスト表示）に切り替え、<code>Command + J</code>（表示オプション）から <strong>「すべてのサイズを計算」</strong> にチェックを入れると、巨大な残留フォルダが一目で分かります。</li><li>先ほど削除したアプリ名、または逆ドメイン形式の Bundle ID（例：<code>com.vendor.appname</code>）と <strong>確実に一致するファイル・フォルダだけ</strong> を選び、<code>Command + Delete</code> で <strong>ゴミ箱へ移動</strong> します。</li></ol>
+<aside class="callout callout-warning"><div class="callout-title">WARNING</div><p><strong><code>~/Library</code> 内で絶対に消してはいけないもの：</strong></p><p>- <strong><code>com.apple.*</code> フォルダや macOS 基盤フォルダ</strong>（<code>CloudKit</code>、<code>FontRegistry</code>、<code>Keychains</code>、<code>Mobile Documents</code> 等）は絶対に触らないでください。</p><p>- <strong>複数アプリ共通のメーカーフォルダ</strong>（<code>Adobe</code>、<code>Microsoft</code>、<code>Google</code>、<code>JetBrains</code> 等）は、同じメーカーの別アプリを使い続ける場合は消さないでください。</p><p>- <strong>通常版と Beta／Canary 版の併用</strong>（Chrome と Chrome Canary、VS Code と VS Code Insiders 等）では似た名前や共有データが存在するため、慎重に確認してください。</p><p>- <strong>ゴミ箱はすぐ空にしない：</strong> まず 1 日ほど普段どおり Mac を使い、他のアプリに支障がないか確かめてからゴミ箱を空にしましょう。もし必要なファイルだった場合も、ゴミ箱で右クリック → <strong>「戻す」</strong> で元の場所へ復元できます。</p></aside>
+<h2 id="パート-2読み取り専用-terminal-コマンドで正確な-bundle-id-と残りファイルを調べる">パート 2：読み取り専用 Terminal コマンドで正確な Bundle ID と残りファイルを調べる<a class="heading-anchor" href="#パート-2読み取り専用-terminal-コマンドで正確な-bundle-id-と残りファイルを調べる" aria-label="Link to section">#</a></h2>
+<p>Terminal に慣れている方は、<code>.app</code> 本体をゴミ箱へ移す <strong>前</strong> に正確な <code>CFBundleIdentifier</code> を調べておくと、同名誤爆を防げます。以下のコマンドはすべて <strong>100% 読み取り専用（削除処理ゼロ）</strong> です。</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 1. アプリをゴミ箱へ移す前に正確な Bundle ID を確認（読み取り専用）
+mdls -name kMDItemCFBundleIdentifier -raw &quot;/Applications/Example.app&quot; &amp;&amp; echo &quot;&quot;
+
+# 2. 個人用 ~/Library 内で一致するフォルダ・ファイルを検索（Bundle ID を置き換え・読み取り専用）
+find ~/Library -maxdepth 2 -iname &quot;*com.vendor.example*&quot; 2&gt;/dev/null
+
+# 3. ログイン時起動エージェント・システムデーモンに関連項目が残っていないか確認（読み取り専用）
+ls -la ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons 2&gt;/dev/null | grep -i &quot;example&quot;</code></pre></div>
+<p>手順 3 で先頭に <code>~</code> が付かない <code>/Library/LaunchDaemons</code> に項目が見つかった場合、それはシステム全体で動く root 権限の常駐サービスです。<code>.plist</code> ファイルだけ手動で消すのではなく、必ずメーカー公式のアンインストーラ（または公式手順の <code>launchctl bootout</code>）で解除してください。</p>
+<p>アプリを消した後も灰色の「システムデータ」が数十〜数百 GB 残る場合は、<a href="/ja/guides/mac-system-data-huge-how-to-clear/">Mac の「システムデータ」を減らす安全な方法（2026）</a> および <a href="/ja/guides/mac-cache-delete-safely/">Mac のキャッシュ削除は安全？容量を減らす手順</a> もご参照ください。</p>
+<h2 id="パート-3cleanbit-でアプリ削除と残留ファイル整理を安全に視覚化する">パート 3：CleanBit でアプリ削除と残留ファイル整理を安全に視覚化する<a class="heading-anchor" href="#パート-3cleanbit-でアプリ削除と残留ファイル整理を安全に視覚化する" aria-label="Link to section">#</a></h2>
+<p>私は <strong>CleanBit: Disk Space Cleaner</strong>（v1.0.2、macOS 15 以降、日本語を含む 9 言語 UI 対応）を開発しています。<strong>Mac App Store 専売・Apple App Sandbox 対応</strong> のネイティブ SwiftUI アプリで、root パスワードも常駐バックグラウンドヘルパーも不要です。</p>
+<p>CleanBit では、<strong>これからのアプリ削除（「アプリ削除」タブ）</strong> と <strong>以前すでにゴミ箱へ捨てたアプリの孤立残留ファイル（「スマートスキャン」）</strong> の両方を視覚的に確認できます。</p>
+<figure class="prose-figure"><img src="/assets/screens/en-uninstall.webp" alt="CleanBit のアプリ削除画面：アプリ本体・キャッシュ・初期未選択の個人データを分けて表示し、ゴミ箱へ移動" loading="lazy" decoding="async" /><figcaption>CleanBit のアプリ削除画面では、再生成可能なキャッシュと個人データを明確に分け、削除対象をすべてゴミ箱へ移動します。</figcaption></figure>
+<ol><li><strong>12 箇所の <code>~/Library</code> 関連ファイルを一覧表示：</strong> <strong>アプリ削除</strong> タブを開き（初回のみ macOS 標準パネルで <code>/Applications</code> へのアクセスを許可）、対象アプリを選ぶと、<code>.app</code> 本体に加えて <code>Caches</code>・<code>Logs</code>・<code>Application Support</code>・<code>Preferences</code>（<code>ByHost</code> の正確な UUID ファイル含む）・<code>Saved Application State</code>・<code>HTTPStorages</code>・<code>WebKit</code>・<code>Cookies</code>・<code>LaunchAgents</code>・<code>Application Scripts</code>・<code>Containers</code>・<code>Group Containers</code> の 12 領域から一致する関連ファイルを一覧表示します。</li><li><strong>誤検出・共有アプリ家族を防ぐ厳格な保護設計：</strong> CleanBit は正確な逆 DNS 形式 Bundle ID、10 文字 Team ID の Group Containers、および厳密なアプリ名一致のみで紐づけ、<code>code</code>・<code>sync</code>・<code>helper</code>・<code>cache</code>・<code>google</code>・<code>adobe</code> など 50 以上の汎用ワードは自動除外します。同一アプリ群の別チャネル（Beta／Canary 等）や関連アプリが残っている場合は共有データを保護します。さらに <strong>v1.0.2</strong> では、アンインストール残留検出を強化し、<code>.app</code> 名のインストーラエイリアスを除外するとともに、読み取り不可や外付けドライブ切断状態の不完全な <code>.app</code> が 1 つあっても他アプリの残留データ整理を誤ってブロックしないよう改善しました。</li><li><strong>個人データは初期未選択・すべて必ずゴミ箱へ移動：</strong> キャッシュとログのみ初期選択され、<strong>Preferences・Application Support・Containers・Group Containers・Saved Application State・Cookies・WebKit・LaunchAgents は初期状態で未選択</strong> のため、必要な設定を誤って消すリスクを抑えられます。さらに、アプリ削除機能とスマートスキャンの残留ルールで削除する項目は <strong>常にゴミ箱へ移動</strong> されるため、後から Finder の「戻す」で復元できます。</li><li><strong>すでに数週間前に捨てたアプリの残りファイルを探す：</strong> <strong>スマートスキャン</strong> を実行し、<strong>「要確認」</strong> 区分にあるアンインストール残留ルール（<code>Uninstalled App Data</code>・<code>Containers</code>・<code>Preferences</code>・<code>Network Storage</code>・<code>Web Data</code>）を確認します。いずれも初期未選択で、内容を確認して同意した項目だけがゴミ箱へ移動されます。</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit の削除前確認画面：ゴミ箱へ移動と完全に削除の件数・サイズを分離して提示" loading="lazy" decoding="async" /><figcaption>削除実行前の確認ダイアログで、ゴミ箱へ移動される項目と完全削除される項目の件数・容量を分けて確認できます。</figcaption></figure>
+<p><strong>料金：</strong> スマートスキャン、容量分析、大きなファイル、重複ファイル検出、アプリ削除の事前確認、そして <strong>最初の 2 回のクリーンは無料</strong> です。継続して回数無制限で使う場合は、月額（US 参考 <strong>$4.99</strong>）・年額（US 参考 <strong>$19.99</strong>）・<strong>買い切り Lifetime（US 参考 $29.99）</strong> から選べます（日本円の正確な価格は Mac App Store 上の表示をご確認ください）。</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>正直にお伝えしている App Sandbox の境界（CleanBit でできること・できないこと）：</strong></p><p>- <strong>Apple 標準アプリ・Mac App Store 経由のアプリ（iPhone／iPad アプリ含む）・CleanBit 自身：</strong> <code>.app</code> 本体の削除は保護しているため行いません。Mac App Store アプリ本体の削除は Finder または Launchpad から行ってください。一方、関連キャッシュや個人ライブラリ側の残留データは CleanBit で確認・整理できます（他アプリの <code>~/Library/Containers</code> やゴミ箱・Safari キャッシュを調べる場合のみ、任意の <strong>フルディスクアクセス（FDA）</strong> が必要です。許可していないコンテナには一切アクセスしません）。</p><p>- <strong>root 権限のシステムファイル（<code>/Library/LaunchDaemons</code>・<code>/Library/Extensions</code>・<code>/Library/Application Support</code>）：</strong> App Sandbox 内で動作し root 権限を持たないため、システム全体のデーモンやドライバは削除できません。<code>.pkg</code> で常駐サービスを入れたアプリは必ず公式アンインストーラをご利用ください。</p><p>- メモリ解放や「Mac の高速化」、ウイルス対策といった機能は搭載していません。</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store で CleanBit を無料スキャン試用する →</a></strong></p>
+<h2 id="関連ガイド他言語版">関連ガイド・他言語版<a class="heading-anchor" href="#関連ガイド他言語版" aria-label="Link to section">#</a></h2>
+<ul><li>アプリ削除後に「システムデータ」やキャッシュをまとめて見直したい方：<strong><a href="/ja/guides/mac-system-data-huge-how-to-clear/">Mac の「システムデータ」を減らす安全な方法（2026）</a></strong>・<strong><a href="/ja/guides/mac-cache-delete-safely/">Mac のキャッシュ削除は安全？容量を減らす手順</a></strong></li><li>AppCleaner・Pearcleaner・CleanMyMac・DaisyDisk など他ツールとの違いを比較したい方：<strong><a href="/ja/guides/best-mac-cleaner-apps-comparison/">Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証</a></strong></li><li>CleanBit の全体機能と安全設計：<a href="/ja/">CleanBit 日本語トップページ</a> ／ 読み取り専用チェックツール：<a href="/tools/disk-check/">Mac ディスクチェックツール</a></li><li>英語・ドイツ語版ガイド：<a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely（英語）</a> ／ <a href="/de/guides/programme-auf-mac-komplett-deinstallieren/">Programme auf dem Mac komplett deinstallieren（ドイツ語）</a></li></ul>
+<h2 id="よくある質問faq">よくある質問（FAQ）<a class="heading-anchor" href="#よくある質問faq" aria-label="Link to section">#</a></h2>
+<h3 id="macmacbook-でアプリをゴミ箱に入れるだけでは完全に消えませんか">Mac・MacBook でアプリをゴミ箱に入れるだけでは完全に消えませんか？<a class="heading-anchor" href="#macmacbook-でアプリをゴミ箱に入れるだけでは完全に消えませんか" aria-label="Link to section">#</a></h3>
+<p>いいえ。<code>/Applications/アプリ名.app</code> をゴミ箱へ移すだけではアプリ本体しか削除されず、<code>~/Library/Caches</code>・<code>~/Library/Application Support</code>・<code>~/Library/Preferences</code>・<code>~/Library/Saved Application State</code>・<code>~/Library/Containers</code>・ログ・ログインヘルパーなどの関連ファイルが残ります。完全に整理するには、公式アンインストーラの利用、Finder での <code>~/Library</code> 確認、または専用のアンインストール機能を使います。</p>
+<h3 id="アンインストール後の残りファイルは-macos-のどこに保存されていますか">アンインストール後の残りファイルは macOS のどこに保存されていますか？<a class="heading-anchor" href="#アンインストール後の残りファイルは-macos-のどこに保存されていますか" aria-label="Link to section">#</a></h3>
+<p>通常インストールしたアプリの残りファイルは、主に個人用ライブラリ（<code>~/Library</code>）内の <code>Application Support</code>・<code>Caches</code>・<code>Preferences</code>（<code>ByHost</code> 含む）・<code>Saved Application State</code>・<code>Containers</code>・<code>Group Containers</code>・<code>Logs</code>・<code>HTTPStorages</code>・<code>WebKit</code>・<code>LaunchAgents</code> に保存されます。<code>.pkg</code> インストーラ経由のアプリは、システム側の <code>/Library/LaunchDaemons</code> や <code>/Library/Application Support</code> にファイルを置く場合もあります。</p>
+<h3 id="libraryapplication-support-のフォルダは消しても安全ですか"><code>~/Library/Application Support</code> のフォルダは消しても安全ですか？<a class="heading-anchor" href="#libraryapplication-support-のフォルダは消しても安全ですか" aria-label="Link to section">#</a></h3>
+<p>すでにアンインストール済みで、そのアプリのローカルデータ・制作プロジェクト・設定を今後復元する必要がないと <strong>確実に判断できるフォルダだけ</strong> なら削除可能です。現在使用中のアプリ、Apple 標準の <code>com.apple.*</code>、同じメーカーの別アプリが使う共有フォルダ（<code>Adobe</code>・<code>Microsoft</code> 等）は消さないでください。また、すぐ完全削除せずゴミ箱へ移して 1 日ほど様子を見ると安心です。</p>
+<h3 id="mac-app-store-版のアプリや-apple-標準アプリはなぜ専用アンインストーラーで本体削除できないのですか">Mac App Store 版のアプリや Apple 標準アプリはなぜ専用アンインストーラーで本体削除できないのですか？<a class="heading-anchor" href="#mac-app-store-版のアプリや-apple-標準アプリはなぜ専用アンインストーラーで本体削除できないのですか" aria-label="Link to section">#</a></h3>
+<p>Apple の <strong>App Sandbox</strong> 仕様により、Mac App Store 配布アプリは root 権限の要求やシステム保護領域（<code>/Library</code>）の変更ができず、CleanBit でも安全のため Apple 標準アプリや Mac App Store アプリの <code>.app</code> 本体削除をブロックしています。Mac App Store アプリ本体は Launchpad や Finder から削除し、キャッシュや <code>~/Library</code> の残りデータ確認（他アプリコンテナは任意のフルディスクアクセス許可時）に CleanBit を併用するのが最も安全です。</p>
+<h3 id="以前すでにゴミ箱へ捨てたアプリの残留データだけ後から見つけて消せますか">以前すでにゴミ箱へ捨てたアプリの残留データだけ後から見つけて消せますか？<a class="heading-anchor" href="#以前すでにゴミ箱へ捨てたアプリの残留データだけ後から見つけて消せますか" aria-label="Link to section">#</a></h3>
+<p>はい。Finder で <code>Shift + Command + G</code> から <code>~/Library/Application Support</code>・<code>~/Library/Caches</code>・<code>~/Library/Preferences</code>・<code>~/Library/Saved Application State</code> を開き、サイズ順で不要な旧アプリ名フォルダを確認してゴミ箱へ移す方法と、<strong>CleanBit のスマートスキャン</strong> で「要確認」区分に検出されるアンインストール残留ルールから選んでゴミ箱へ移す方法があります。</p>
+<h3 id="無料の-appcleanerpearcleaner-と-cleanbit-のどちらを選ぶべきですか">無料の AppCleaner／Pearcleaner と CleanBit のどちらを選ぶべきですか？<a class="heading-anchor" href="#無料の-appcleanerpearcleaner-と-cleanbit-のどちらを選ぶべきですか" aria-label="Link to section">#</a></h3>
+<p>Mac App Store 外から配布される無料のアプリ削除専用ツールだけを求めているなら、<strong>AppCleaner</strong>（ドラッグ＆ドロップの軽量フリーウェア）や <strong>Pearcleaner</strong>（ソース公開、孤立残留や Homebrew 対応）が定番です。一方、<strong>Mac App Store の App Sandbox 版（root 不要・常駐ヘルパーなし）</strong> で、アプリ削除に加えて日常キャッシュ整理、容量分析、重複検出、Xcode・<code>node_modules</code>・AI ツールキャッシュまで 1 本で管理したい場合（初回 2 回クリーン無料・買い切り選択可）は <strong>CleanBit</strong> が適しています。</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>視覚的に確認してから安全に整理したい方へ</h3>
+              <p>CleanBit は App Sandbox 対応の Mac App Store ツールです。削除前にすべての項目と影響を確認でき、スキャンと初回 2 回のクリーンは無料です。</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store でダウンロード</a>
+          </aside>
+
+          <p class="disclosure-note">CleanBit 開発者が AI 補助を用いて執筆し、1 台の開発用 Mac での実測データに基づいて作成しています。</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">関連ガイド</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/ja/guides/mac-system-data-huge-how-to-clear/">
+                <div>
+                  <div class="guide-meta"><span>Mac ストレージ</span><span>·</span><span>5 分で読めます</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）</h3>
+                </div>
+                <span class="guide-more">ガイドを読む →</span>
+              </a><a class="card guide-card" href="/ja/guides/mac-cache-delete-safely/">
+                <div>
+                  <div class="guide-meta"><span>Mac ストレージ</span><span>·</span><span>3 分で読めます</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法</h3>
+                </div>
+                <span class="guide-more">ガイドを読む →</span>
+              </a><a class="card guide-card" href="/ja/guides/best-mac-cleaner-apps-comparison/">
+                <div>
+                  <div class="guide-meta"><span>比較・選び方</span><span>·</span><span>6 分で読めます</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証</h3>
+                </div>
+                <span class="guide-more">ガイドを読む →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">目次</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#mac-でアプリをゴミ箱に入れても残りファイルが消えない理由">Mac でアプリをゴミ箱に入れても残りファイルが消えない理由</a></li><li class="toc-h2"><a href="#1-台の開発用-mac-で実測したアプリ周辺データの占有サイズ">1 台の開発用 Mac で実測したアプリ周辺データの占有サイズ</a></li><li class="toc-h2"><a href="#パート-1terminal-不要finder-だけで-mac-アプリを完全削除する-4-ステップ">パート 1：Terminal 不要・Finder だけで Mac アプリを完全削除する 4 ステップ</a></li><li class="toc-h3"><a href="#ステップ-1アプリを完全に終了するメニューバー常駐も含む">ステップ 1：アプリを完全に終了する（メニューバー常駐も含む）</a></li><li class="toc-h3"><a href="#ステップ-2メーカー公式アンインストーラがあるか先に確認する">ステップ 2：メーカー公式アンインストーラがあるか先に確認する</a></li><li class="toc-h3"><a href="#ステップ-3アプリ本体appを削除する">ステップ 3：アプリ本体（.app）を削除する</a></li><li class="toc-h3"><a href="#ステップ-4finder-で-library-の-4-大残留フォルダを確認して整理する">ステップ 4：Finder で ~/Library の 4 大残留フォルダを確認して整理する</a></li><li class="toc-h2"><a href="#パート-2読み取り専用-terminal-コマンドで正確な-bundle-id-と残りファイルを調べる">パート 2：読み取り専用 Terminal コマンドで正確な Bundle ID と残りファイルを調べる</a></li><li class="toc-h2"><a href="#パート-3cleanbit-でアプリ削除と残留ファイル整理を安全に視覚化する">パート 3：CleanBit でアプリ削除と残留ファイル整理を安全に視覚化する</a></li><li class="toc-h2"><a href="#関連ガイド他言語版">関連ガイド・他言語版</a></li><li class="toc-h2"><a href="#よくある質問faq">よくある質問（FAQ）</a></li><li class="toc-h3"><a href="#macmacbook-でアプリをゴミ箱に入れるだけでは完全に消えませんか">Mac・MacBook でアプリをゴミ箱に入れるだけでは完全に消えませんか？</a></li><li class="toc-h3"><a href="#アンインストール後の残りファイルは-macos-のどこに保存されていますか">アンインストール後の残りファイルは macOS のどこに保存されていますか？</a></li><li class="toc-h3"><a href="#libraryapplication-support-のフォルダは消しても安全ですか">~/Library/Application Support のフォルダは消しても安全ですか？</a></li><li class="toc-h3"><a href="#mac-app-store-版のアプリや-apple-標準アプリはなぜ専用アンインストーラーで本体削除できないのですか">Mac App Store 版のアプリや Apple 標準アプリはなぜ専用アンインストーラーで本体削除できないのですか？</a></li><li class="toc-h3"><a href="#以前すでにゴミ箱へ捨てたアプリの残留データだけ後から見つけて消せますか">以前すでにゴミ箱へ捨てたアプリの残留データだけ後から見つけて消せますか？</a></li><li class="toc-h3"><a href="#無料の-appcleanerpearcleaner-と-cleanbit-のどちらを選ぶべきですか">無料の AppCleaner／Pearcleaner と CleanBit のどちらを選ぶべきですか？</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · App Sandbox</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">確認するまで何も削除しません。スキャン無料・初回 2 回クリーン無料。</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store で見る</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 言語対応 · 買い切り対応</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 言語対応 · Mac App Store 専売。
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/tools/disk-check/">容量チェック</a>
+        <a href="/support/">サポート</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/ja/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>

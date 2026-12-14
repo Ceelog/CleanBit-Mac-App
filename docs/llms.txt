@@ -15,8 +15,8 @@
 - Safety Model: Recommended caches rebuild automatically (deleted permanently by default, Trash optional); Review items, project build artifacts, manual selections, and uninstalled apps always move to Trash; Info Only items (local AI models, pnpm store, Docker disk image) are never deleted.
 
 ## English Guides
-- [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/): Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot & coresymbolicationd limits, and real Mac numbers.
 - [How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)](https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/): Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.
+- [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/): Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot & coresymbolicationd limits, and real Mac numbers.
 - [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/): Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers.
 - [Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely](https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/): Yes—most files inside ~/Library/Caches are safe to clear on macOS, if you skip running apps and leave /Library/Caches alone. Includes commands and real Mac numbers.
 - [Best Disk Cleaners on the Mac App Store (2026): Sandboxed, No Root & One-Time Purchase Options](https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/): Compare 7 sandboxed Mac App Store disk cleaners (2026)—including one-time purchase, free, and CleanMyMac or DaisyDisk alternatives with no root required.
@@ -35,6 +35,7 @@
 - [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/): 实测并对比 2026 年主流 Mac 清理工具与 CleanMyMac 替代方案：涵盖 Mac App Store 沙盒买断、免费开源、可视化空间分析与开发者命令行工具，讲清权限与边界。
 
 ## Japanese Guides
+- [Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）](https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/): Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。
 - [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/): Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。
 - [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/): Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）を安全に削除して容量を減らす手順を解説。Finder 操作、開発用 Mac の実測データ、注意点付き。
 - [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/): 2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。

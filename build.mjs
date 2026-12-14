@@ -79,6 +79,10 @@ function loadGuides(dir, lang) {
     const altPath = meta.alt_slug
       ? (lang === 'en' ? `/zh/guides/${meta.alt_slug}/` : `/guides/${meta.alt_slug}/`)
       : (lang === 'en' ? '/zh/guides/' : '/guides/');
+    const altSlugs = {};
+    for (const code of ['en', 'zh', 'ja', 'de']) {
+      if (meta[`alt_${code}`]) altSlugs[code] = String(meta[`alt_${code}`]);
+    }
     const date = String(meta.date || meta.updated || '2026-11-21');
     const updated = String(meta.updated || date);
     guides.push({
@@ -94,6 +98,7 @@ function loadGuides(dir, lang) {
       aiDisclosure: meta.ai_disclosure ? String(meta.ai_disclosure) : '',
       urlPath,
       altPath,
+      altSlugs,
       html,
       toc,
       faqs: extractFaqFromMarkdown(body),

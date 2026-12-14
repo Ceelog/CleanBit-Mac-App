@@ -7,6 +7,13 @@
     <description>Xcode、node_modules、AI コーディングツールなど Mac のディスク容量整理ガイド。</description>
     <language>ja</language>
     <item>
+      <title>Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）</title>
+      <link>https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。</description>
+    </item>
+    <item>
       <title>Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）</title>
       <link>https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/</link>
       <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/</guid>

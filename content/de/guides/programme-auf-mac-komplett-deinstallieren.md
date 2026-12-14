@@ -4,8 +4,10 @@ description: App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Si
 target_query: programme deinstallieren mac
 category: Mac-Speicher
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 alt_slug: how-to-uninstall-apps-on-mac-completely
+alt_en: how-to-uninstall-apps-on-mac-completely
+alt_ja: mac-uninstall-apps-completely
 image: /assets/screens/en-uninstall.webp
 ai_disclosure: Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Speicher-Messwerte wurden auf einem realen Entwickler-Mac erhoben.
 ---
@@ -128,7 +130,7 @@ CleanBit deckt sowohl **gezielte Deinstallationen** (über den Tab **App-Uninsta
 
 - Mac-Cleaner im App Store mit Einmalkauf und App Sandbox direkt vergleichen? Lesen Sie **[Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](/de/guides/beste-cleaner-app-mac-app-store/)** oder besuchen Sie die [CleanBit-Startseite auf Deutsch](/de/).
 - Nach dem Deinstallieren noch immer viele graue Systemdaten? Weiter zu **[Mac Systemdaten bereinigen & Cache sicher leeren (2026)](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)** oder direkt zum schreibgeschützten [Mac Speicher-Check-Befehlsgenerator](/tools/disk-check/).
-- Englische Version und weitere Vergleiche: [How to Uninstall Apps on a Mac Completely (Englisch)](/guides/how-to-uninstall-apps-on-mac-completely/) und [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/) (vergleicht unter anderem **AppCleaner** und **Pearcleaner** mit CleanBit).
+- Englische & japanische Versionen und weitere Vergleiche: [How to Uninstall Apps on a Mac Completely (Englisch)](/guides/how-to-uninstall-apps-on-mac-completely/), [Mac・MacBook アプリの完全な消し方・アンインストール方法（Japanisch）](/ja/guides/mac-uninstall-apps-completely/) und [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/) (vergleicht unter anderem **AppCleaner** und **Pearcleaner** mit CleanBit).
 
 ## Häufige Fragen (FAQ)
 

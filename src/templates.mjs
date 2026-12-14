@@ -1219,7 +1219,14 @@ export function renderGuideDetail(guide, allGuides, ctx) {
     de: lang === 'de' ? guide.urlPath : '/de/guides/'
   };
   if (guide.altPath && lang === 'en') altLinks.zh = guide.altPath;
-  if (guide.altPath && lang === 'zh') altLinks.en = guide.altPath;
+  if (guide.altPath && lang !== 'en') altLinks.en = guide.altPath;
+  if (guide.altSlugs) {
+    for (const code of ['en', 'zh', 'ja', 'de']) {
+      if (guide.altSlugs[code] && LANG_META[code]) {
+        altLinks[code] = `${LANG_META[code].guides}${guide.altSlugs[code]}/`;
+      }
+    }
+  }
 
   return renderLayout({
     lang,

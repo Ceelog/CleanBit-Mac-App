@@ -4,8 +4,10 @@ description: Mac のシステムデータが 100GB 以上に肥大化したと�
 target_query: mac システムデータ 減らす
 category: Mac ストレージ
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-14
 alt_slug: mac-system-data-huge-how-to-clear
+alt_en: mac-system-data-huge-how-to-clear
+alt_de: mac-systemdaten-und-cache-sicher-loeschen
 image: /assets/screens/en-space.webp
 ai_disclosure: CleanBit 開発者が AI 補助を用いて執筆し、1 台の開発用 Mac での実測データに基づいて作成しています。
 ---
@@ -140,6 +142,7 @@ du -sh ~/Library/* 2>/dev/null | sort -hr | head -15
 
 ## 関連ガイド・ツール比較
 
+- 削除済みアプリの残りファイル（`~/Library/Application Support` 等）を安全に片付けたい方：**[Mac・MacBook アプリの完全な消し方・アンインストール方法（`~/Library` 残りファイル対策）](/ja/guides/mac-uninstall-apps-completely/)**
 - 日本語で無料・買い切り・App Sandbox 版の違いを比較したい方：**[Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](/ja/guides/best-mac-cleaner-apps-comparison/)**
 - `~/Library/Caches` やブラウザキャッシュの個別手順を知りたい方：**[Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](/ja/guides/mac-cache-delete-safely/)**
 - CleanBit の機能と安全設計の全体像：[CleanBit 日本語トップページ](/ja/)
