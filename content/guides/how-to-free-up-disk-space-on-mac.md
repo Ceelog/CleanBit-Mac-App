@@ -4,7 +4,7 @@ description: Running out of Mac storage? Follow this safe step-by-step guide to 
 target_query: how to free up disk space on mac
 category: Mac Storage
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-16
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -67,7 +67,7 @@ Almost every Mac accumulates gigabytes of `.dmg`, `.pkg`, `.iso`, and `.xip` ins
 1. Open **Finder**, go to your Home folder (`Shift + Command + H`), and switch to List view (`Command + 2`).
 2. Press `Command + J` (Show View Options) and check **Calculate all sizes**.
 3. Wait a moment for folder sizes to populate, then sort by **Size** to spot oversized exports, old zip archives, screen recordings, or duplicate media folders.
-4. To search specifically for large files across your home folder, press `Command + F`, set the scope to your Home folder, click the filter dropdown → **Other…** → **File Size**, and choose **is greater than 500 MB** (or **1 GB**).
+4. To search specifically for large files across your home folder, press `Command + F`, set the scope to your Home folder, click the filter dropdown → **Other…** → **File Size**, and choose **is greater than 500 MB** (or **1 GB**). For hidden `~/Library` filters, read-only `find`/`du` commands, and multi-file folder traps, see our dedicated guide on [how to find large files on a Mac](/guides/how-to-find-large-files-on-mac/).
 
 ### Step 4: Uninstall unused apps cleanly (not just the `.app` icon)
 
@@ -155,6 +155,7 @@ Instead of hiding files behind an opaque "System Junk" score, CleanBit lets you 
 
 ## Related Guides & Comparisons
 
+- Need to track down oversized files and hidden multi-file folders fast? Read [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](/guides/how-to-find-large-files-on-mac/).
 - Still seeing huge gray **System Data**? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/).
 - Clearing caches or removing old apps? Read [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/) and [How to Uninstall Apps on a Mac Completely](/guides/how-to-uninstall-apps-on-mac-completely/).
 - Comparing Mac cleaners and disk analyzers? See [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/), [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/), [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/), [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/), and [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/).

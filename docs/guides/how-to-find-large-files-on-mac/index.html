@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Find Large Files on a Mac (and Delete Them Safely, 2026) — CleanBit</title>
+  <meta name="description" content="Learn how to find large files and hidden folders on a Mac using Finder, System Settings, Terminal, and visual Space Analysis—with real Mac measurements." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/how-to-find-large-files-on-mac/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-find-large-files-on-mac/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-find-large-files-on-mac/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="How to Find Large Files on a Mac (and Delete Them Safely, 2026) — CleanBit" />
+  <meta property="og:description" content="Learn how to find large files and hidden folders on a Mac using Finder, System Settings, Terminal, and visual Space Analysis—with real Mac measurements." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/how-to-find-large-files-on-mac/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Find Large Files on a Mac (and Delete Them Safely, 2026) — CleanBit" />
+  <meta name="twitter:description" content="Learn how to find large files and hidden folders on a Mac using Finder, System Settings, Terminal, and visual Space Analysis—with real Mac measurements." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Find Large Files on a Mac (and Delete Them Safely, 2026)","description":"Learn how to find large files and hidden folders on a Mac using Finder, System Settings, Terminal, and visual Space Analysis—with real Mac measurements.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-find-large-files-on-mac/","image":"https://getcleanbit.app/assets/screens/en-space.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Find Large Files on a Mac (and Delete Them Safely, 2026)","item":"https://getcleanbit.app/guides/how-to-find-large-files-on-mac/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find the largest files on my Mac without downloading an app?","acceptedAnswer":{"@type":"Answer","text":"Open System Settings → General → Storage, click the info (i) icon next to Documents, and select Large Files. For a deeper search across your whole Home folder—including hidden ~/Library files—press Command + F in Finder, add the File Size filter (is greater than 100 MB or 500 MB), and add System files → are included."}},{"@type":"Question","name":"Why doesn't Finder show all the large files taking up my Mac storage?","acceptedAnswer":{"@type":"Answer","text":"Two reasons: first, Finder hides ~/Library and dot-folders (~/.cache, ~/.npm, ~/.ollama) unless you explicitly add the System files → are included filter; second, massive developer folders like node_modules or Xcode DerivedData are made of tens of thousands of tiny files, so a single-file size search skips them completely. Turn on Calculate all sizes (Command + J) in List view or run a folder-level Space Analysis to see them."}},{"@type":"Question","name":"What Terminal command finds the largest files on a Mac safely?","acceptedAnswer":{"@type":"Answer","text":"Run find ~ -type f -size +500M -exec ls -lh {} + 2>/dev/null | sort -k5 -hr | head -n 25 to list the 25 biggest individual files over 500 MB in your Home folder, and du -sh ~/* ~/Library/* 2>/dev/null | sort -hr | head -n 20 to list the biggest folders. Both commands are 100% read-only and do not delete anything."}},{"@type":"Question","name":"Why didn't my Mac free space increase after I deleted large files?","acceptedAnswer":{"@type":"Answer","text":"First, make sure you emptied the Trash—files sitting in the Trash still occupy full SSD space. Second, if you use Time Machine, APFS local snapshots may hold onto deleted blocks until your next backup or until macOS automatically purges them when space runs low. Third, System Settings → Storage can take a few minutes (or a restart) to recalculate."}},{"@type":"Question","name":"Is it safe to delete large files inside ~/Library?","acceptedAnswer":{"@type":"Answer","text":"Not indiscriminately. Re-creatable caches inside ~/Library/Caches (for apps that are currently quit) and ~/Library/Developer/Xcode/DerivedData are generally safe to remove, whereas ~/Library/Application Support, ~/Library/Containers, and ~/Library/Group Containers often hold real user databases, logins, and app documents. Always identify which app owns a folder and move items to the Trash first so you can restore them with Put Back."}},{"@type":"Question","name":"Can CleanBit find large files and hidden folders without root access?","acceptedAnswer":{"@type":"Answer","text":"Yes. CleanBit runs inside Apple's Mac App Store App Sandbox with no root password and no background helper daemon. You authorize your Home folder once through the standard macOS open panel, and CleanBit scans both oversized individual files (Large Files, filterable by size and last-opened date) and multi-file folder totals (Space Analysis)—always moving manual deletions to the Trash."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-find-large-files-on-mac/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac Storage</div>
+            <h1>How to Find Large Files on a Mac (and Delete Them Safely, 2026)</h1>
+            <p class="article-lead">Learn how to find large files and hidden folders on a Mac using Finder, System Settings, Terminal, and visual Space Analysis—with real Mac measurements.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-16</span>
+              <span>·</span>
+              <span>13 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>To find large files on a Mac quickly, open System Settings → General → Storage → Documents → Large Files for a built-in list, or press <code>Command + F</code> in Finder and filter by <code>File Size is greater than 100 MB</code> (add <code>System files → are included</code> to reveal hidden <code>~/Library</code> files).</strong> Because single-file searches miss giant folders made of thousands of small files—like <code>node_modules</code> or Xcode <code>DerivedData</code>—combine file search with Finder&#39;s folder size view, a read-only <code>du</code> scan, or a visual Mac App Store space analyzer like <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Try CleanBit on the Mac App Store</a> — unlimited free scan and first 2 cleans free) where manual removals always move to the Trash.</p>
+<p>When your Mac SSD fills up, the hardest part is rarely deleting files—it is figuring out <em>where</em> 100+ GB disappeared without guessing or deleting something an app still needs.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to inspect your Mac&#39;s biggest folders before touching a single file?</strong> Generate a zero-install, 100% read-only Terminal command with our <a href="/tools/disk-check/">Mac Disk Check tool</a>, or explore your storage visually with <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<h2 id="4-ways-to-find-large-files-on-a-mac-comparison">4 Ways to Find Large Files on a Mac (Comparison)<a class="heading-anchor" href="#4-ways-to-find-large-files-on-a-mac-comparison" aria-label="Link to section">#</a></h2>
+<p>Each built-in method has a blind spot. Use this table to pick the fastest option for what you are trying to uncover:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">Finds Single Large Files</th><th style="text-align:left">Finds Giant Multi-File Folders (<code>node_modules</code>, Caches)</th><th style="text-align:left">Shows Hidden <code>~/Library</code> &amp; Dotfiles</th><th style="text-align:left">Filters by Last Opened Date</th><th style="text-align:left">Requires Terminal / Root</th></tr></thead><tbody><tr><td style="text-align:left"><strong>System Settings → Storage → Documents</strong></td><td style="text-align:left">Yes (visible personal files)</td><td style="text-align:left">No</td><td style="text-align:left">No</td><td style="text-align:left">Yes (Last Accessed)</td><td style="text-align:left">No</td></tr><tr><td style="text-align:left"><strong>Finder Search (<code>Command + F</code>)</strong></td><td style="text-align:left">Yes (any size threshold)</td><td style="text-align:left">No</td><td style="text-align:left">Only if you add <code>System files → are included</code></td><td style="text-align:left">Yes (add Last Opened Date)</td><td style="text-align:left">No</td></tr><tr><td style="text-align:left"><strong>Finder List View (<code>Calculate all sizes</code>)</strong></td><td style="text-align:left">Yes</td><td style="text-align:left">Yes (folder by folder)</td><td style="text-align:left">Only inside <code>~/Library</code> via <code>Shift + Command + G</code></td><td style="text-align:left">Visible in columns</td><td style="text-align:left">No</td></tr><tr><td style="text-align:left"><strong>Terminal (<code>find</code> + <code>du</code>)</strong></td><td style="text-align:left">Yes (<code>find -size +500M</code>)</td><td style="text-align:left">Yes (<code>du -sh</code>)</td><td style="text-align:left">Yes</td><td style="text-align:left">Possible with flags</td><td style="text-align:left">Terminal (no root needed for <code>~</code>)</td></tr><tr><td style="text-align:left"><strong>CleanBit (Space Analysis &amp; Large Files)</strong></td><td style="text-align:left">Yes (Large Files filter)</td><td style="text-align:left">Yes (interactive folder tree)</td><td style="text-align:left">Yes (user-authorized folders; FDA optional for Safari/Trash)</td><td style="text-align:left">Yes</td><td style="text-align:left">No (Mac App Store sandboxed)</td></tr></tbody></table></div>
+<h2 id="why-large-files-searches-miss-100-gb-on-real-macs">Why &quot;Large Files&quot; Searches Miss 100+ GB on Real Macs<a class="heading-anchor" href="#why-large-files-searches-miss-100-gb-on-real-macs" aria-label="Link to section">#</a></h2>
+<p>On <strong>one developer Mac</strong> we measured (read-only CleanBit scan engine plus separate <code>du</code> directory totals—note that <code>du</code> shows total folder size, not what should be blindly deleted), almost none of the biggest storage hogs were single movie files on the Desktop:</p>
+<ul><li><strong>CleanBit read-only Smart Scan engine (180.02 GB discovered, 108.71 GB recommended to clean in 10.5 seconds):</strong></li><li><strong>Xcode &amp; iOS Simulators:</strong> <strong>41.53 GB</strong> in Simulator device caches (<strong>14.6 GB</strong> cleanable across shut-down devices), <strong>40.21 GB</strong> in <code>Old iOS DeviceSupport</code> (<strong>25.9 GB</strong> cleanable while keeping the 2 newest), <strong>34.55 GB</strong> in <code>Xcode DerivedData</code>, and <strong>2.5 GB</strong> in <code>Xcode Archives</code> (Review)</li><li><strong>Everyday caches &amp; browsers:</strong> <strong>7.54 GB</strong> across 79 user <code>App Caches</code> (<code>~/Library/Caches</code>) and <strong>4.99 GB</strong> of Chrome Disk Cache</li><li><strong>Package managers &amp; AI tools:</strong> <strong>13.82 GB</strong> in <code>uv</code> cache, <strong>4.38 GB</strong> in <code>npm</code> cache, <strong>829.1 MB</strong> in Bun cache, <strong>456.3 MB</strong> in Homebrew downloads, <strong>1.03 GB</strong> in old Claude Code versions (<strong>667 MB</strong> cleanable), plus <strong>19.05 GB</strong> in Hugging Face models and <strong>7.69 GB</strong> in <code>pnpm</code> store (both <strong>Info Only</strong>, never deleted automatically)</li><li><strong>Separate <code>du</code> directory totals on the same Mac:</strong> <strong>66.8 GB</strong> spread across <strong>314 <code>node_modules</code> folders</strong>, <strong>66.4 GB</strong> in <code>CoreSimulator/Devices</code>, <strong>37.4 GB</strong> in <code>iOS DeviceSupport</code>, <strong>32.2 GB</strong> in <code>Xcode DerivedData</code>, <strong>17.7 GB</strong> in <code>~/.cache/huggingface</code>, <strong>12.9 GB</strong> in <code>uv</code> cache, <strong>7.3 GB</strong> in <code>pnpm</code> store, <strong>5.2 GB</strong> in <code>~/.npm</code>, <strong>5.1 GB</strong> across 9 <code>.venv</code> folders, <strong>4.9 GB</strong> in VS Code <code>Application Support</code>, <strong>4.8 GB</strong> in <code>~/.codex</code>, <strong>2.5 GB</strong> across 8 <code>.build</code> folders, and <strong>1.5 GB</strong> in <code>~/.claude</code>.</li></ul>
+<p>Notice the two blind spots this exposes:</p>
+<ol><li><strong>Hidden folders:</strong> Default Finder and Storage views skip <code>~/Library</code> and hidden dotfiles (<code>~/.cache</code>, <code>~/.npm</code>, <code>~/.claude</code>, <code>~/.codex</code>).</li><li><strong>Multi-file giants:</strong> Those <strong>66.8 GB</strong> of <code>node_modules</code> consist of hundreds of thousands of tiny files—so searching for &quot;files larger than 500 MB&quot; returns <strong>zero</strong> of them.</li></ol>
+<p>To reclaim serious space, you need both a <strong>large-file search</strong> and a <strong>folder-size breakdown</strong>.</p>
+<h2 id="part-1-find-large-files-without-terminal-3-built-in-mac-methods">Part 1: Find Large Files Without Terminal (3 Built-In Mac Methods)<a class="heading-anchor" href="#part-1-find-large-files-without-terminal-3-built-in-mac-methods" aria-label="Link to section">#</a></h2>
+<p>If you use your Mac for work, study, photography, video editing, or everyday browsing, start with these three graphical steps—no Terminal commands required.</p>
+<h3 id="method-1-use-system-settings-storage-large-files">Method 1: Use System Settings → Storage → Large Files<a class="heading-anchor" href="#method-1-use-system-settings-storage-large-files" aria-label="Link to section">#</a></h3>
+<p>This is the fastest safe starting point for personal files, old installers, and media attachments:</p>
+<ol><li>Click the <strong>Apple menu () → System Settings → General → Storage</strong> and wait a minute for macOS to finish sizing categories.</li><li>Click the info (<code>i</code>) button next to <strong>Documents</strong>, then select the <strong>Large Files</strong> tab to see your biggest personal files sorted by size and last-accessed date.</li><li>Also check the <strong>Downloads</strong> tab right beside it—forgotten <code>.dmg</code>, <code>.pkg</code>, <code>.iso</code>, and <code>.zip</code> installers frequently sit there for months.</li><li>Click the info (<code>i</code>) button next to <strong>Messages</strong> and <strong>Mail</strong> to sort huge video attachments and remove ones you no longer need.</li><li>Select any file you no longer need and click <strong>Delete</strong> (or click <strong>Show in Finder</strong> first to confirm what it is before moving it to the Trash).</li></ol>
+<h3 id="method-2-find-large-files-anywhere-with-finder-search-command-f">Method 2: Find Large Files Anywhere with Finder Search (<code>Command + F</code>)<a class="heading-anchor" href="#method-2-find-large-files-anywhere-with-finder-search-command-f" aria-label="Link to section">#</a></h3>
+<p>Finder&#39;s search bar is far more flexible than System Settings—and with one extra filter, it can also reveal oversized files hidden inside <code>~/Library</code>:</p>
+<ol><li>Open <strong>Finder</strong> and navigate to your Home folder (<code>Shift + Command + H</code>).</li><li>Press <strong><code>Command + F</code></strong> to open Search, then click your Home folder name (not &quot;This Mac&quot;) in the <strong>Search:</strong> bar so you stay inside your own user files.</li><li>Click the first filter dropdown (usually <code>Kind</code>), choose <strong>Other…</strong>, search for <strong>File Size</strong>, check its box, and click <strong>OK</strong>.</li><li>Set the filter to <strong>File Size → is greater than → 100 MB</strong> (or <strong>500 MB</strong> for a shorter list).</li><li><strong>Pro tip — add two more useful filters</strong> by clicking the <strong><code>+</code></strong> button on the right:</li></ol>
+<ul><li>Choose <strong>Other… → System files → are included</strong> so Spotlight shows oversized files inside <code>~/Library</code> (such as forgotten disk images, caches, or VM images).</li><li>Choose <strong>Last opened date → is before</strong> (e.g., 6 months ago) to surface forgotten exports, screen recordings, and installers you have not touched in months.</li></ul>
+<ol><li>Switch to List view (<code>Command + 2</code>) and click the <strong>Size</strong> column header to put the largest files at the top. Always press <strong><code>Command + Delete</code></strong> to move files to the Trash first rather than deleting permanently.</li></ol>
+<h3 id="method-3-spot-giant-folders-made-of-small-files-in-finder">Method 3: Spot Giant Folders Made of Small Files in Finder<a class="heading-anchor" href="#method-3-spot-giant-folders-made-of-small-files-in-finder" aria-label="Link to section">#</a></h3>
+<p>Because single-file search misses folders full of small files, switch Finder into folder-sizing mode:</p>
+<ol><li>Open <strong>Finder</strong>, press <strong><code>Shift + Command + H</code></strong> (Home folder), and switch to List view (<code>Command + 2</code>).</li><li>Press <strong><code>Command + J</code></strong> (Show View Options) and check <strong>Calculate all sizes</strong>.</li><li>Give macOS 10–30 seconds to calculate totals, then click the <strong>Size</strong> column header.</li><li>Expand the largest folders (such as <code>Downloads</code>, <code>Movies</code>, <code>Desktop</code>, or your coding workspace) using the disclosure arrows to drill straight into what is bloated.</li><li>To inspect your user Library the same way, press <strong><code>Shift + Command + G</code></strong>, type <code>~/Library</code>, press <strong>Return</strong>, and turn on <strong>Calculate all sizes</strong> (<code>Command + J</code>). Look especially at <code>~/Library/Caches</code>, <code>~/Library/Application Support</code>, and <code>~/Library/Developer</code>.</li></ol>
+<h2 id="part-2-read-only-terminal-audit-for-developers-power-users">Part 2: Read-Only Terminal Audit (For Developers &amp; Power Users)<a class="heading-anchor" href="#part-2-read-only-terminal-audit-for-developers-power-users" aria-label="Link to section">#</a></h2>
+<p>If you want exact byte totals in seconds—including hidden dotfiles (<code>~/.cache</code>, <code>~/.npm</code>, <code>~/.ollama</code>) that Finder skips by default—run these <strong>100% read-only</strong> commands in Terminal. They never modify or delete files:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 1. Find the 25 largest individual files (&gt; 500 MB) in your home folder (read-only)
+find ~ -type f -size +500M -exec ls -lh {} + 2&gt;/dev/null | sort -k5 -hr | head -n 25
+
+# 2. Top 20 largest top-level folders in Home and ~/Library (read-only)
+du -sh ~/* ~/Library/* 2&gt;/dev/null | sort -hr | head -n 20
+
+# 3. Check hidden dot-directories and local AI model caches (read-only)
+du -sh ~/.cache/* ~/.npm ~/.claude ~/.codex ~/.ollama/models ~/.lmstudio/models 2&gt;/dev/null | sort -hr
+
+# 4. Check Docker disk usage via Docker&#39;s own CLI (read-only)
+docker system df 2&gt;/dev/null</code></pre></div>
+<p>Once you identify a huge folder:</p>
+<ul><li><strong>Old <code>node_modules</code> or Git worktrees:</strong> Follow <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">How to Find and Delete Old <code>node_modules</code> Folders on a Mac</a> and <a href="/guides/claude-code-worktrees-disk-space-mac/">Claude Code Worktrees Filling Your Disk?</a>.</li><li><strong>Xcode <code>DerivedData</code>, <code>iOS DeviceSupport</code>, or Simulators:</strong> Follow <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Is Xcode DerivedData Safe to Delete?</a> and <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">iOS DeviceSupport and Simulators Taking 40 GB?</a>.</li><li><strong>AI coding tools (Claude Code, Cursor, Codex):</strong> Follow <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor and Codex Eating Disk Space on Your Mac?</a>.</li><li><strong>Local AI models (<code>~/.cache/huggingface</code>, Ollama, LM Studio):</strong> Remove models through <code>ollama rm &lt;model&gt;</code> or inside LM Studio rather than deleting partial shards blindly, and only remove weights you are willing to re-download later.</li></ul>
+<h2 id="large-files-you-should-not-delete-blindly">Large Files You Should NOT Delete Blindly<a class="heading-anchor" href="#large-files-you-should-not-delete-blindly" aria-label="Link to section">#</a></h2>
+<p>Seeing a 20 GB or 60 GB file does not automatically mean it is junk. Stop and check before removing these five categories:</p>
+<ul><li><strong>Synced iCloud Drive files:</strong> Deleting a large file inside iCloud Drive via Trash deletes it from iCloud and every synced Apple device. Always right-click in Finder and choose <strong>Remove Download</strong> instead.</li><li><strong><code>~/Library/Containers</code> &amp; <code>~/Library/Group Containers</code>:</strong> Active apps (including Mail, Messages, WhatsApp, and sandboxed Mac App Store apps) store real user databases here. Only inspect leftover containers for apps you have already uninstalled.</li><li><strong><code>.photoslibrary</code> &amp; iPhone/iPad backups (<code>~/Library/Application Support/MobileSync/Backup</code>):</strong> Move your Photos library to an external SSD or delete old device backups through Finder/System Settings rather than deleting internal files inside a package.</li><li><strong>Docker virtual disk (<code>Docker.raw</code>) &amp; VM images:</strong> Never <code>rm</code> <code>Docker.raw</code> while Docker Desktop is running—use <code>docker system prune</code> or reclaim space inside Docker Desktop&#39;s Settings.</li><li><strong><code>/System</code>, <code>/Library/Caches</code>, <code>/private/var/vm</code>, and APFS snapshots:</strong> These belong to macOS. Never run <code>sudo rm -rf</code> on system folders or try to force-delete APFS local snapshots manually—see our guide on <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge</a>.</li></ul>
+<h2 id="part-3-find-large-files-hidden-folders-visually-with-cleanbit">Part 3: Find Large Files &amp; Hidden Folders Visually with CleanBit<a class="heading-anchor" href="#part-3-find-large-files-hidden-folders-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.2, macOS 15+, 9 interface languages), a native SwiftUI disk cleaner distributed exclusively on the <strong>Mac App Store</strong> inside Apple&#39;s <strong>App Sandbox</strong>—no root password, no background helper daemon, and Full Disk Access strictly optional.</p>
+<p>Instead of switching between Finder filters and Terminal <code>du</code> scripts, CleanBit combines folder-level visualization, large-file filtering, and safe Trash recovery in one interface:</p>
+<figure class="prose-figure"><img src="/assets/screens/en-space.webp" alt="CleanBit Space Analysis tree view drilling down into oversized folders on a Mac" loading="lazy" decoding="async" /><figcaption>CleanBit Space Analysis maps folder sizes level by level so multi-file giants like DerivedData and node_modules stand out immediately.</figcaption></figure>
+<ol><li><strong>Drill down in Space Analysis:</strong> Explore your authorized folders in a visual tree view to spot both single giant files and multi-file folders (<code>node_modules</code>, Xcode <code>DerivedData</code>, <code>iOS DeviceSupport</code>, forgotten archives) in seconds.</li><li><strong>Filter forgotten Large Files &amp; Duplicates:</strong> Open <strong>Large Files</strong> to sort and filter by <strong>file size</strong> and <strong>last-opened date</strong>, or run <strong>Duplicates</strong> to find byte-identical copies (CleanBit always keeps at least one copy). Every file you remove manually from Large Files, Space Analysis, or Duplicates <strong>moves to the Trash</strong> so you can right-click → <strong>Put Back</strong> anytime.</li><li><strong>Clear rebuildable caches with Smart Scan:</strong> Smart Scan separates results into <strong>Recommended</strong> (safe rebuildable caches with running apps locked), <strong>Review</strong> (never pre-selected; always moved to the Trash—old <code>.dmg</code>/<code>.pkg</code> installers, uninstalled app leftovers, Git-safe <code>node_modules</code>/<code>.venv</code>/<code>.build</code>/<code>target</code>, date-filtered Claude Code &amp; Codex sessions), and <strong>Info Only</strong> (Hugging Face, Ollama, LM Studio, PyTorch models, <code>pnpm</code> store, and Docker disk images—shown for visibility, never deleted).</li><li><strong>Verify everything on the Confirmation Sheet:</strong> Before anything moves, CleanBit splits exactly what goes to the <strong>Trash</strong> versus what is <strong>permanently deleted</strong>, and re-checks paths, running-app locks, and cloud-sync status right before removing an item.</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit confirmation sheet separating Trash items from permanent deletions before cleanup" loading="lazy" decoding="async" /><figcaption>CleanBit splits Trash items and permanent deletions clearly—nothing is removed until you confirm.</figcaption></figure>
+<p><strong>Pricing:</strong> Unlimited Space Analysis, Large Files inspection, Duplicate search, Smart Scan, and App Uninstaller scanning—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store. Continued unlimited cleaning is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 one-time lifetime purchase</strong>.</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest Sandbox Boundaries — What CleanBit Cannot Access or Delete:</strong> Because CleanBit runs inside Apple&#39;s App Sandbox without root privileges, it only reads folders you explicitly authorize (Full Disk Access is optional and needed only if you want to include Trash, Safari cache, or other app containers). It <strong>cannot</strong> delete APFS local Time Machine snapshots, pending macOS updates, <code>/System/Library/Caches</code>, <code>/Library/Caches</code>, <code>/private/tmp</code>, or iCloud Drive synced files (it prompts you to use Finder&#39;s <em>Remove Download</em>). CleanBit does not claim to &quot;free RAM&quot; or &quot;speed up Mac.&quot;</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<h2 id="related-guides-tools">Related Guides &amp; Tools<a class="heading-anchor" href="#related-guides-tools" aria-label="Link to section">#</a></h2>
+<ul><li>Want a complete Mac cleanup checklist from scratch? Read <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</a>.</li><li>Comparing visual Mac disk analyzers? See <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a>.</li><li>Dealing with huge gray <strong>System Data</strong>, caches, or app leftovers? Read <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is It Safe to Delete <code>~/Library/Caches</code> on a Mac?</a>, and <a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely</a>.</li><li>Want a zero-install Terminal script instead? Try our read-only <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li></ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="how-do-i-find-the-largest-files-on-my-mac-without-downloading-an-app">How do I find the largest files on my Mac without downloading an app?<a class="heading-anchor" href="#how-do-i-find-the-largest-files-on-my-mac-without-downloading-an-app" aria-label="Link to section">#</a></h3>
+<p>Open <strong>System Settings → General → Storage</strong>, click the info (<code>i</code>) icon next to <strong>Documents</strong>, and select <strong>Large Files</strong>. For a deeper search across your whole Home folder—including hidden <code>~/Library</code> files—press <strong><code>Command + F</code></strong> in Finder, add the <strong>File Size</strong> filter (<code>is greater than 100 MB</code> or <code>500 MB</code>), and add <strong>System files → are included</strong>.</p>
+<h3 id="why-doesnt-finder-show-all-the-large-files-taking-up-my-mac-storage">Why doesn&#39;t Finder show all the large files taking up my Mac storage?<a class="heading-anchor" href="#why-doesnt-finder-show-all-the-large-files-taking-up-my-mac-storage" aria-label="Link to section">#</a></h3>
+<p>Two reasons: first, Finder hides <code>~/Library</code> and dot-folders (<code>~/.cache</code>, <code>~/.npm</code>, <code>~/.ollama</code>) unless you explicitly add the <strong>System files → are included</strong> filter; second, massive developer folders like <code>node_modules</code> or Xcode <code>DerivedData</code> are made of tens of thousands of tiny files, so a single-file size search skips them completely. Turn on <strong>Calculate all sizes</strong> (<code>Command + J</code>) in List view or run a folder-level Space Analysis to see them.</p>
+<h3 id="what-terminal-command-finds-the-largest-files-on-a-mac-safely">What Terminal command finds the largest files on a Mac safely?<a class="heading-anchor" href="#what-terminal-command-finds-the-largest-files-on-a-mac-safely" aria-label="Link to section">#</a></h3>
+<p>Run <code>find ~ -type f -size +500M -exec ls -lh {} + 2&gt;/dev/null | sort -k5 -hr | head -n 25</code> to list the 25 biggest individual files over 500 MB in your Home folder, and <code>du -sh ~/* ~/Library/* 2&gt;/dev/null | sort -hr | head -n 20</code> to list the biggest folders. Both commands are 100% read-only and do not delete anything.</p>
+<h3 id="why-didnt-my-mac-free-space-increase-after-i-deleted-large-files">Why didn&#39;t my Mac free space increase after I deleted large files?<a class="heading-anchor" href="#why-didnt-my-mac-free-space-increase-after-i-deleted-large-files" aria-label="Link to section">#</a></h3>
+<p>First, make sure you emptied the <strong>Trash</strong>—files sitting in the Trash still occupy full SSD space. Second, if you use Time Machine, <strong>APFS local snapshots</strong> may hold onto deleted blocks until your next backup or until macOS automatically purges them when space runs low. Third, <strong>System Settings → Storage</strong> can take a few minutes (or a restart) to recalculate.</p>
+<h3 id="is-it-safe-to-delete-large-files-inside-library">Is it safe to delete large files inside <code>~/Library</code>?<a class="heading-anchor" href="#is-it-safe-to-delete-large-files-inside-library" aria-label="Link to section">#</a></h3>
+<p>Not indiscriminately. Re-creatable caches inside <code>~/Library/Caches</code> (for apps that are currently quit) and <code>~/Library/Developer/Xcode/DerivedData</code> are generally safe to remove, whereas <code>~/Library/Application Support</code>, <code>~/Library/Containers</code>, and <code>~/Library/Group Containers</code> often hold real user databases, logins, and app documents. Always identify which app owns a folder and move items to the <strong>Trash</strong> first so you can restore them with <strong>Put Back</strong>.</p>
+<h3 id="can-cleanbit-find-large-files-and-hidden-folders-without-root-access">Can CleanBit find large files and hidden folders without root access?<a class="heading-anchor" href="#can-cleanbit-find-large-files-and-hidden-folders-without-root-access" aria-label="Link to section">#</a></h3>
+<p>Yes. CleanBit runs inside Apple&#39;s Mac App Store <strong>App Sandbox</strong> with no root password and no background helper daemon. You authorize your Home folder once through the standard macOS open panel, and CleanBit scans both oversized individual files (<strong>Large Files</strong>, filterable by size and last-opened date) and multi-file folder totals (<strong>Space Analysis</strong>)—always moving manual deletions to the Trash.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/mac-system-data-huge-how-to-clear/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>13 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-free-up-disk-space-on-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>14 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">
+                <div>
+                  <div class="guide-meta"><span>Buying Guides</span><span>·</span><span>15 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026): Visual Maps, Tree Views &amp; Sandboxed Options</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#4-ways-to-find-large-files-on-a-mac-comparison">4 Ways to Find Large Files on a Mac (Comparison)</a></li><li class="toc-h2"><a href="#why-large-files-searches-miss-100-gb-on-real-macs">Why &quot;Large Files&quot; Searches Miss 100+ GB on Real Macs</a></li><li class="toc-h2"><a href="#part-1-find-large-files-without-terminal-3-built-in-mac-methods">Part 1: Find Large Files Without Terminal (3 Built-In Mac Methods)</a></li><li class="toc-h3"><a href="#method-1-use-system-settings-storage-large-files">Method 1: Use System Settings → Storage → Large Files</a></li><li class="toc-h3"><a href="#method-2-find-large-files-anywhere-with-finder-search-command-f">Method 2: Find Large Files Anywhere with Finder Search (Command + F)</a></li><li class="toc-h3"><a href="#method-3-spot-giant-folders-made-of-small-files-in-finder">Method 3: Spot Giant Folders Made of Small Files in Finder</a></li><li class="toc-h2"><a href="#part-2-read-only-terminal-audit-for-developers-power-users">Part 2: Read-Only Terminal Audit (For Developers &amp; Power Users)</a></li><li class="toc-h2"><a href="#large-files-you-should-not-delete-blindly">Large Files You Should NOT Delete Blindly</a></li><li class="toc-h2"><a href="#part-3-find-large-files-hidden-folders-visually-with-cleanbit">Part 3: Find Large Files &amp; Hidden Folders Visually with CleanBit</a></li><li class="toc-h2"><a href="#related-guides-tools">Related Guides &amp; Tools</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#how-do-i-find-the-largest-files-on-my-mac-without-downloading-an-app">How do I find the largest files on my Mac without downloading an app?</a></li><li class="toc-h3"><a href="#why-doesnt-finder-show-all-the-large-files-taking-up-my-mac-storage">Why doesn&#39;t Finder show all the large files taking up my Mac storage?</a></li><li class="toc-h3"><a href="#what-terminal-command-finds-the-largest-files-on-a-mac-safely">What Terminal command finds the largest files on a Mac safely?</a></li><li class="toc-h3"><a href="#why-didnt-my-mac-free-space-increase-after-i-deleted-large-files">Why didn&#39;t my Mac free space increase after I deleted large files?</a></li><li class="toc-h3"><a href="#is-it-safe-to-delete-large-files-inside-library">Is it safe to delete large files inside ~/Library?</a></li><li class="toc-h3"><a href="#can-cleanbit-find-large-files-and-hidden-folders-without-root-access">Can CleanBit find large files and hidden folders without root access?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>
