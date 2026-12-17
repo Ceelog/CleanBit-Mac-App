@@ -4,7 +4,7 @@ description: Running out of Mac storage? Follow this safe step-by-step guide to 
 target_query: how to free up disk space on mac
 category: Mac Storage
 date: 2026-12-13
-updated: 2026-12-16
+updated: 2026-12-17
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -155,7 +155,7 @@ Instead of hiding files behind an opaque "System Junk" score, CleanBit lets you 
 
 ## Related Guides & Comparisons
 
-- Need to track down oversized files and hidden multi-file folders fast? Read [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](/guides/how-to-find-large-files-on-mac/).
+- Need to track down oversized files, hidden multi-file folders, or exact duplicate copies? Read [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](/guides/how-to-find-large-files-on-mac/) and [How to Find and Remove Duplicate Files on a Mac Safely (2026)](/guides/how-to-find-and-remove-duplicate-files-on-mac/).
 - Still seeing huge gray **System Data**? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/).
 - Clearing caches or removing old apps? Read [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/) and [How to Uninstall Apps on a Mac Completely](/guides/how-to-uninstall-apps-on-mac-completely/).
 - Comparing Mac cleaners and disk analyzers? See [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/), [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/), [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/), [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/), and [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/).

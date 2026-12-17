@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Find and Remove Duplicate Files on a Mac Safely (2026) — CleanBit</title>
+  <meta name="description" content="Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="How to Find and Remove Duplicate Files on a Mac Safely (2026) — CleanBit" />
+  <meta property="og:description" content="Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-confirm.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Find and Remove Duplicate Files on a Mac Safely (2026) — CleanBit" />
+  <meta name="twitter:description" content="Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-confirm.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Find and Remove Duplicate Files on a Mac Safely (2026)","description":"Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools.","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/","image":"https://getcleanbit.app/assets/screens/en-confirm.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Find and Remove Duplicate Files on a Mac Safely (2026)","item":"https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Mac have a built-in duplicate file finder?","acceptedAnswer":{"@type":"Answer","text":"Partially. Apple's Photos app includes a built-in Utilities → Duplicates album that safely merges duplicate photos and videos inside your Photos library. For general files in Downloads, Documents, or Desktop, Finder does not have a hash-based duplicate detector—you can either sort a Finder Smart Folder by file size to spot matching copies manually, run a read-only shasum -a 256 script in Terminal, or use a sandboxed Mac App Store duplicate finder like CleanBit."}},{"@type":"Question","name":"How do I find and delete duplicate photos on a Mac safely?","acceptedAnswer":{"@type":"Answer","text":"Always use Photos → Utilities → Duplicates instead of scanning inside Photos Library.photoslibrary with a third-party file deleter. Apple Photos merges duplicate photos and videos while keeping the highest quality file and combining metadata (albums, captions, favorites), and places extras in Recently Deleted for 30 days."}},{"@type":"Question","name":"Why is SHA-256 content hashing safer than matching duplicates by file name?","acceptedAnswer":{"@type":"Answer","text":"Two completely different files can share the same name (such as IMG_0001.JPG or invoice.pdf in different folders), while two byte-for-byte identical copies often have different names (report.pdf and report (1).pdf). Matching by file size first and then verifying with a full SHA-256 hash guarantees the bytes are 100% identical before you remove an extra copy."}},{"@type":"Question","name":"Why didn't my free disk space increase after deleting duplicate files on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Three common reasons: (1) the removed files are still sitting in the Trash—empty the Trash to release blocks; (2) the file was an APFS clone created with Command + D on the same drive, which already shared disk blocks with the original; or (3) APFS local Time Machine snapshots are temporarily retaining the freed blocks until your next backup or until macOS purges them automatically."}},{"@type":"Question","name":"Is it safe to delete duplicate files inside node_modules, .git, or ~/Library?","acceptedAnswer":{"@type":"Answer","text":"No. Deleting individual identical files inside node_modules, .git, ~/Library, or .app / .photoslibrary packages can corrupt projects, repositories, or installed apps. Safe duplicate finders skip those directories automatically—clean old node_modules at the whole-project folder level and clear caches using dedicated cache rules instead."}},{"@type":"Question","name":"Is CleanBit's duplicate file finder free, and does it need root access?","acceptedAnswer":{"@type":"Answer","text":"Unlimited duplicate scanning—along with Smart Scan, Large Files, Space Analysis, App Uninstaller inspection, and your first 2 cleans—is free on the Mac App Store (optional subscription or $29.99 one-time lifetime purchase after that). CleanBit runs strictly inside Apple's App Sandbox with no root privileges and no background helper daemon, keeps at least one copy in every duplicate group, and always moves removed duplicate files to the Trash."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac Storage</div>
+            <h1>How to Find and Remove Duplicate Files on a Mac Safely (2026)</h1>
+            <p class="article-lead">Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-17</span>
+              <span>·</span>
+              <span>12 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>To find and remove duplicate files on a Mac safely, use Apple Photos → Utilities → Duplicates for your Photos library, Finder Smart Folders to review repeated downloads and documents visually, or a byte-identical SHA-256 duplicate finder like CleanBit (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Try CleanBit on the Mac App Store</a> — unlimited free scan and first 2 cleans free) that automatically skips <code>~/Library</code>, <code>.photoslibrary</code>, <code>.git</code>, and <code>node_modules</code>, keeps at least one copy of every group, and sends removed copies to the Trash.</strong></p>
+<p>Deleting duplicate files sounds simple until a hasty scan deletes files inside a Photos library, strips shared assets from an app bundle, or removes copies you thought were identical only because they shared a name. This guide walks through the safe built-in Mac methods, a 100% read-only Terminal SHA-256 check, why APFS clones sometimes surprise users after deletion, and how to deduplicate visually without risking system or project files.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Not sure whether duplicates or giant caches are filling your SSD?</strong> Generate a zero-install, read-only Terminal audit with our <a href="/tools/disk-check/">Mac Disk Check tool</a>, or scan your Mac visually with <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<h2 id="4-ways-to-find-duplicate-files-on-a-mac-comparison">4 Ways to Find Duplicate Files on a Mac (Comparison)<a class="heading-anchor" href="#4-ways-to-find-duplicate-files-on-a-mac-comparison" aria-label="Link to section">#</a></h2>
+<p>Not every duplicate lives in the same place. Use this quick matrix to pick the safest tool for each type of duplicate:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">How It Matches</th><th style="text-align:left">Protects Packages (<code>.photoslibrary</code>, <code>.app</code>, <code>.git</code>)</th><th style="text-align:left">Deduplicates Hard Links</th><th style="text-align:left">Sends Removals to Trash</th><th style="text-align:left">Best For</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Apple Photos → Duplicates</strong></td><td style="text-align:left">Visual &amp; exact photo/video matching inside Photos</td><td style="text-align:left">Yes (native Photos database merge)</td><td style="text-align:left">N/A</td><td style="text-align:left">Recently Deleted album (30 days)</td><td style="text-align:left">Duplicate photos &amp; videos inside Photos</td></tr><tr><td style="text-align:left"><strong>Finder Smart Folder</strong></td><td style="text-align:left">Name, kind, size, and date sorting (manual eye check)</td><td style="text-align:left">Yes (stays in folders you pick)</td><td style="text-align:left">No</td><td style="text-align:left">Yes (<code>Command + Delete</code>)</td><td style="text-align:left">Quick cleanup of <code>Downloads</code> / <code>Documents</code></td></tr><tr><td style="text-align:left"><strong>Terminal (<code>shasum -a 256</code>)</strong></td><td style="text-align:left">Full byte-for-byte SHA-256 hash</td><td style="text-align:left">Only if you explicitly prune them</td><td style="text-align:left">Optional (<code>-links</code> / inode)</td><td style="text-align:left">Read-only listing (manual review)</td><td style="text-align:left">Developers auditing specific folders</td></tr><tr><td style="text-align:left"><strong>CleanBit (Duplicates)</strong></td><td style="text-align:left">Size → 64 KB SHA-256 → full SHA-256 (files ≥ 1 MB)</td><td style="text-align:left">Yes (skips <code>Library</code>, dotfiles, <code>.git</code>, <code>node_modules</code>, 14 package types)</td><td style="text-align:left">Yes (same inode counted once)</td><td style="text-align:left">Yes (always Trash; keeps ≥ 1 copy)</td><td style="text-align:left">Everyday users &amp; developers wanting safe visual cleanup</td></tr></tbody></table></div>
+<h2 id="why-deleting-duplicates-on-a-mac-sometimes-frees-less-space-than-expected">Why Deleting Duplicates on a Mac Sometimes Frees Less Space Than Expected<a class="heading-anchor" href="#why-deleting-duplicates-on-a-mac-sometimes-frees-less-space-than-expected" aria-label="Link to section">#</a></h2>
+<p>Before you spend an hour hunting for copies, understand two macOS APFS behaviors that trip up almost everyone:</p>
+<ol><li><strong>APFS clones (copy-on-write):</strong> When you duplicate a 2 GB video inside Finder on the same APFS volume (<code>Command + D</code> or <code>cp -c</code>), macOS creates a lightweight clone that shares the exact same disk blocks. Finder reports both files as 2 GB, so deleting one clone <strong>does not immediately reclaim 2 GB</strong> of free space—you only reclaim blocks once all clones referencing them are gone.</li><li><strong>Real space-hogging duplicates come from separate writes:</strong> Re-downloaded <code>.dmg</code>/<code>.zip</code>/<code>.pdf</code> files in <code>Downloads</code>, media saved multiple times from Messages, Slack, or cloud drives, files copied back from an external SSD, and repeated video/design exports each consume full, separate disk blocks—removing extras reclaims 100% of their size once you empty the Trash.</li><li><strong>Hard links and developer stores are not &quot;duplicates&quot; to delete:</strong> Package stores like <code>pnpm</code> rely on hard links pointing to the same inode. On <strong>one developer Mac</strong> we measured (read-only CleanBit scan engine plus separate <code>du</code> totals—note <code>du</code> shows total directory size, not what should be blindly removed), the <code>pnpm</code> store held <strong>7.69 GB</strong> (shown as <strong>Info Only</strong> so nothing breaks it), while <strong>314 <code>node_modules</code> folders</strong> totaled <strong>66.8 GB</strong> by <code>du</code>. Running a generic duplicate-file deleter inside <code>node_modules</code> or <code>pnpm</code> breaks projects instead of cleaning them properly.</li></ol>
+<h2 id="part-1-find-duplicate-photos-files-without-terminal-built-in-mac-methods">Part 1: Find Duplicate Photos &amp; Files Without Terminal (Built-In Mac Methods)<a class="heading-anchor" href="#part-1-find-duplicate-photos-files-without-terminal-built-in-mac-methods" aria-label="Link to section">#</a></h2>
+<p>If you want to clean up everyday photos, downloads, and documents without touching Terminal or installing software, start here.</p>
+<h3 id="method-1-merge-duplicate-photos-using-apple-photos-built-in">Method 1: Merge Duplicate Photos Using Apple Photos (Built-In)<a class="heading-anchor" href="#method-1-merge-duplicate-photos-using-apple-photos-built-in" aria-label="Link to section">#</a></h3>
+<p>Never point a generic file cleaner inside <code>~/Pictures/Photos Library.photoslibrary</code>. Apple Photos manages an internal SQLite database, thumbnails, and original masters—modifying files directly inside the package can corrupt your library.</p>
+<ol><li>Open the <strong>Photos</strong> app on your Mac.</li><li>In the left sidebar under <strong>Utilities</strong>, click <strong>Duplicates</strong> (macOS scans for exact and near-identical photos and videos in the background when your Mac is locked and plugged in).</li><li>Review each pair or group. Click <strong>Merge X Items</strong> to combine them—Photos automatically keeps the highest-resolution version along with combined metadata (captions, keywords, favorites, and albums).</li><li>Removed extras move to <strong>Recently Deleted</strong> for 30 days, where you can recover them or click <strong>Delete All</strong> to reclaim SSD space right away.</li></ol>
+<h3 id="method-2-spot-repeated-downloads-documents-with-a-finder-smart-folder">Method 2: Spot Repeated Downloads &amp; Documents with a Finder Smart Folder<a class="heading-anchor" href="#method-2-spot-repeated-downloads-documents-with-a-finder-smart-folder" aria-label="Link to section">#</a></h3>
+<p>macOS Finder does not have a one-click &quot;find identical hashes&quot; button, but a <strong>Smart Folder</strong> makes it fast to catch duplicate downloads (<code>report (1).pdf</code>, <code>installer 2.dmg</code>), exported videos, and repeated archives:</p>
+<ol><li>Open <strong>Finder</strong> and press <strong><code>Option + Command + N</code></strong> (or choose <strong>File → New Smart Folder</strong>).</li><li>Click your Home folder (or <code>Downloads</code> / <code>Documents</code>) in the <strong>Search:</strong> bar instead of <em>This Mac</em>.</li><li>Click the <strong><code>+</code></strong> button on the upper right to add filters—for example:</li></ol>
+<ul><li><strong>File Size → is greater than → 10 MB</strong> (focuses on duplicates that actually save meaningful space), and optionally</li><li><strong>Kind → is → PDF / Movie / Archive / Document</strong>.</li></ul>
+<ol><li>Switch to <strong>List view (<code>Command + 2</code>)</strong> and click the <strong>Size</strong> column header (or <strong>Name</strong> column header). Exact duplicate files always have the <strong>identical byte size</strong>, so sorting by Size puts candidate duplicates right next to each other.</li><li>Press <strong>Spacebar</strong> (Quick Look) on suspicious neighbors to verify they really are identical, then press <strong><code>Command + Delete</code></strong> to move extras to the <strong>Trash</strong>—never use permanent deletion (<code>Option + Command + Delete</code>) until you are sure.</li></ol>
+<h3 id="method-3-check-icloud-drive-before-deleting-synced-copies">Method 3: Check iCloud Drive Before Deleting Synced Copies<a class="heading-anchor" href="#method-3-check-icloud-drive-before-deleting-synced-copies" aria-label="Link to section">#</a></h3>
+<p>If you store <code>Desktop</code> and <code>Documents</code> in iCloud Drive, be careful with two separate things:</p>
+<ul><li><strong>True duplicate files</strong> (e.g., <code>Budget.xlsx</code> and <code>Budget 2.xlsx</code> with identical content): removing one copy removes it from iCloud everywhere, leaving the surviving copy intact.</li><li><strong>Single files that only take up local SSD space:</strong> do <strong>not</strong> drag them to the Trash. Right-click in Finder and choose <strong>Remove Download</strong> so the file stays safely in iCloud while freeing local Mac storage.</li></ul>
+<h2 id="part-2-read-only-terminal-sha-256-duplicate-audit-for-developers-power-users">Part 2: Read-Only Terminal SHA-256 Duplicate Audit (For Developers &amp; Power Users)<a class="heading-anchor" href="#part-2-read-only-terminal-sha-256-duplicate-audit-for-developers-power-users" aria-label="Link to section">#</a></h2>
+<p>If you want exact byte-for-byte verification inside specific user folders—without installing third-party CLI tools and without modifying a single file—run this <strong>100% read-only</strong> macOS shell pipeline. It skips <code>Library</code>, hidden dot-directories (<code>.git</code>), <code>node_modules</code>, and <code>.photoslibrary</code> / <code>.app</code> packages, checks only regular files over 1 MB, and groups exact SHA-256 matches:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 100% read-only: find exact byte-identical duplicate files (&gt;= 1 MB)
+# in ~/Downloads, ~/Documents, ~/Desktop, and ~/Movies
+python3 - &lt;&lt;&#39;PY&#39;
+import hashlib, os
+from collections import defaultdict
+
+roots = [os.path.expanduser(p) for p in (&quot;~/Downloads&quot;, &quot;~/Documents&quot;, &quot;~/Desktop&quot;, &quot;~/Movies&quot;)]
+skip_dirs = {&quot;Library&quot;, &quot;.Trash&quot;, &quot;node_modules&quot;, &quot;.git&quot;, &quot;.svn&quot;, &quot;.hg&quot;}
+pkg_exts = (&quot;.app&quot;, &quot;.photoslibrary&quot;, &quot;.bundle&quot;, &quot;.framework&quot;, &quot;.xcodeproj&quot;, &quot;.xcworkspace&quot;, &quot;.fcpbundle&quot;, &quot;.logicx&quot;)
+
+by_size = defaultdict(list)
+seen_inodes = set()
+
+for root in roots:
+    if not os.path.isdir(root):
+        continue
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        dirnames[:] = [d for d in dirnames if not d.startswith(&quot;.&quot;) and d not in skip_dirs and not d.endswith(pkg_exts)]
+        for fn in filenames:
+            if fn.startswith(&quot;.&quot;):
+                continue
+            path = os.path.join(dirpath, fn)
+            try:
+                st = os.lstat(path)
+            except OSError:
+                continue
+            if not os.path.isfile(path) or os.path.islink(path) or st.st_size &lt; 1_048_576:
+                continue
+            ino = (st.st_dev, st.st_ino)
+            if ino in seen_inodes:
+                continue
+            seen_inodes.add(ino)
+            by_size[st.st_size].append(path)
+
+def sha256(path, limit=None):
+    h = hashlib.sha256()
+    with open(path, &quot;rb&quot;) as f:
+        rem = limit
+        while True:
+            chunk = f.read(1_048_576 if rem is None else min(1_048_576, rem))
+            if not chunk:
+                break
+            h.update(chunk)
+            if rem is not None:
+                rem -= len(chunk)
+                if rem &lt;= 0:
+                    break
+    return h.hexdigest()
+
+groups = []
+for size, paths in by_size.items():
+    if len(paths) &lt; 2:
+        continue
+    by_head = defaultdict(list)
+    for p in paths:
+        try:
+            by_head[sha256(p, 65536)].append(p)
+        except OSError:
+            pass
+    for cands in by_head.values():
+        if len(cands) &lt; 2:
+            continue
+        by_full = defaultdict(list)
+        for p in cands:
+            try:
+                by_full[sha256(p)].append(p)
+            except OSError:
+                pass
+        for digest, same in by_full.items():
+            if len(same) &gt; 1:
+                groups.append((size * (len(same) - 1), size, same))
+
+for reclaim, size, same in sorted(groups, reverse=True)[:20]:
+    print(f&quot;\nReclaimable: {reclaim/1_048_576:.1f} MB ({len(same)} copies x {size/1_048_576:.1f} MB)&quot;)
+    for p in sorted(same):
+        print(&quot;  &quot;, p)
+PY</code></pre></div>
+<p>Notice how the three-stage pipeline (size → first 64 KB hash → full SHA-256) avoids hashing unique files, ignores hard links sharing the same inode, and prints only verifiable matches for you to inspect and move to the Trash manually.</p>
+<h2 id="folders-you-should-never-point-a-generic-duplicate-deleter-at">Folders You Should NEVER Point a Generic Duplicate Deleter At<a class="heading-anchor" href="#folders-you-should-never-point-a-generic-duplicate-deleter-at" aria-label="Link to section">#</a></h2>
+<p>Even with exact SHA-256 matching, some duplicate bytes exist on purpose. Keep generic duplicate finders out of these five places:</p>
+<ul><li><strong>macOS packages (<code>.photoslibrary</code>, <code>.app</code>, <code>.fcpbundle</code>, <code>.logicx</code>, <code>.xcodeproj</code>):</strong> Packages look like folders under the hood. Removing a duplicate file inside a package breaks app code signatures, Photos libraries, or Final Cut / Logic projects.</li><li><strong><code>~/Library</code> (Caches, Containers, Application Support):</strong> App containers and sandboxed databases often contain identical default assets or SQLite journals. Clean caches by app rule instead—see <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is It Safe to Delete <code>~/Library/Caches</code> on a Mac?</a>.</li><li><strong><code>.git</code> and <code>node_modules</code>:</strong> Dozens of projects legitimately share identical dependencies inside <code>node_modules</code>. Deleting individual duplicate files inside <code>node_modules</code> breaks builds; instead, remove entire inactive project <code>node_modules</code> directories cleanly using <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">How to Find and Delete Old <code>node_modules</code> Folders on a Mac</a>.</li><li><strong>Time Machine backups &amp; <code>pnpm</code> hard-linked stores:</strong> Both rely on filesystem links/snapshots where deleting &quot;duplicates&quot; either breaks backups or corrupts package resolution.</li><li><strong>Synced cloud folders without checking sync state:</strong> Moving a cloud-synced file to the Trash deletes it across every connected device.</li></ul>
+<h2 id="part-3-find-remove-byte-identical-duplicates-visually-with-cleanbit">Part 3: Find &amp; Remove Byte-Identical Duplicates Visually with CleanBit<a class="heading-anchor" href="#part-3-find-remove-byte-identical-duplicates-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.2, macOS 15+, 9 interface languages), a native SwiftUI disk space cleaner distributed exclusively on the <strong>Mac App Store</strong> inside Apple&#39;s <strong>App Sandbox</strong>—no root password, no background helper daemon, and Full Disk Access strictly optional.</p>
+<p>CleanBit&#39;s built-in <strong>Duplicates</strong> finder uses the same safety-first three-stage engine described above, wrapped in a visual review interface so you never touch Terminal:</p>
+<ol><li><strong>Fast three-stage byte-identical matching:</strong> CleanBit groups files (≥ 1 MB) by logical size, counts hard links sharing the same inode only once, filters with a <strong>64 KB SHA-256</strong> head hash, and confirms every duplicate group with a <strong>full-file SHA-256</strong> digest.</li><li><strong>Automatic package &amp; developer safety exclusions:</strong> While scanning your authorized personal folders, CleanBit automatically skips <code>Library</code>, <code>.Trash</code>, <code>node_modules</code>, <code>.git</code>, <code>.svn</code>, <code>.hg</code>, hidden dot-files/folders, symbolic links, other volumes, and 14 macOS package types (<code>.app</code>, <code>.photoslibrary</code>, <code>.bundle</code>, <code>.framework</code>, <code>.xcodeproj</code>, <code>.xcworkspace</code>, <code>.musiclibrary</code>, <code>.tvlibrary</code>, <code>.fcpbundle</code>, <code>.imovielibrary</code>, <code>.logicx</code>, <code>.band</code>, <code>.photolibrary</code>, <code>.aplibrary</code>).</li><li><strong>Sorted by reclaimable space, keeping at least one copy:</strong> Duplicate groups are sorted from largest reclaimable size downward, with copies inside each group ordered from oldest to newest modification date. CleanBit always requires <strong>at least one copy per group to remain</strong>, and every copy you select to remove <strong>moves to the Trash</strong> so you can restore it anytime with <strong>Put Back</strong>.</li><li><strong>Combine Duplicates with Smart Scan &amp; Space Analysis:</strong> If duplicates turn out to be only a small slice of what is filling your SSD (on our measured developer Mac, <strong>180.02 GB</strong> sat in caches, Xcode <code>DerivedData</code>, <code>iOS DeviceSupport</code>, simulator caches, and package caches—<strong>108.71 GB</strong> recommended to clean in 10.5 seconds), you can switch straight to <strong>Smart Scan</strong>, <strong>Large Files</strong>, or <strong>Space Analysis</strong> in the same window.</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit confirmation sheet separating Trash items from permanent deletions before cleanup" loading="lazy" decoding="async" /><figcaption>Before anything moves, CleanBit splits Trash items and permanent deletions clearly—duplicate removals always move to the Trash.</figcaption></figure>
+<figure class="prose-figure"><img src="/assets/screens/en-space.webp" alt="CleanBit Space Analysis tree view drilling down into oversized folders on a Mac" loading="lazy" decoding="async" /><figcaption>Pair Duplicate search with Space Analysis to see whether duplicate files or oversized folders are taking up your Mac SSD.</figcaption></figure>
+<p><strong>Pricing:</strong> Unlimited <strong>Duplicates</strong> scanning, <strong>Large Files</strong>, <strong>Space Analysis</strong>, <strong>Smart Scan</strong>, and <strong>App Uninstaller</strong> inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store. Continued unlimited cleaning afterward is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 one-time lifetime purchase</strong>.</p>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest Sandbox &amp; Duplicate Boundaries:</strong> CleanBit looks for <strong>exact byte-identical</strong> duplicates (≥ 1 MB) inside folders you explicitly authorize; it does <strong>not</strong> perform fuzzy &quot;similar photo&quot; matching and intentionally stays out of <code>.photoslibrary</code> packages (use Apple Photos → Utilities → Duplicates for photo libraries). Because CleanBit runs inside Apple&#39;s App Sandbox without root privileges, it also does not delete APFS local snapshots, <code>/System</code> or <code>/Library/Caches</code>, <code>/private/tmp</code>, or iCloud Drive synced files (it warns you to use Finder&#39;s <em>Remove Download</em>). CleanBit does not claim to &quot;free RAM&quot; or &quot;speed up Mac.&quot;</p></aside>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<h2 id="related-guides-tools">Related Guides &amp; Tools<a class="heading-anchor" href="#related-guides-tools" aria-label="Link to section">#</a></h2>
+<ul><li>Hunting down single giant files and multi-file folders too? Read <a href="/guides/how-to-find-large-files-on-mac/">How to Find Large Files on a Mac (and Delete Them Safely, 2026)</a>.</li><li>Need a full step-by-step storage cleanup plan? Follow <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</a>.</li><li>Comparing visual disk analyzers or Mac App Store cleaners? See <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a> and <a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a>.</li><li>Seeing huge gray <strong>System Data</strong> or hundreds of <code>node_modules</code> folders? Read <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a> and <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">How to Find and Delete Old <code>node_modules</code> Folders on a Mac</a>.</li><li>Prefer a zero-install read-only Terminal command? Try our <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li></ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="does-mac-have-a-built-in-duplicate-file-finder">Does Mac have a built-in duplicate file finder?<a class="heading-anchor" href="#does-mac-have-a-built-in-duplicate-file-finder" aria-label="Link to section">#</a></h3>
+<p>Partially. Apple&#39;s <strong>Photos</strong> app includes a built-in <strong>Utilities → Duplicates</strong> album that safely merges duplicate photos and videos inside your Photos library. For general files in <code>Downloads</code>, <code>Documents</code>, or <code>Desktop</code>, Finder does not have a hash-based duplicate detector—you can either sort a <strong>Finder Smart Folder</strong> by file size to spot matching copies manually, run a read-only <code>shasum -a 256</code> script in Terminal, or use a sandboxed Mac App Store duplicate finder like CleanBit.</p>
+<h3 id="how-do-i-find-and-delete-duplicate-photos-on-a-mac-safely">How do I find and delete duplicate photos on a Mac safely?<a class="heading-anchor" href="#how-do-i-find-and-delete-duplicate-photos-on-a-mac-safely" aria-label="Link to section">#</a></h3>
+<p>Always use <strong>Photos → Utilities → Duplicates</strong> instead of scanning inside <code>Photos Library.photoslibrary</code> with a third-party file deleter. Apple Photos merges duplicate photos and videos while keeping the highest quality file and combining metadata (albums, captions, favorites), and places extras in <strong>Recently Deleted</strong> for 30 days.</p>
+<h3 id="why-is-sha-256-content-hashing-safer-than-matching-duplicates-by-file-name">Why is SHA-256 content hashing safer than matching duplicates by file name?<a class="heading-anchor" href="#why-is-sha-256-content-hashing-safer-than-matching-duplicates-by-file-name" aria-label="Link to section">#</a></h3>
+<p>Two completely different files can share the same name (such as <code>IMG_0001.JPG</code> or <code>invoice.pdf</code> in different folders), while two byte-for-byte identical copies often have different names (<code>report.pdf</code> and <code>report (1).pdf</code>). Matching by file size first and then verifying with a <strong>full SHA-256 hash</strong> guarantees the bytes are 100% identical before you remove an extra copy.</p>
+<h3 id="why-didnt-my-free-disk-space-increase-after-deleting-duplicate-files-on-a-mac">Why didn&#39;t my free disk space increase after deleting duplicate files on a Mac?<a class="heading-anchor" href="#why-didnt-my-free-disk-space-increase-after-deleting-duplicate-files-on-a-mac" aria-label="Link to section">#</a></h3>
+<p>Three common reasons: (1) the removed files are still sitting in the <strong>Trash</strong>—empty the Trash to release blocks; (2) the file was an <strong>APFS clone</strong> created with <code>Command + D</code> on the same drive, which already shared disk blocks with the original; or (3) <strong>APFS local Time Machine snapshots</strong> are temporarily retaining the freed blocks until your next backup or until macOS purges them automatically.</p>
+<h3 id="is-it-safe-to-delete-duplicate-files-inside-nodemodules-git-or-library">Is it safe to delete duplicate files inside <code>node_modules</code>, <code>.git</code>, or <code>~/Library</code>?<a class="heading-anchor" href="#is-it-safe-to-delete-duplicate-files-inside-nodemodules-git-or-library" aria-label="Link to section">#</a></h3>
+<p>No. Deleting individual identical files inside <code>node_modules</code>, <code>.git</code>, <code>~/Library</code>, or <code>.app</code> / <code>.photoslibrary</code> packages can corrupt projects, repositories, or installed apps. Safe duplicate finders skip those directories automatically—clean old <code>node_modules</code> at the whole-project folder level and clear caches using dedicated cache rules instead.</p>
+<h3 id="is-cleanbits-duplicate-file-finder-free-and-does-it-need-root-access">Is CleanBit&#39;s duplicate file finder free, and does it need root access?<a class="heading-anchor" href="#is-cleanbits-duplicate-file-finder-free-and-does-it-need-root-access" aria-label="Link to section">#</a></h3>
+<p>Unlimited duplicate scanning—along with Smart Scan, Large Files, Space Analysis, App Uninstaller inspection, and your <strong>first 2 cleans</strong>—is free on the Mac App Store (optional subscription or $29.99 one-time lifetime purchase after that). CleanBit runs strictly inside Apple&#39;s <strong>App Sandbox</strong> with no root privileges and no background helper daemon, keeps at least one copy in every duplicate group, and always moves removed duplicate files to the Trash.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All architecture details and storage measurements come from a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/mac-system-data-huge-how-to-clear/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>13 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-free-up-disk-space-on-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>14 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-find-large-files-on-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>13 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Find Large Files on a Mac (and Delete Them Safely, 2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#4-ways-to-find-duplicate-files-on-a-mac-comparison">4 Ways to Find Duplicate Files on a Mac (Comparison)</a></li><li class="toc-h2"><a href="#why-deleting-duplicates-on-a-mac-sometimes-frees-less-space-than-expected">Why Deleting Duplicates on a Mac Sometimes Frees Less Space Than Expected</a></li><li class="toc-h2"><a href="#part-1-find-duplicate-photos-files-without-terminal-built-in-mac-methods">Part 1: Find Duplicate Photos &amp; Files Without Terminal (Built-In Mac Methods)</a></li><li class="toc-h3"><a href="#method-1-merge-duplicate-photos-using-apple-photos-built-in">Method 1: Merge Duplicate Photos Using Apple Photos (Built-In)</a></li><li class="toc-h3"><a href="#method-2-spot-repeated-downloads-documents-with-a-finder-smart-folder">Method 2: Spot Repeated Downloads &amp; Documents with a Finder Smart Folder</a></li><li class="toc-h3"><a href="#method-3-check-icloud-drive-before-deleting-synced-copies">Method 3: Check iCloud Drive Before Deleting Synced Copies</a></li><li class="toc-h2"><a href="#part-2-read-only-terminal-sha-256-duplicate-audit-for-developers-power-users">Part 2: Read-Only Terminal SHA-256 Duplicate Audit (For Developers &amp; Power Users)</a></li><li class="toc-h2"><a href="#folders-you-should-never-point-a-generic-duplicate-deleter-at">Folders You Should NEVER Point a Generic Duplicate Deleter At</a></li><li class="toc-h2"><a href="#part-3-find-remove-byte-identical-duplicates-visually-with-cleanbit">Part 3: Find &amp; Remove Byte-Identical Duplicates Visually with CleanBit</a></li><li class="toc-h2"><a href="#related-guides-tools">Related Guides &amp; Tools</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#does-mac-have-a-built-in-duplicate-file-finder">Does Mac have a built-in duplicate file finder?</a></li><li class="toc-h3"><a href="#how-do-i-find-and-delete-duplicate-photos-on-a-mac-safely">How do I find and delete duplicate photos on a Mac safely?</a></li><li class="toc-h3"><a href="#why-is-sha-256-content-hashing-safer-than-matching-duplicates-by-file-name">Why is SHA-256 content hashing safer than matching duplicates by file name?</a></li><li class="toc-h3"><a href="#why-didnt-my-free-disk-space-increase-after-deleting-duplicate-files-on-a-mac">Why didn&#39;t my free disk space increase after deleting duplicate files on a Mac?</a></li><li class="toc-h3"><a href="#is-it-safe-to-delete-duplicate-files-inside-nodemodules-git-or-library">Is it safe to delete duplicate files inside nodemodules, .git, or ~/Library?</a></li><li class="toc-h3"><a href="#is-cleanbits-duplicate-file-finder-free-and-does-it-need-root-access">Is CleanBit&#39;s duplicate file finder free, and does it need root access?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>

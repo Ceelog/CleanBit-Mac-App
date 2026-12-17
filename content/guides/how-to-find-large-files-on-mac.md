@@ -4,7 +4,7 @@ description: Learn how to find large files and hidden folders on a Mac using Fin
 target_query: find large files on mac
 category: Mac Storage
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 image: /assets/screens/en-space.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -141,7 +141,7 @@ Instead of switching between Finder filters and Terminal `du` scripts, CleanBit 
 
 ## Related Guides & Tools
 
-- Want a complete Mac cleanup checklist from scratch? Read [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](/guides/how-to-free-up-disk-space-on-mac/).
+- Want a complete Mac cleanup checklist or safe duplicate cleanup too? Read [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](/guides/how-to-free-up-disk-space-on-mac/) and [How to Find and Remove Duplicate Files on a Mac Safely (2026)](/guides/how-to-find-and-remove-duplicate-files-on-mac/).
 - Comparing visual Mac disk analyzers? See [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/).
 - Dealing with huge gray **System Data**, caches, or app leftovers? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/), [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/), and [How to Uninstall Apps on a Mac Completely](/guides/how-to-uninstall-apps-on-mac-completely/).
 - Want a zero-install Terminal script instead? Try our read-only [Mac Disk Check Audit Generator](/tools/disk-check/).

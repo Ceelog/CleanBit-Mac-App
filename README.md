@@ -29,6 +29,7 @@ CleanBit is a native SwiftUI disk space cleaner built for macOS 15+ and distribu
 
 Practical Mac storage guides with manual Terminal and Finder steps:
 
+- [How to Find and Remove Duplicate Files on a Mac Safely (2026)](https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/)
 - [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](https://getcleanbit.app/guides/how-to-find-large-files-on-mac/)
 - [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/)
 - [How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)](https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/)
