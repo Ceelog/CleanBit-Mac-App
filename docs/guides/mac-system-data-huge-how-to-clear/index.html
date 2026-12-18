@@ -148,7 +148,7 @@ du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -15</code></pre></div>
 <aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest Sandbox Boundaries — What CleanBit Cannot Clean:</strong> Because CleanBit stays inside Apple&#39;s App Sandbox without root privileges, it <strong>cannot and does not</strong> delete <strong>APFS local Time Machine snapshots</strong>, pending macOS software updates, <code>/System/Library/Caches</code> (including <code>com.apple.coresymbolicationd</code>), <code>/Library/Caches</code>, <code>/private/tmp</code>, or iCloud Drive synced files. CleanBit is strictly a local disk space cleaner and makes no memory, performance, or security-scanning claims.</p></aside>
 <p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
 <h2 id="related-guides-comparisons">Related Guides &amp; Comparisons<a class="heading-anchor" href="#related-guides-comparisons" aria-label="Link to section">#</a></h2>
-<ul><li>Looking for a full Mac storage cleanup checklist, oversized files, or byte-identical duplicates? Follow <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</a>, <a href="/guides/how-to-find-large-files-on-mac/">How to Find Large Files on a Mac (and Delete Them Safely, 2026)</a>, and <a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">How to Find and Remove Duplicate Files on a Mac Safely (2026)</a>.</li><li>Need to pick a tool across free, open-source, or App Store options? Compare them in <a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a>, <a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a>, <a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives for Mac (2026)</a>, <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a>, and <a href="/guides/best-developer-disk-cleaners-mac/">Best Developer Disk Cleaners for Mac (CLI &amp; GUI)</a>.</li><li>Removing old apps and their <code>~/Library</code> leftovers? Follow our step-by-step guide on <a href="/guides/how-to-uninstall-apps-on-mac-completely/">how to uninstall apps on a Mac completely</a>.</li><li>Want to audit your drive from Terminal right now with zero installs? Generate a custom read-only script with the <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li><li>Looking for another language? Read <a href="/de/guides/mac-systemdaten-und-cache-sicher-loeschen/">Mac Systemdaten bereinigen &amp; Cache sicher leeren (Deutsch)</a> or <a href="/ja/guides/mac-system-data-huge-how-to-clear/">Mac の「システムデータ」を減らす安全な方法（日本語）</a>.</li></ul>
+<ul><li>Looking for a full Mac storage cleanup checklist, oversized files, or byte-identical duplicates? Follow <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</a>, <a href="/guides/how-to-find-large-files-on-mac/">How to Find Large Files on a Mac (and Delete Them Safely, 2026)</a>, and <a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">How to Find and Remove Duplicate Files on a Mac Safely (2026)</a>.</li><li>Need to pick a tool across free, open-source, or App Store options? Compare them in <a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a>, <a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a>, <a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives for Mac (2026)</a>, <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a>, and <a href="/guides/best-developer-disk-cleaners-mac/">Best Developer Disk Cleaners for Mac (CLI &amp; GUI)</a>.</li><li>Removing old apps or clearing browser caches without losing logins? Follow <a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely</a> and <a href="/guides/how-to-clear-browser-cache-on-mac/">How to Clear Browser Cache on a Mac Without Losing Logins (2026)</a>.</li><li>Want to audit your drive from Terminal right now with zero installs? Generate a custom read-only script with the <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li><li>Looking for another language? Read <a href="/de/guides/mac-systemdaten-und-cache-sicher-loeschen/">Mac Systemdaten bereinigen &amp; Cache sicher leeren (Deutsch)</a> or <a href="/ja/guides/mac-system-data-huge-how-to-clear/">Mac の「システムデータ」を減らす安全な方法（日本語）</a>.</li></ul>
 <h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
 <h3 id="why-is-system-data-on-my-mac-over-100-gb">Why is &quot;System Data&quot; on my Mac over 100 GB?<a class="heading-anchor" href="#why-is-system-data-on-my-mac-over-100-gb" aria-label="Link to section">#</a></h3>
 <p>macOS puts everything outside Apple&#39;s named categories (Applications, Documents, Photos, Mail) into <strong>System Data</strong>. When it climbs past 100 GB, the top causes are usually a mix of <strong>APFS local Time Machine snapshots</strong>, large <code>~/Library/Caches</code> or <code>~/Library/Application Support</code> folders (including uninstalled app leftovers and Messages/Mail caches), <strong>Xcode simulators &amp; <code>DerivedData</code></strong>, Docker disk images or local AI models, pending macOS updates, or a bloated root-only <code>/System/Library/Caches/com.apple.coresymbolicationd</code> symbol cache on crash-heavy Macs.</p>
@@ -176,22 +176,22 @@ du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -15</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/how-to-free-up-disk-space-on-mac/">
+          <a class="card guide-card" href="/guides/is-it-safe-to-delete-library-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-clear-browser-cache-on-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>11 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Clear Browser Cache on a Mac (Safari, Chrome, Arc, Brave &amp; Firefox) Without Losing Logins (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-free-up-disk-space-on-mac/">
                 <div>
                   <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>14 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/how-to-find-large-files-on-mac/">
-                <div>
-                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>13 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">How to Find Large Files on a Mac (and Delete Them Safely, 2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">
-                <div>
-                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>12 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">How to Find and Remove Duplicate Files on a Mac Safely (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>

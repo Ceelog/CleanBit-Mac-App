@@ -4,7 +4,7 @@ description: Yes—most files inside ~/Library/Caches are safe to clear on macOS
 target_query: clear cache mac
 category: Mac Storage
 date: 2026-11-23
-updated: 2026-12-09
+updated: 2026-12-18
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All measurements were taken on a real developer Mac.
 ---
@@ -78,6 +78,8 @@ Deleting cache files while an app holds open file handles or writes to a SQLite 
 - **Safari**: Open **Safari → Settings → Advanced**, check **Show features for web developers**, then press `Option + Command + E` (or click **Develop → Empty Caches**). This clears web cache without removing cookies, history, or passwords.
 - **Chrome / Brave / Edge / Arc**: Open **Delete Browsing Data**, check **only** *Cached images and files* (leave *Cookies* and *Passwords* unchecked), and confirm.
 - **Firefox**: Go to **Settings → Privacy & Security → Cookies and Site Data → Clear Data**, and check **only** *Temporary cached files and pages*.
+
+For full multi-profile instructions across Safari, Chrome, Arc, Brave, Edge, Vivaldi, and Firefox—including the second profile cache layer inside `~/Library/Application Support`—see our dedicated guide on [how to clear browser cache on a Mac without losing logins](/guides/how-to-clear-browser-cache-on-mac/).
 
 ### Step 4: Clean developer caches with their official commands
 
