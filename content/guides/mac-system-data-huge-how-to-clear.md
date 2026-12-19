@@ -1,17 +1,19 @@
 ---
-title: Mac "System Data" Is Huge: What It Is and How to Clear It Safely
-description: Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot & coresymbolicationd limits, and real Mac numbers.
+title: How to Clear System Data on Mac: Fix Huge Storage (2026)
+description: Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots & coresymbolicationd, and compare safe tools.
 target_query: how to clear system data on mac
 category: Mac Storage
 date: 2026-12-06
-updated: 2026-12-17
+updated: 2026-12-19
+alt_de: mac-systemdaten-und-cache-sicher-loeschen
+alt_ja: mac-system-data-huge-how-to-clear
 image: /assets/screens/en-space.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
 
-**macOS "System Data" is a catch-all bucket for everything that does not fit neatly into Applications, Documents, Photos, or Mail—combining user-space caches, app containers, and developer files inside `~/Library` with OS-managed APFS local snapshots, pending macOS updates, and protected system caches.** You can safely reclaim the user-space portion right now using Finder and System Settings—or visually with a sandboxed Mac App Store tool like **CleanBit** ([Try CleanBit on the Mac App Store](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8) — unlimited free scan and first 2 cleans free) so you see what every item is before confirming. The OS-managed portion (APFS snapshots and protected `/System` caches) sits outside the App Sandbox and should be left to macOS or Apple's own built-in tools.
+**To clear huge "System Data" on a Mac safely, split what you can remove inside your home folder (`~/Library/Caches`, uninstalled app leftovers, old `.dmg` installers, and Xcode/developer caches) from what macOS manages itself (APFS local Time Machine snapshots, pending macOS updates, and `/System/Library/Caches`).** Start with the 5 no-Terminal Finder steps below—or inspect everything visually first with a sandboxed Mac App Store cleaner like **CleanBit** ([Try CleanBit free on the Mac App Store](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8) — unlimited free scan and first 2 cleans free) so every item shows what it is before you confirm. Never run blind `sudo rm -rf` on `/System` or root `/Library` folders.
 
-When **System Settings → General → Storage** shows 80 GB, 150 GB, or 250+ GB of gray **System Data**, the biggest mistake people make is assuming one magic button or one `sudo rm -rf` command will fix it. Because System Data mixes safe-to-clear home-folder clutter with system-protected files, the fastest and safest approach is to separate **what you can clear in Finder** from **what only macOS itself controls**.
+When **System Settings → General → Storage** shows 80 GB, 150 GB, or 200+ GB of gray **System Data** on a MacBook or desktop Mac, the biggest mistake is assuming one button or one Terminal command clears all of it. Separating **user-space clutter** from **OS-managed storage** prevents broken apps and tells you within two minutes where the missing gigabytes actually live.
 
 > [!TIP]
 > **Want to see where your home-folder gigabytes went without deleting anything?** Use our zero-install, 100% read-only [Mac Disk Check audit script generator](/tools/disk-check/) (includes `du`, `tmutil listlocalsnapshots /`, and `symbolscache status`—zero delete commands), or run a free **Smart Scan** and **Space Analysis** in **[CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**.
@@ -30,12 +32,12 @@ Apple does not show a breakdown inside the **System Data** bar, which is why it 
 
 To show how quickly user-space files inflate what people perceive as "System Data" or "Other" storage, here is what we measured on **one developer Mac** (read-only engine scan plus separate `du` totals):
 
-- **CleanBit read-only Smart Scan engine** discovered **152.45 GB** across built-in rules and marked **108.91 GB** as safely cleanable in 7.9 seconds:
-  - **Everyday caches:** **5.88 GB** of user App Caches (`~/Library/Caches`) + **4.79 GB** of Chrome Disk Cache
-  - **Xcode & iOS Simulators:** **25.86 GB** of `DerivedData`, **33.19 GB** of old `iOS DeviceSupport` (**18.86 GB** cleanable while keeping the 2 newest), **32.07 GB** of shut-down Simulator caches, and **3.85 GB** of SwiftUI Preview data
-  - **Package managers:** **10.58 GB** of `uv` cache, **4.32 GB** of `npm` cache, **611.2 MB** of Bun cache, **456.3 MB** of Homebrew downloads, and **7.69 GB** of `pnpm` store (listed as Info Only—clean with `pnpm store prune`)
-  - **AI coding tools & models:** **1.03 GB** of old Claude Code versions (**667 MB** cleanable) + **19.05 GB** of Hugging Face models (listed as Info Only, never deleted)
-- **Separate `du` totals on the same Mac** (total directory size, not blind-delete totals): **67.4 GB** across 307 `node_modules` folders, **49.5 GB** in `CoreSimulator/Devices`, **4.8 GB** in `~/.codex`, **4.5 GB** in VS Code Application Support, and **1.7 GB** in `~/.claude`.
+- **CleanBit read-only Smart Scan engine** discovered **180.02 GB** across built-in rules and marked **108.71 GB** as safely cleanable in 10.5 seconds:
+  - **Everyday caches:** **7.54 GB** of user App Caches (`~/Library/Caches`) + **4.99 GB** of Chrome Disk Cache
+  - **Xcode & iOS Simulators:** **34.55 GB** of `DerivedData`, **40.21 GB** of old `iOS DeviceSupport` (**25.9 GB** cleanable while keeping the 2 newest), **41.53 GB** of Simulator device caches (**14.6 GB** cleanable from shut-down simulators while active ones stayed locked), and **2.5 GB** of Xcode Archives (Review tier)
+  - **Package managers:** **13.82 GB** of `uv` cache, **4.38 GB** of `npm` cache, **829.1 MB** of Bun cache, **625.1 MB** of Swift Package Manager cache (**564.1 MB** cleanable), **456.3 MB** of Homebrew downloads, and **7.69 GB** of `pnpm` store (listed as Info Only—clean with `pnpm store prune`)
+  - **AI coding tools & models:** **1.03 GB** of old Claude Code versions (**667 MB** cleanable), **57.5 MB** of Claude Desktop cache, and **19.05 GB** of Hugging Face models (listed as Info Only, never deleted)
+- **Separate `du` totals on the same Mac** (total directory size occupied, not blind-delete totals): **66.8 GB** across 314 `node_modules` folders, **66.4 GB** in `CoreSimulator/Devices`, **4.9 GB** in VS Code Application Support, **4.8 GB** in `~/.codex`, and **1.5 GB** in `~/.claude`.
 
 Even if you are not a developer, everyday caches, browser profiles, uninstalled app folders in `~/Library/Application Support`, and forgotten Messages/Mail attachments routinely add up to 20–60 GB on their own.
 
@@ -140,8 +142,8 @@ Instead of lumping files into an opaque "System Junk" number, CleanBit lets you 
 ## Related Guides & Comparisons
 
 - Looking for a full Mac storage cleanup checklist, oversized files, or byte-identical duplicates? Follow [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](/guides/how-to-free-up-disk-space-on-mac/), [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](/guides/how-to-find-large-files-on-mac/), and [How to Find and Remove Duplicate Files on a Mac Safely (2026)](/guides/how-to-find-and-remove-duplicate-files-on-mac/).
-- Need to pick a tool across free, open-source, or App Store options? Compare them in [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/), [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/), [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/), [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/), and [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/).
-- Removing old apps or clearing browser caches without losing logins? Follow [How to Uninstall Apps on a Mac Completely](/guides/how-to-uninstall-apps-on-mac-completely/) and [How to Clear Browser Cache on a Mac Without Losing Logins (2026)](/guides/how-to-clear-browser-cache-on-mac/).
+- Need to pick a safe Mac disk cleaner across App Store, one-time purchase, developer, or free options? Compare them in [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps](/guides/best-disk-cleaners-mac-app-store/), [Best Mac Developer Disk Cleaners (2026): Xcode, Node & CLI](/guides/best-developer-disk-cleaners-mac/), [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/), [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/), and [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/).
+- Want exact rules on caches, uninstall leftovers, or browser storage? See [Is `~/Library/Caches` Safe to Delete on Mac? (2026 Guide)](/guides/is-it-safe-to-delete-library-caches-mac/), [How to Uninstall Apps on a Mac Completely](/guides/how-to-uninstall-apps-on-mac-completely/), and [How to Clear Browser Cache on a Mac Without Losing Logins (2026)](/guides/how-to-clear-browser-cache-on-mac/).
 - Want to audit your drive from Terminal right now with zero installs? Generate a custom read-only script with the [Mac Disk Check Audit Generator](/tools/disk-check/).
 - Looking for another language? Read [Mac Systemdaten bereinigen & Cache sicher leeren (Deutsch)](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/) or [Mac の「システムデータ」を減らす安全な方法（日本語）](/ja/guides/mac-system-data-huge-how-to-clear/).
 

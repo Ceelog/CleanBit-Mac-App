@@ -7,11 +7,32 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
-      <title>Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely</title>
+      <title>How to Clear System Data on Mac: Fix Huge Storage (2026)</title>
+      <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots &amp; coresymbolicationd, and compare safe tools.</description>
+    </item>
+    <item>
+      <title>Is ~/Library/Caches Safe to Delete on Mac? (2026 Guide)</title>
       <link>https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Yes—most files inside ~/Library/Caches are safe to clear on macOS, if you skip running apps and leave /Library/Caches alone. Includes commands and real Mac numbers.</description>
+      <description>Yes—most ~/Library/Caches folders are safe to clear on Mac, but leave /Library/Caches alone. See what to skip, safe Finder steps, Terminal commands &amp; real data.</description>
+    </item>
+    <item>
+      <title>Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</title>
+      <link>https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Compare 7 sandboxed Mac App Store disk cleaners (2026)—CleanBit, CleanMyMac, DaisyDisk &amp; free picks. No root helpers, one-time purchase options &amp; safety tiers.</description>
+    </item>
+    <item>
+      <title>Best Mac Developer Disk Cleaners (2026): Xcode, Node &amp; CLI</title>
+      <link>https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Compare 7 CLI &amp; GUI developer disk cleaners for Mac (2026)—Xcode DerivedData, node_modules, Docker &amp; AI caches, with sandboxed App Store, free &amp; MIT picks.</description>
     </item>
     <item>
       <title>How to Clear Browser Cache on a Mac (Safari, Chrome, Arc, Brave &amp; Firefox) Without Losing Logins (2026)</title>
@@ -19,13 +40,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-clear-browser-cache-on-mac/</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
       <description>Clear browser cache on a Mac in Safari, Chrome, Arc, Brave, Edge, Vivaldi, and Firefox—freeing gigabytes of disk space without deleting cookies or logins.</description>
-    </item>
-    <item>
-      <title>Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</title>
-      <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Mac System Data taking 100+ GB? Learn what lives inside System Data, Finder steps without Terminal, APFS snapshot &amp; coresymbolicationd limits, and real Mac numbers.</description>
     </item>
     <item>
       <title>How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</title>
@@ -63,13 +77,6 @@
       <description>Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.</description>
     </item>
     <item>
-      <title>Best Disk Cleaners on the Mac App Store (2026): Sandboxed, No Root &amp; One-Time Purchase Options</title>
-      <link>https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Compare 7 sandboxed Mac App Store disk cleaners (2026)—including one-time purchase, free, and CleanMyMac or DaisyDisk alternatives with no root required.</description>
-    </item>
-    <item>
       <title>Best CleanMyMac Alternatives for Mac (2026): Sandboxed, One-Time Purchase &amp; Open-Source Options</title>
       <link>https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</guid>
@@ -82,13 +89,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/best-free-mac-cleaners/</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
       <description>Compare the best free Mac cleaners in 2026—macOS Storage, Pearcleaner, AppCleaner, OnyX, GrandPerspective, Mole, and CleanBit&#39;s free scan + 2 free cleans.</description>
-    </item>
-    <item>
-      <title>Best Tools to Clean Up Developer Disk Space on a Mac (2026): Xcode, node_modules &amp; Docker (CLI &amp; GUI)</title>
-      <link>https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Compare the best CLI and GUI developer disk cleaners for Mac (2026) for Xcode DerivedData, node_modules, Docker, and AI caches—with safety tiers and real Mac data.</description>
     </item>
     <item>
       <title>Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It</title>

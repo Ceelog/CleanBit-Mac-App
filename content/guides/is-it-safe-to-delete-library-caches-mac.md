@@ -1,19 +1,22 @@
 ---
-title: Is It Safe to Delete ~/Library/Caches on a Mac? How to Clear Cache Safely
-description: Yes—most files inside ~/Library/Caches are safe to clear on macOS, if you skip running apps and leave /Library/Caches alone. Includes commands and real Mac numbers.
+title: Is ~/Library/Caches Safe to Delete on Mac? (2026 Guide)
+description: Yes—most ~/Library/Caches folders are safe to clear on Mac, but leave /Library/Caches alone. See what to skip, safe Finder steps, Terminal commands & real data.
 target_query: clear cache mac
 category: Mac Storage
 date: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-19
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All measurements were taken on a real developer Mac.
 ---
 
-**Yes—most subfolders inside `~/Library/Caches` are safe to delete on a Mac, as long as you quit running apps first, remove only the contents inside (never the `Caches` folder itself), and skip Apple system caches and sensitive tool data.** Apps automatically recreate their cache files the next time you open them, so the only normal side effect is a slightly slower first launch or re-downloading cached assets.
+**Yes—most third-party folders inside `~/Library/Caches` (your user folder) are safe to delete on a Mac after you quit running apps, as long as you leave `/Library/Caches` and `/System/Library/Caches` alone and never delete the `Caches` folder itself.** Apps rebuild their caches automatically on next launch, while passwords, bookmarks, and personal documents stay untouched—or you can preview every cache group visually with a sandboxed Mac App Store tool like **CleanBit** ([Try CleanBit free on the Mac App Store](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8) — unlimited free scan and first 2 cleans free) that automatically locks running apps' caches before you confirm.
 
-What you should **not** touch are macOS's system-wide `/Library/Caches` and `/System/Library/Caches` folders—macOS manages those itself. Also keep expectations realistic: clearing cache reclaims disk space, **not** RAM or CPU performance; in fact, rebuilding caches can briefly use a little extra disk and network activity right after cleanup.
+What you should **not** touch are macOS's root-level `/Library/Caches` and `/System/Library/Caches` directories—macOS manages those itself. Also keep expectations realistic: clearing cache reclaims disk space, **not** RAM or CPU speed; in fact, rebuilding caches can briefly use a little extra disk and network activity right after cleanup.
 
-On one developer Mac we measured using CleanBit's scan engine, general **App Caches** inside `~/Library/Caches` held **5.42 GB across 65 items**, **Chrome Disk Cache** (`~/Library/Caches/Google/Chrome`) held **4.37 GB**, and dedicated developer caches living under `~/Library/Caches` added over **1.2 GB** more (including 575 MB for Swift Package Manager, 379.7 MB of Homebrew downloads, 261.7 MB of `pip` cache, and 24.1 MB of `pnpm` metadata). Even so, `~/Library/Caches` was only a slice of the **124.29 GB** scanned on that machine—far smaller than `iOS DeviceSupport` (24.1 GB `du`), `CoreSimulator/Devices` (43.0 GB `du`), Xcode `DerivedData` (15.3 GB `du`), and old `node_modules` folders (66.3 GB `du`). Always measure first so you know whether caches are actually where your storage went.
+> [!TIP]
+> **Prefer to inspect before deleting?** Generate a zero-install, 100% read-only audit command with our [Mac Disk Check script generator](/tools/disk-check/), or run a free **Smart Scan** in **[CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)** (running-app caches are locked automatically).
+
+On one developer Mac we measured using CleanBit's read-only scan engine, general **App Caches** inside `~/Library/Caches` held **7.54 GB across 79 items**, **Chrome Disk Cache** (`~/Library/Caches/Google/Chrome`) held **4.99 GB**, and dedicated developer caches living under `~/Library/Caches` added over **1.3 GB** more (including 625.1 MB for Swift Package Manager, 456.3 MB of Homebrew downloads, 284.1 MB of `pip` cache, and 24.1 MB of `pnpm` metadata). Even so, `~/Library/Caches` was only a slice of the **180.02 GB** discovered (**108.71 GB** safely cleanable) on that machine—far smaller than `iOS DeviceSupport` (37.4 GB `du`), `CoreSimulator/Devices` (66.4 GB `du`), Xcode `DerivedData` (32.2 GB `du`), and old `node_modules` folders (66.8 GB `du`). Always measure first so you know whether caches are actually where your storage went.
 
 ## 1. Check how much space `~/Library/Caches` uses (read-only)
 
@@ -101,7 +104,7 @@ pnpm store prune
 
 ### What if `~/Library/Caches` is only a few gigabytes?
 
-On many Macs—especially developer or AI-coding machines—`~/Library/Caches` is not the main reason storage is full. If your disk is still tight after checking caches, check our dedicated guides on [how to uninstall apps on a Mac completely (and remove leftover files)](/guides/how-to-uninstall-apps-on-mac-completely/), [why macOS "System Data" is huge and how to clear it safely](/guides/mac-system-data-huge-how-to-clear/), [whether Xcode `DerivedData` is safe to delete](/guides/is-xcode-deriveddata-safe-to-delete/), [cleaning `iOS DeviceSupport` and Xcode Simulators](/guides/ios-devicesupport-and-simulators-disk-space-mac/), [finding and deleting old `node_modules` folders](/guides/how-to-find-and-delete-old-node-modules-on-mac/), [removing leftover Claude Code git worktrees](/guides/claude-code-worktrees-disk-space-mac/), [tracking down Claude Code, Cursor, and Codex disk space](/guides/claude-code-cursor-codex-disk-space-mac/), or compare options in our [best free Mac cleaners (2026)](/guides/best-free-mac-cleaners/) and [best Mac App Store disk cleaners guide](/guides/best-disk-cleaners-mac-app-store/) (German readers: [Mac Systemdaten bereinigen & Cache sicher leeren](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)).
+On many Macs—especially developer or AI-coding machines—`~/Library/Caches` is not the main reason storage is full. If your disk is still tight after checking caches, check our dedicated guides on [how to clear System Data on a Mac safely](/guides/mac-system-data-huge-how-to-clear/), [how to uninstall apps on a Mac completely (and remove leftover files)](/guides/how-to-uninstall-apps-on-mac-completely/), [whether Xcode `DerivedData` is safe to delete](/guides/is-xcode-deriveddata-safe-to-delete/), [cleaning `iOS DeviceSupport` and Xcode Simulators](/guides/ios-devicesupport-and-simulators-disk-space-mac/), [finding and deleting old `node_modules` folders](/guides/how-to-find-and-delete-old-node-modules-on-mac/), [removing leftover Claude Code git worktrees](/guides/claude-code-worktrees-disk-space-mac/), [tracking down Claude Code, Cursor, and Codex disk space](/guides/claude-code-cursor-codex-disk-space-mac/), or compare tools in [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps](/guides/best-disk-cleaners-mac-app-store/), [Best Mac Developer Disk Cleaners (2026): Xcode, Node & CLI](/guides/best-developer-disk-cleaners-mac/), and [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/) (German readers: [Mac Systemdaten bereinigen & Cache sicher leeren](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)).
 
 ## 4. How CleanBit handles `~/Library/Caches` (and its sandbox boundaries)
 
@@ -114,6 +117,10 @@ I'm the developer of **CleanBit**, a sandboxed Mac App Store disk space cleaner 
 - **Clear deletion control & honest sandbox limits**: Recommended caches are deleted permanently by default so disk space returns right away (or you can switch Recommended items to move to Trash in Settings), while Review items always move to the Trash. Because CleanBit runs inside Apple's App Sandbox with no root privileges and no background helper daemon, it **never touches `/Library/Caches`, `/System/Library/Caches`, `/private/tmp`, APFS local snapshots, or iCloud Drive synced files**.
 
 ![CleanBit Smart Scan showing App Caches, Browser Caches, and impact notes before confirmation](/assets/screens/en-smart-scan.webp "CleanBit labels every cache group with plain-language impact notes and automatically locks caches belonging to running apps.")
+
+**Pricing:** Unlimited Smart Scan, Space Analysis, Large Files, and Duplicate inspection—plus your **first 2 cleans**—are **free** on the Mac App Store (v1.0.2, 9 languages, macOS 15+). Unlimited cleaning is optional at **$4.99/month**, **$19.99/year**, or **$29.99 lifetime** (one-time purchase).
+
+**[Download CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**
 
 ## Frequently Asked Questions
 
