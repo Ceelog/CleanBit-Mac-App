@@ -1,17 +1,20 @@
 ---
-title: iOS DeviceSupport and Simulators Taking 40 GB? What You Can Safely Remove
-description: Reclaim tens of gigabytes from Xcode iOS DeviceSupport and CoreSimulator on macOS. Includes real Mac measurements, safe xcrun simctl commands, and cleanup limits.
+title: Delete Xcode iOS DeviceSupport & CoreSimulator Safely (2026)
+description: What is CoreSimulator on Mac, and is iOS DeviceSupport safe to delete? Clean 40+ GB with xcrun simctl commands, real Mac data, and sandboxed limits.
 target_query: ios devicesupport delete
 category: Developer Storage
 date: 2026-11-22
-updated: 2026-11-26
+updated: 2026-12-20
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All measurements were taken on a real developer Mac.
 ---
 
-**Yes—older `iOS DeviceSupport` folders and unused Simulator runtimes, devices, and caches are usually safe to remove, and they often reclaim far more space than `DerivedData`.** Every physical iPhone or iPad OS version you debug adds several gigabytes of symbol files, while each Xcode upgrade leaves behind old Simulator devices and system caches that never clean themselves up.
+**Yes—older `iOS DeviceSupport` folders and unused Xcode `CoreSimulator` caches, unavailable devices, and old OS runtimes are safe to delete, and they often reclaim more Mac storage than `DerivedData`.** Every physical iOS version you debug leaves multi-gigabyte debug symbols behind, while Xcode upgrades accumulate old Simulator devices and system caches that macOS never prunes automatically—you can clean them manually with `xcrun simctl` below or inspect your home-folder Xcode caches visually first with a sandboxed Mac App Store cleaner like **CleanBit** ([Try CleanBit free on the Mac App Store](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8) — unlimited free scan and first 2 cleans free).
 
-On one developer Mac we measured (read-only `du`), **`~/Library/Developer/Xcode/iOS DeviceSupport` occupied 24.1 GB** and **`~/Library/Developer/CoreSimulator/Devices` occupied 43.0 GB**—more than four times the 15.3 GB sitting in `DerivedData` on the same machine. Keep in mind that `du` reports total folder size, not how much is safe to delete blindly: active simulators hold your test app data, and deleting the DeviceSupport version matching your current test phone forces Xcode to re-copy symbols next time you plug it in.
+> [!TIP]
+> **Want to see how much space Xcode, `CoreSimulator`, and `iOS DeviceSupport` use before touching anything?** Generate a 100% read-only audit command with our [Mac Disk Check script generator](/tools/disk-check/), or run a free **Smart Scan** in **[CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)** (the 2 newest DeviceSupport versions and active simulators are locked automatically).
+
+On one developer Mac we measured (read-only `du`), **`~/Library/Developer/CoreSimulator/Devices` occupied 66.4 GB** and **`~/Library/Developer/Xcode/iOS DeviceSupport` occupied 37.4 GB**—together more than three times the **32.2 GB** sitting in `DerivedData` on the same machine. Keep in mind that `du` reports total folder size occupied, not how much is safe to delete blindly: active simulators hold your test app data, and deleting the DeviceSupport version matching your current test iPhone forces Xcode to re-copy symbols next time you plug it in.
 
 ## 1. Measure Xcode device and simulator storage first (read-only)
 
@@ -40,7 +43,9 @@ And to list your individual Simulator devices, including unavailable ones left o
 xcrun simctl list devices
 ```
 
-## 2. What lives in each folder—and what is safe to remove
+## 2. What is CoreSimulator on Mac—and what is safe to remove?
+
+**CoreSimulator** is Apple's background framework (`~/Library/Developer/CoreSimulator` plus system runtime images under `/Library/Developer/CoreSimulator`) that creates and runs virtual iPhone, iPad, Apple Watch, Apple TV, and Apple Vision Pro devices for Xcode. Each virtual device gets its own simulated filesystem, caches, and logs, while each installed iOS/watchOS/visionOS runtime disk image adds another 7–10 GB.
 
 | Location | What lives inside | Safe to delete? | What happens after removal |
 |---|---|---|---|
@@ -96,16 +101,19 @@ Delete a specific unused runtime by its UUID (or remove them via **Xcode → Set
 xcrun simctl runtime delete <RUNTIME_UUID>
 ```
 
-You can also ask Xcode to prune unused runtimes that haven't been used in over a set number of days:
+You can also ask Xcode to preview or prune unused runtimes that haven't been used in over a set number of days:
 
 ```bash
-# Preview/remove runtimes unused for more than 30 days
+# Preview runtimes unused for more than 90 days (read-only dry run)
+xcrun simctl runtime delete --notUsedSinceDays 90 --dry-run
+
+# Remove runtimes unused for more than 30 days
 xcrun simctl runtime delete --notUsedSinceDays 30
 ```
 
 ### Clear SwiftUI Preview caches and shared Simulator caches
 
-On the developer Mac we measured, `~/Library/Developer/Xcode/UserData/Previews` held **3.44 GB** on its own. After quitting Xcode and Simulator:
+On Macs with active SwiftUI projects, `~/Library/Developer/Xcode/UserData/Previews` can quietly accumulate several gigabytes of preview simulators and caches. After quitting Xcode and Simulator:
 
 ```bash
 xcrun simctl --set previews delete all
@@ -115,18 +123,22 @@ rm -rf ~/Library/Developer/CoreSimulator/Caches/*
 > [!WARNING]
 > Avoid running `rm -rf ~/Library/Developer/CoreSimulator/Devices/*` directly while `CoreSimulatorService` is running. Deleting device UUID folders behind `simctl`'s back can leave Xcode unable to boot simulators until you reboot or run `killall -9 com.apple.CoreSimulator.CoreSimulatorService`. Always use `xcrun simctl delete` to remove whole simulators.
 
-For the rest of your Xcode and developer footprint, check our guides on [whether Xcode `DerivedData` is safe to delete](/guides/is-xcode-deriveddata-safe-to-delete/), [whether `~/Library/Caches` is safe to delete on a Mac](/guides/is-it-safe-to-delete-library-caches-mac/), [finding and deleting old `node_modules` folders](/guides/how-to-find-and-delete-old-node-modules-on-mac/), and [cleaning Claude Code, Cursor, and Codex disk space on macOS](/guides/claude-code-cursor-codex-disk-space-mac/), or compare CLI and GUI tools in our [developer disk cleaners guide for Mac](/guides/best-developer-disk-cleaners-mac/).
+For the rest of your Mac and developer storage footprint, check our guides on [whether Xcode `DerivedData` is safe to delete](/guides/is-xcode-deriveddata-safe-to-delete/), [how to clear System Data on a Mac safely](/guides/mac-system-data-huge-how-to-clear/), [how to free up disk space on a Mac step by step](/guides/how-to-free-up-disk-space-on-mac/), [whether `~/Library/Caches` is safe to delete](/guides/is-it-safe-to-delete-library-caches-mac/), [how to clear browser cache on a Mac without losing logins](/guides/how-to-clear-browser-cache-on-mac/), [finding and deleting old `node_modules` folders](/guides/how-to-find-and-delete-old-node-modules-on-mac/), and [cleaning Claude Code, Cursor, and Codex disk space](/guides/claude-code-cursor-codex-disk-space-mac/), or compare tools in [Best Mac Developer Disk Cleaners (2026)](/guides/best-developer-disk-cleaners-mac/) and [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps](/guides/best-disk-cleaners-mac-app-store/).
 
 ## 4. What CleanBit cleans—and what stays manual
 
-I'm the developer of **CleanBit**, a sandboxed Mac App Store disk space cleaner for macOS 15+. CleanBit handles the repetitive home-folder Xcode caches automatically with strict guards, while staying transparent about what requires `xcrun simctl` or Xcode Settings:
+I'm the developer of **CleanBit**, a sandboxed Mac App Store disk space cleaner for macOS 15+. CleanBit handles repetitive home-folder Xcode caches automatically with strict guards, while staying transparent about what requires `xcrun simctl` or Xcode Settings:
 
-- **Old DeviceSupport Versions (Recommended)**: Scans `iOS`, `macOS`, `watchOS`, `tvOS`, `visionOS`, and `xrOS` DeviceSupport folders, blocks cleanup while Xcode is running, and **automatically keeps the 2 most recently modified versions** per platform. On the developer Mac we measured, CleanBit found 4 `iOS DeviceSupport` folders, locked the 2 newest, and marked **12.76 GB** as safely cleanable.
-- **Caches Inside Simulator Devices (Recommended)**: Reads each simulator's `device.plist` and **only cleans simulators verified as shut down (`state == 1`)**, targeting only five regenerable cache/diagnostic paths (`Library/Caches`, `MobileAsset/AssetsV2`, `var/db/diagnostics`, `var/db/uuidtext`, and `PRBPosterExtensionDataStore`) so your installed simulator apps and test data remain untouched. On the same developer Mac, CleanBit found 30 cache entries (25.6 GB), blocked 15 from non-shutdown simulators, and marked **9.29 GB** as safely cleanable.
-- **Simulator Caches & SwiftUI Preview Data (Recommended)**: Cleans `CoreSimulator/Caches` and `Xcode/UserData/Previews` (3.44 GB on our measured Mac) when Xcode and Simulator are closed.
-- **What CleanBit deliberately leaves to `xcrun simctl` / Xcode**: Because CleanBit runs inside Apple's App Sandbox without root access, it cannot delete system-level Simulator runtime disk images under `/Library/Developer/CoreSimulator`, and it does not delete entire Simulator devices (so it won't wipe your test app state). Use `xcrun simctl runtime delete` and `xcrun simctl delete unavailable` above for those.
+- **Old DeviceSupport Versions (Recommended)**: Scans `iOS`, `macOS`, `watchOS`, `tvOS`, `visionOS`, and `xrOS` DeviceSupport folders, blocks cleanup while Xcode is running, and **automatically keeps the 2 most recently modified versions** per platform. On one developer Mac we measured (180.02 GB discovered / 108.71 GB cleanable in 10.5 seconds), CleanBit found 6 `iOS DeviceSupport` folders (**40.21 GB**), locked the 2 newest, and marked **25.9 GB** as safely cleanable.
+- **Caches Inside Simulator Devices (Recommended)**: Reads each simulator's `device.plist` and **only cleans simulators verified as shut down (`state == 1`)**, targeting only five regenerable cache/diagnostic paths (`Library/Caches`, `MobileAsset/AssetsV2`, `var/db/diagnostics`, `var/db/uuidtext`, and `PRBPosterExtensionDataStore`) so your installed simulator apps and test data remain untouched. On the same developer Mac, CleanBit found 45 simulator cache entries (**41.53 GB**), blocked 20 from non-shutdown simulators, and marked **14.6 GB** as safely cleanable.
+- **Simulator Caches & SwiftUI Preview Data (Recommended)**: Cleans `CoreSimulator/Caches` and `Xcode/UserData/Previews` when Xcode and Simulator are closed, alongside `DerivedData` (**34.55 GB** cleanable on that machine) and `Xcode Archives` (**2.5 GB**, Review tier, always moved to Trash).
+- **What CleanBit deliberately leaves to `xcrun simctl` / Xcode**: Because CleanBit runs inside Apple's App Sandbox without root access or a background helper daemon, it cannot delete system-level Simulator runtime disk images under `/Library/Developer/CoreSimulator`, and it does not delete entire Simulator devices (so it won't wipe your test app state). Use `xcrun simctl runtime delete` and `xcrun simctl delete unavailable` above for those.
 
 ![CleanBit Smart Scan showing Xcode DerivedData, Old iOS DeviceSupport, and Simulator caches with impact notes](/assets/screens/en-smart-scan.webp "CleanBit locks the 2 newest DeviceSupport versions and active simulators automatically, explaining the impact before you confirm.")
+
+**Pricing:** Unlimited Smart Scan, Space Analysis, Large Files, and Duplicate inspection—plus your **first 2 cleans**—are **free** on the Mac App Store (v1.0.2, 9 languages, macOS 15+). Unlimited cleaning is optional at **$4.99/month**, **$19.99/year**, or **$29.99 lifetime** (one-time purchase).
+
+**[Download CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**
 
 ## Frequently Asked Questions
 

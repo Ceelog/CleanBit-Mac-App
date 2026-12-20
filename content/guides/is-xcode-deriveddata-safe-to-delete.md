@@ -1,17 +1,20 @@
 ---
-title: Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It
-description: Yes, Xcode DerivedData is safe to delete. Learn what lives inside DerivedData, what actually happens after removing it, and how to clean Xcode caches safely.
+title: Is Xcode DerivedData Safe to Delete? How to Clean It (2026)
+description: Yes—Xcode DerivedData is safe to delete on Mac. See what's inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data.
 target_query: is deriveddata safe to delete
 category: Developer Storage
 date: 2026-11-21
-updated: 2026-11-26
+updated: 2026-12-20
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All measurements were taken on a real developer Mac.
 ---
 
-**Yes—Xcode's `DerivedData` folder is completely safe to delete.** Xcode automatically regenerates everything inside it the next time you open and build a project. The only trade-off is that your next build and index for each project will start from scratch and take longer.
+**Yes—Xcode's `DerivedData` folder is safe to delete after you quit Xcode.** None of your source code or Git history lives in `~/Library/Developer/Xcode/DerivedData`, and Xcode automatically rebuilds everything inside it the next time you open and compile a project—the only trade-off is a slower first build and index. You can remove it in Finder or Terminal below, or preview `DerivedData` alongside your other Xcode caches first with a sandboxed Mac App Store cleaner like **CleanBit** ([Try CleanBit free on the Mac App Store](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8) — unlimited free scan and first 2 cleans free).
 
-On one developer Mac we measured, `~/Library/Developer/Xcode/DerivedData` occupied **15.3 GB** (and adjacent Xcode storage was even larger: **24.1 GB** in `iOS DeviceSupport` and **43.0 GB** in `CoreSimulator/Devices`). Your numbers will differ depending on how many projects and iOS SDKs you work with.
+> [!TIP]
+> **Want to measure all your Xcode folders read-only before deleting anything?** Generate a zero-install Terminal check with our [Mac Disk Check script generator](/tools/disk-check/), or run a free **Smart Scan** in **[CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)** (caches are automatically locked if Xcode is still open).
+
+On one developer Mac we measured, CleanBit's read-only scan engine found **34.55 GB** of safely cleanable `Xcode DerivedData` across 31 project folders (**32.2 GB** via `du`), while adjacent Xcode storage was even larger: **37.4 GB** (`du`) in `iOS DeviceSupport` (**40.21 GB** total / **25.9 GB** cleanable while keeping the 2 newest) and **66.4 GB** (`du`) in `CoreSimulator/Devices` (**41.53 GB** in simulator caches / **14.6 GB** cleanable from shut-down simulators). Your numbers will vary depending on how many projects and iOS SDKs you work with.
 
 ## What is inside `~/Library/Developer/Xcode/DerivedData`?
 
@@ -66,17 +69,21 @@ rm -rf ~/Library/Developer/Xcode/DerivedData/*
 | `Xcode/Archives` | **Review carefully** | Contains `.xcarchive` builds & dSYMs used to symbolicate App Store crash logs—do not delete blindly |
 
 > [!NOTE]
-> `DerivedData` is only one piece of developer storage. Before deleting `Archives`, make sure you no longer need the dSYM files for shipped app versions. For the even larger folders right next to `DerivedData`, see our guide on [safely cleaning `iOS DeviceSupport` and Xcode Simulators](/guides/ios-devicesupport-and-simulators-disk-space-mac/). You can also check [whether it is safe to delete `~/Library/Caches` on a Mac](/guides/is-it-safe-to-delete-library-caches-mac/), [where Claude Code, Cursor, and Codex store disk space on macOS](/guides/claude-code-cursor-codex-disk-space-mac/), [cleaning old `node_modules` folders](/guides/how-to-find-and-delete-old-node-modules-on-mac/), or our side-by-side comparisons of the [best sandboxed disk cleaners on the Mac App Store](/guides/best-disk-cleaners-mac-app-store/) and the [best CLI and GUI developer disk cleaners for Mac](/guides/best-developer-disk-cleaners-mac/).
+> `DerivedData` is only one piece of developer storage. Before deleting `Archives`, make sure you no longer need the dSYM files for shipped app versions. For the even larger folders right next to `DerivedData`, see our guide on [deleting Xcode `iOS DeviceSupport` and `CoreSimulator` safely](/guides/ios-devicesupport-and-simulators-disk-space-mac/). You can also check [how to clear System Data on a Mac safely](/guides/mac-system-data-huge-how-to-clear/), [how to free up disk space on a Mac step by step](/guides/how-to-free-up-disk-space-on-mac/), [whether `~/Library/Caches` is safe to delete](/guides/is-it-safe-to-delete-library-caches-mac/), [how to clear browser cache on a Mac without losing logins](/guides/how-to-clear-browser-cache-on-mac/), [where Claude Code, Cursor, and Codex store disk space](/guides/claude-code-cursor-codex-disk-space-mac/), [cleaning old `node_modules` folders](/guides/how-to-find-and-delete-old-node-modules-on-mac/), or our comparisons of [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps](/guides/best-disk-cleaners-mac-app-store/) and [Best Mac Developer Disk Cleaners (2026): Xcode, Node & CLI](/guides/best-developer-disk-cleaners-mac/).
 
 ## How CleanBit handles Xcode storage
 
-I'm the developer of **CleanBit**, a sandboxed Mac App Store disk space cleaner for macOS 15+. CleanBit separates Xcode folders by risk instead of lumping them together:
+I'm the developer of **CleanBit**, a sandboxed Mac App Store disk space cleaner for macOS 15+. CleanBit separates Xcode folders by risk instead of lumping them together (on the developer Mac we measured, Smart Scan discovered **180.02 GB** total and marked **108.71 GB** as safely cleanable in 10.5 seconds):
 
-- **Recommended** (rebuilds automatically): `Xcode DerivedData`, old `iOS DeviceSupport` versions (keeping the 2 most recent), SwiftUI Preview Data, and caches inside shut-down Simulator devices. Caches of apps that are currently running are blocked automatically.
-- **Review** (not pre-selected, always moved to Trash): `Xcode Archives`, so you don't accidentally wipe shipped build archives.
-- Before confirming, CleanBit splits how much will be permanently deleted vs. moved to the Trash—and you can switch Recommended caches to Trash in Settings if you prefer.
+- **Recommended** (rebuilds automatically): `Xcode DerivedData` (**34.55 GB** on that Mac), old `iOS DeviceSupport` versions (automatically keeping the 2 newest), SwiftUI Preview Data, Xcode Build Products, and caches inside shut-down Simulator devices. Caches of apps that are currently running are blocked automatically.
+- **Review** (not pre-selected, always moved to Trash): `Xcode Archives` (**2.5 GB** across 22 archives on that Mac), so you don't accidentally wipe shipped build archives and dSYMs.
+- **Transparent confirmation & honest sandbox limits**: Before confirming, CleanBit splits how much will be permanently deleted vs. moved to the Trash—and you can switch Recommended caches to Trash in Settings if you prefer. Because CleanBit runs inside Apple's App Sandbox with no root access or background helper daemon, system-level Simulator runtime images under `/Library/Developer/CoreSimulator` remain manual via `xcrun simctl runtime delete` or Xcode Settings.
 
 ![CleanBit Smart Scan showing Xcode DerivedData, Old iOS DeviceSupport, and impact notes](/assets/screens/en-smart-scan.webp "CleanBit Smart Scan explains the impact of each Xcode cache before you confirm.")
+
+**Pricing:** Unlimited Smart Scan, Space Analysis, Large Files, and Duplicate inspection—plus your **first 2 cleans**—are **free** on the Mac App Store (v1.0.2, 9 languages, macOS 15+). Unlimited cleaning is optional at **$4.99/month**, **$19.99/year**, or **$29.99 lifetime** (one-time purchase).
+
+**[Download CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**
 
 ## Frequently Asked Questions
 

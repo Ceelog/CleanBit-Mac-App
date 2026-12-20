@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It — CleanBit</title>
-  <meta name="description" content="Yes, Xcode DerivedData is safe to delete. Learn what lives inside DerivedData, what actually happens after removing it, and how to clean Xcode caches safely." />
+  <title>Is Xcode DerivedData Safe to Delete? How to Clean It (2026) — CleanBit</title>
+  <meta name="description" content="Yes—Xcode DerivedData is safe to delete on Mac. See what&#39;s inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data." />
   <link rel="canonical" href="https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/" />
   <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
@@ -16,18 +16,18 @@
   <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="CleanBit" />
-  <meta property="og:title" content="Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It — CleanBit" />
-  <meta property="og:description" content="Yes, Xcode DerivedData is safe to delete. Learn what lives inside DerivedData, what actually happens after removing it, and how to clean Xcode caches safely." />
+  <meta property="og:title" content="Is Xcode DerivedData Safe to Delete? How to Clean It (2026) — CleanBit" />
+  <meta property="og:description" content="Yes—Xcode DerivedData is safe to delete on Mac. See what&#39;s inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data." />
   <meta property="og:url" content="https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/" />
   <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It — CleanBit" />
-  <meta name="twitter:description" content="Yes, Xcode DerivedData is safe to delete. Learn what lives inside DerivedData, what actually happens after removing it, and how to clean Xcode caches safely." />
+  <meta name="twitter:title" content="Is Xcode DerivedData Safe to Delete? How to Clean It (2026) — CleanBit" />
+  <meta name="twitter:description" content="Yes—Xcode DerivedData is safe to delete on Mac. See what&#39;s inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data." />
   <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
   <meta name="theme-color" content="#111419" />
   <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It","description":"Yes, Xcode DerivedData is safe to delete. Learn what lives inside DerivedData, what actually happens after removing it, and how to clean Xcode caches safely.","datePublished":"2026-11-21","dateModified":"2026-11-26","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/","image":"https://getcleanbit.app/assets/screens/en-smart-scan.webp"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It","item":"https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is Xcode DerivedData Safe to Delete? How to Clean It (2026)","description":"Yes—Xcode DerivedData is safe to delete on Mac. See what's inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data.","datePublished":"2026-11-21","dateModified":"2026-12-20","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/","image":"https://getcleanbit.app/assets/screens/en-smart-scan.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"Is Xcode DerivedData Safe to Delete? How to Clean It (2026)","item":"https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will deleting DerivedData delete my source code or Git history?","acceptedAnswer":{"@type":"Answer","text":"No. Your source code and .git repository live in your project directory, not in ~/Library/Developer/Xcode/DerivedData."}},{"@type":"Question","name":"How often should I clear Xcode DerivedData?","acceptedAnswer":{"@type":"Answer","text":"You don't need to clear it on a strict schedule. Clearing it once every few weeks—or whenever you finish a major project, upgrade Xcode, or see unexplained build glitches—is usually enough."}},{"@type":"Question","name":"Does deleting DerivedData break Swift Package Manager dependencies?","acceptedAnswer":{"@type":"Answer","text":"No, your package list is defined in Package.swift or your .xcodeproj and Package.resolved. Xcode will re-resolve and rebuild packages automatically the next time you open the project (an internet connection may be required if packages are not cached elsewhere)."}}]}</script>
   <script>
   (function(){
@@ -85,20 +85,21 @@
         <div>
           <header class="article-header">
             <div class="badge">Developer Storage</div>
-            <h1>Is Xcode DerivedData Safe to Delete? What Happens and How to Clean It</h1>
-            <p class="article-lead">Yes, Xcode DerivedData is safe to delete. Learn what lives inside DerivedData, what actually happens after removing it, and how to clean Xcode caches safely.</p>
+            <h1>Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h1>
+            <p class="article-lead">Yes—Xcode DerivedData is safe to delete on Mac. See what&#39;s inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data.</p>
             <div class="article-meta">
               <span>CleanBit Developer</span>
               <span>·</span>
-              <span>Updated 2026-11-26</span>
+              <span>Updated 2026-12-20</span>
               <span>·</span>
-              <span>4 min read</span>
+              <span>5 min read</span>
             </div>
           </header>
 
           <div class="prose">
-            <p><strong>Yes—Xcode&#39;s <code>DerivedData</code> folder is completely safe to delete.</strong> Xcode automatically regenerates everything inside it the next time you open and build a project. The only trade-off is that your next build and index for each project will start from scratch and take longer.</p>
-<p>On one developer Mac we measured, <code>~/Library/Developer/Xcode/DerivedData</code> occupied <strong>15.3 GB</strong> (and adjacent Xcode storage was even larger: <strong>24.1 GB</strong> in <code>iOS DeviceSupport</code> and <strong>43.0 GB</strong> in <code>CoreSimulator/Devices</code>). Your numbers will differ depending on how many projects and iOS SDKs you work with.</p>
+            <p><strong>Yes—Xcode&#39;s <code>DerivedData</code> folder is safe to delete after you quit Xcode.</strong> None of your source code or Git history lives in <code>~/Library/Developer/Xcode/DerivedData</code>, and Xcode automatically rebuilds everything inside it the next time you open and compile a project—the only trade-off is a slower first build and index. You can remove it in Finder or Terminal below, or preview <code>DerivedData</code> alongside your other Xcode caches first with a sandboxed Mac App Store cleaner like <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Try CleanBit free on the Mac App Store</a> — unlimited free scan and first 2 cleans free).</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to measure all your Xcode folders read-only before deleting anything?</strong> Generate a zero-install Terminal check with our <a href="/tools/disk-check/">Mac Disk Check script generator</a>, or run a free <strong>Smart Scan</strong> in <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong> (caches are automatically locked if Xcode is still open).</p></aside>
+<p>On one developer Mac we measured, CleanBit&#39;s read-only scan engine found <strong>34.55 GB</strong> of safely cleanable <code>Xcode DerivedData</code> across 31 project folders (<strong>32.2 GB</strong> via <code>du</code>), while adjacent Xcode storage was even larger: <strong>37.4 GB</strong> (<code>du</code>) in <code>iOS DeviceSupport</code> (<strong>40.21 GB</strong> total / <strong>25.9 GB</strong> cleanable while keeping the 2 newest) and <strong>66.4 GB</strong> (<code>du</code>) in <code>CoreSimulator/Devices</code> (<strong>41.53 GB</strong> in simulator caches / <strong>14.6 GB</strong> cleanable from shut-down simulators). Your numbers will vary depending on how many projects and iOS SDKs you work with.</p>
 <h2 id="what-is-inside-librarydeveloperxcodederiveddata">What is inside <code>~/Library/Developer/Xcode/DerivedData</code>?<a class="heading-anchor" href="#what-is-inside-librarydeveloperxcodederiveddata" aria-label="Link to section">#</a></h2>
 <p>Whenever you open a project or workspace in Xcode, it creates a subfolder inside <code>DerivedData</code> containing:</p>
 <ul><li><strong>Build intermediates and compiled binaries</strong> (<code>Build/Intermediates.noindex</code>, <code>Build/Products</code>)</li><li><strong>Code completion and navigation indexes</strong> (<code>Index.noindex</code>)</li><li><strong>Build and test logs</strong> (<code>Logs</code>)</li><li><strong>Resolved Swift Package checkouts</strong> (<code>SourcePackages</code>) when using SwiftPM inside Xcode</li></ul>
@@ -120,11 +121,13 @@
 rm -rf ~/Library/Developer/Xcode/DerivedData/*</code></pre></div>
 <h3 id="option-3-check-other-xcode-folders-carefully">Option 3: Check other Xcode folders carefully<a class="heading-anchor" href="#option-3-check-other-xcode-folders-carefully" aria-label="Link to section">#</a></h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">Folder</th><th style="text-align:left">Safe to delete?</th><th style="text-align:left">What happens</th></tr></thead><tbody><tr><td style="text-align:left"><code>DerivedData</code></td><td style="text-align:left">Yes (rebuilt automatically)</td><td style="text-align:left">Next build &amp; index takes longer</td></tr><tr><td style="text-align:left"><code>iOS DeviceSupport</code> (older versions)</td><td style="text-align:left">Usually yes</td><td style="text-align:left">Xcode re-copies symbols if you reconnect an older iOS device</td></tr><tr><td style="text-align:left"><code>CoreSimulator/Caches</code></td><td style="text-align:left">Yes (when simulators are shut down)</td><td style="text-align:left">Simulator regenerates caches as needed</td></tr><tr><td style="text-align:left"><code>Xcode/Archives</code></td><td style="text-align:left"><strong>Review carefully</strong></td><td style="text-align:left">Contains <code>.xcarchive</code> builds &amp; dSYMs used to symbolicate App Store crash logs—do not delete blindly</td></tr></tbody></table></div>
-<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><code>DerivedData</code> is only one piece of developer storage. Before deleting <code>Archives</code>, make sure you no longer need the dSYM files for shipped app versions. For the even larger folders right next to <code>DerivedData</code>, see our guide on <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">safely cleaning <code>iOS DeviceSupport</code> and Xcode Simulators</a>. You can also check <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether it is safe to delete <code>~/Library/Caches</code> on a Mac</a>, <a href="/guides/claude-code-cursor-codex-disk-space-mac/">where Claude Code, Cursor, and Codex store disk space on macOS</a>, <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">cleaning old <code>node_modules</code> folders</a>, or our side-by-side comparisons of the <a href="/guides/best-disk-cleaners-mac-app-store/">best sandboxed disk cleaners on the Mac App Store</a> and the <a href="/guides/best-developer-disk-cleaners-mac/">best CLI and GUI developer disk cleaners for Mac</a>.</p></aside>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><code>DerivedData</code> is only one piece of developer storage. Before deleting <code>Archives</code>, make sure you no longer need the dSYM files for shipped app versions. For the even larger folders right next to <code>DerivedData</code>, see our guide on <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">deleting Xcode <code>iOS DeviceSupport</code> and <code>CoreSimulator</code> safely</a>. You can also check <a href="/guides/mac-system-data-huge-how-to-clear/">how to clear System Data on a Mac safely</a>, <a href="/guides/how-to-free-up-disk-space-on-mac/">how to free up disk space on a Mac step by step</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a>, <a href="/guides/how-to-clear-browser-cache-on-mac/">how to clear browser cache on a Mac without losing logins</a>, <a href="/guides/claude-code-cursor-codex-disk-space-mac/">where Claude Code, Cursor, and Codex store disk space</a>, <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">cleaning old <code>node_modules</code> folders</a>, or our comparisons of <a href="/guides/best-disk-cleaners-mac-app-store/">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</a> and <a href="/guides/best-developer-disk-cleaners-mac/">Best Mac Developer Disk Cleaners (2026): Xcode, Node &amp; CLI</a>.</p></aside>
 <h2 id="how-cleanbit-handles-xcode-storage">How CleanBit handles Xcode storage<a class="heading-anchor" href="#how-cleanbit-handles-xcode-storage" aria-label="Link to section">#</a></h2>
-<p>I&#39;m the developer of <strong>CleanBit</strong>, a sandboxed Mac App Store disk space cleaner for macOS 15+. CleanBit separates Xcode folders by risk instead of lumping them together:</p>
-<ul><li><strong>Recommended</strong> (rebuilds automatically): <code>Xcode DerivedData</code>, old <code>iOS DeviceSupport</code> versions (keeping the 2 most recent), SwiftUI Preview Data, and caches inside shut-down Simulator devices. Caches of apps that are currently running are blocked automatically.</li><li><strong>Review</strong> (not pre-selected, always moved to Trash): <code>Xcode Archives</code>, so you don&#39;t accidentally wipe shipped build archives.</li><li>Before confirming, CleanBit splits how much will be permanently deleted vs. moved to the Trash—and you can switch Recommended caches to Trash in Settings if you prefer.</li></ul>
+<p>I&#39;m the developer of <strong>CleanBit</strong>, a sandboxed Mac App Store disk space cleaner for macOS 15+. CleanBit separates Xcode folders by risk instead of lumping them together (on the developer Mac we measured, Smart Scan discovered <strong>180.02 GB</strong> total and marked <strong>108.71 GB</strong> as safely cleanable in 10.5 seconds):</p>
+<ul><li><strong>Recommended</strong> (rebuilds automatically): <code>Xcode DerivedData</code> (<strong>34.55 GB</strong> on that Mac), old <code>iOS DeviceSupport</code> versions (automatically keeping the 2 newest), SwiftUI Preview Data, Xcode Build Products, and caches inside shut-down Simulator devices. Caches of apps that are currently running are blocked automatically.</li><li><strong>Review</strong> (not pre-selected, always moved to Trash): <code>Xcode Archives</code> (<strong>2.5 GB</strong> across 22 archives on that Mac), so you don&#39;t accidentally wipe shipped build archives and dSYMs.</li><li><strong>Transparent confirmation &amp; honest sandbox limits</strong>: Before confirming, CleanBit splits how much will be permanently deleted vs. moved to the Trash—and you can switch Recommended caches to Trash in Settings if you prefer. Because CleanBit runs inside Apple&#39;s App Sandbox with no root access or background helper daemon, system-level Simulator runtime images under <code>/Library/Developer/CoreSimulator</code> remain manual via <code>xcrun simctl runtime delete</code> or Xcode Settings.</li></ul>
 <figure class="prose-figure"><img src="/assets/screens/en-smart-scan.webp" alt="CleanBit Smart Scan showing Xcode DerivedData, Old iOS DeviceSupport, and impact notes" loading="lazy" decoding="async" /><figcaption>CleanBit Smart Scan explains the impact of each Xcode cache before you confirm.</figcaption></figure>
+<p><strong>Pricing:</strong> Unlimited Smart Scan, Space Analysis, Large Files, and Duplicate inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store (v1.0.2, 9 languages, macOS 15+). Unlimited cleaning is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 lifetime</strong> (one-time purchase).</p>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
 <h3 id="will-deleting-deriveddata-delete-my-source-code-or-git-history">Will deleting <code>DerivedData</code> delete my source code or Git history?<a class="heading-anchor" href="#will-deleting-deriveddata-delete-my-source-code-or-git-history" aria-label="Link to section">#</a></h3>
 <p>No. Your source code and <code>.git</code> repository live in your project directory, not in <code>~/Library/Developer/Xcode/DerivedData</code>.</p>
@@ -146,22 +149,22 @@ rm -rf ~/Library/Developer/Xcode/DerivedData/*</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/mac-system-data-huge-how-to-clear/">
+          <a class="card guide-card" href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">
                 <div>
-                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>13 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">How to Clear System Data on Mac: Fix Huge Storage (2026)</h3>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>8 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/is-it-safe-to-delete-library-caches-mac/">
+              </a><a class="card guide-card" href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">
                 <div>
-                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>10 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Is ~/Library/Caches Safe to Delete on Mac? (2026 Guide)</h3>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Find &amp; Delete Old node_modules on Mac Safely (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/best-disk-cleaners-mac-app-store/">
+              </a><a class="card guide-card" href="/guides/claude-code-worktrees-disk-space-mac/">
                 <div>
-                  <div class="guide-meta"><span>Buying Guides</span><span>·</span><span>15 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</h3>
+                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>11 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Clean Up Claude Code &amp; Codex Git Worktrees on Mac (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>

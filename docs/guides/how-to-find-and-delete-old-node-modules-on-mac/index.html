@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>How to Find and Delete Old node_modules Folders on a Mac — CleanBit</title>
-  <meta name="description" content="Measure how much space old node_modules folders take on macOS, remove them safely from Terminal, and avoid breaking active or pnpm projects." />
+  <title>How to Find &amp; Delete Old node_modules on Mac Safely (2026) — CleanBit</title>
+  <meta name="description" content="Find and delete old node_modules folders on Mac safely without breaking active, Git-tracked, or pnpm projects. Includes read-only find/du, npkill &amp; GUI." />
   <link rel="canonical" href="https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/" />
   <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/" />
   <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/mac-delete-node-modules/" />
@@ -16,18 +16,18 @@
   <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="CleanBit" />
-  <meta property="og:title" content="How to Find and Delete Old node_modules Folders on a Mac — CleanBit" />
-  <meta property="og:description" content="Measure how much space old node_modules folders take on macOS, remove them safely from Terminal, and avoid breaking active or pnpm projects." />
+  <meta property="og:title" content="How to Find &amp; Delete Old node_modules on Mac Safely (2026) — CleanBit" />
+  <meta property="og:description" content="Find and delete old node_modules folders on Mac safely without breaking active, Git-tracked, or pnpm projects. Includes read-only find/du, npkill &amp; GUI." />
   <meta property="og:url" content="https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/" />
   <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-artifacts.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="How to Find and Delete Old node_modules Folders on a Mac — CleanBit" />
-  <meta name="twitter:description" content="Measure how much space old node_modules folders take on macOS, remove them safely from Terminal, and avoid breaking active or pnpm projects." />
+  <meta name="twitter:title" content="How to Find &amp; Delete Old node_modules on Mac Safely (2026) — CleanBit" />
+  <meta name="twitter:description" content="Find and delete old node_modules folders on Mac safely without breaking active, Git-tracked, or pnpm projects. Includes read-only find/du, npkill &amp; GUI." />
   <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-artifacts.webp" />
   <meta name="theme-color" content="#111419" />
   <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Find and Delete Old node_modules Folders on a Mac","description":"Measure how much space old node_modules folders take on macOS, remove them safely from Terminal, and avoid breaking active or pnpm projects.","datePublished":"2026-11-21","dateModified":"2026-11-26","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/","image":"https://getcleanbit.app/assets/screens/en-artifacts.webp"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Find and Delete Old node_modules Folders on a Mac","item":"https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Find & Delete Old node_modules on Mac Safely (2026)","description":"Find and delete old node_modules folders on Mac safely without breaking active, Git-tracked, or pnpm projects. Includes read-only find/du, npkill & GUI.","datePublished":"2026-11-21","dateModified":"2026-12-20","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/","image":"https://getcleanbit.app/assets/screens/en-artifacts.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Find & Delete Old node_modules on Mac Safely (2026)","item":"https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to delete node_modules on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as the project is not currently running and its package.json (and lockfile) is intact. You will simply need to run npm install (or your package manager's install command) the next time you work on that project."}},{"@type":"Question","name":"Why didn't my free disk space increase immediately after deleting node_modules?","acceptedAnswer":{"@type":"Answer","text":"Two common reasons: if you moved folders to the Trash, space isn't reclaimed until you empty the Trash; and if the project used pnpm, packages are hard-linked to the shared store—run pnpm store prune to free unreferenced packages. macOS may also hold purgeable space or APFS local snapshots temporarily."}},{"@type":"Question","name":"Does deleting node_modules affect global npm packages or Node.js itself?","acceptedAnswer":{"@type":"Answer","text":"No. Project-level node_modules folders only contain dependencies for that specific project. Your Node.js installation, global CLI tools, and source code remain untouched."}}]}</script>
   <script>
   (function(){
@@ -85,20 +85,21 @@
         <div>
           <header class="article-header">
             <div class="badge">Developer Storage</div>
-            <h1>How to Find and Delete Old node_modules Folders on a Mac</h1>
-            <p class="article-lead">Measure how much space old node_modules folders take on macOS, remove them safely from Terminal, and avoid breaking active or pnpm projects.</p>
+            <h1>How to Find &amp; Delete Old node_modules on Mac Safely (2026)</h1>
+            <p class="article-lead">Find and delete old node_modules folders on Mac safely without breaking active, Git-tracked, or pnpm projects. Includes read-only find/du, npkill &amp; GUI.</p>
             <div class="article-meta">
               <span>CleanBit Developer</span>
               <span>·</span>
-              <span>Updated 2026-11-26</span>
+              <span>Updated 2026-12-20</span>
               <span>·</span>
-              <span>4 min read</span>
+              <span>5 min read</span>
             </div>
           </header>
 
           <div class="prose">
-            <p><strong>Yes—you can safely delete <code>node_modules</code> folders in inactive projects on macOS.</strong> Every package inside <code>node_modules</code> can be reinstalled later with <code>npm install</code>, <code>yarn</code>, <code>pnpm install</code>, or <code>bun install</code> as long as your <code>package.json</code> and lockfile are intact.</p>
-<p>If you build side projects or use AI coding tools like Claude Code, Cursor, or Codex, <code>node_modules</code> folders pile up quickly across dozens of folders and <code>git worktree</code> checkouts you no longer open (see our dedicated guides on <a href="/guides/claude-code-worktrees-disk-space-mac/">finding and removing leftover Claude Code git worktrees</a> and <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor, and Codex disk space on macOS</a>). On one developer Mac we measured (macOS home folder, excluding <code>~/Library</code>), there were <strong>304 <code>node_modules</code> folders occupying 66.3 GB</strong> in total—alongside 8 <code>.venv</code> folders (5.1 GB) and 7 <code>.build</code> folders (2.9 GB). Every machine varies widely, so start by measuring your own.</p>
+            <p><strong>Yes—you can safely delete <code>node_modules</code> folders in inactive projects on a Mac as long as <code>package.json</code> and your lockfile remain intact and the folder is not tracked by Git.</strong> You can list old folders read-only in Terminal with <code>find</code> and <code>du</code>, prune interactively with <code>npx npkill</code>, or inspect every project&#39;s size and last-modified date visually with a sandboxed Mac App Store tool like <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Try CleanBit free on the Mac App Store</a> — unlimited free scan and first 2 cleans free) that automatically skips Git-tracked files and moves selected build folders to the Trash.</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to audit <code>node_modules</code>, <code>npm</code>, <code>pnpm</code>, and <code>Bun</code> storage read-only first?</strong> Generate a zero-install inspection snippet with our <a href="/tools/disk-check/">Mac Disk Check script generator</a>, or inspect project build folders visually in <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<p>If you build side projects or use AI coding tools like Claude Code, Cursor, or Codex, <code>node_modules</code> folders pile up quickly across dozens of repos and <code>git worktree</code> checkouts you no longer open (see our dedicated guides on <a href="/guides/claude-code-worktrees-disk-space-mac/">cleaning up leftover Claude Code and Codex git worktrees</a> and <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor, and Codex disk space on macOS</a>). On one developer Mac we measured (read-only <code>du</code> across the home folder, excluding <code>~/Library</code>), there were <strong>314 <code>node_modules</code> folders occupying 66.8 GB</strong> in total—alongside 9 <code>.venv</code> folders (<strong>5.1 GB</strong>), 8 <code>.build</code> folders (<strong>2.5 GB</strong>), a <strong>7.69 GB</strong> <code>pnpm</code> store, <strong>4.38 GB</strong> of <code>npm</code> cache, and <strong>829.1 MB</strong> of <code>Bun</code> cache. (Remember: <code>du</code> shows total space occupied, not what you should delete blindly.) Every machine varies widely, so start by measuring your own.</p>
 <h2 id="1-measure-how-much-space-nodemodules-takes-on-your-mac">1. Measure how much space <code>node_modules</code> takes on your Mac<a class="heading-anchor" href="#1-measure-how-much-space-nodemodules-takes-on-your-mac" aria-label="Link to section">#</a></h2>
 <p>Before deleting anything, run a read-only command to list the largest top-level <code>node_modules</code> directories inside your home folder. Using <code>-prune</code> is important because it stops <code>find</code> from descending into nested <code>node_modules</code> directories and double-counting them:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code>find ~ \( -path ~/Library -o -path ~/.Trash -o -name .git \) -prune -o \
@@ -124,9 +125,11 @@ pnpm store prune</code></pre></div>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code>rm -rf ~/Projects/old-demo/node_modules</code></pre></div>
 <h2 id="5-inspect-and-clean-visually-with-cleanbit">5. Inspect and clean visually with CleanBit<a class="heading-anchor" href="#5-inspect-and-clean-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
 <p>I&#39;m the developer of <strong>CleanBit</strong>, a sandboxed Mac App Store disk space cleaner for macOS 15+. If you don&#39;t want to write <code>find</code> commands or worry about wiping something Git tracks:</p>
-<ul><li><strong>Build Artifacts</strong> scans <code>node_modules</code>, <code>target</code>, <code>.build</code>, <code>.venv</code>, and <code>Pods</code> across the folders you grant and shows <strong>when each project was last modified</strong>.</li><li>Anything tracked by Git is automatically skipped, and recently modified folders are flagged as in use.</li><li>Project build folders are categorized as <strong>Review</strong> (never pre-selected) and are always <strong>moved to the Trash</strong>, so you can put them back if you need to.</li><li>CleanBit also shows your <code>pnpm</code> store as <strong>Info Only</strong> (never deleted directly) and reminds you to use <code>pnpm store prune</code>.</li></ul>
-<p>For other common macOS storage folders outside your project directories, see our guides on <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">cleaning Xcode <code>DerivedData</code></a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">reclaiming space from <code>iOS DeviceSupport</code> and Xcode Simulators</a>, or our side-by-side comparison of the <a href="/guides/best-developer-disk-cleaners-mac/">best CLI and GUI developer disk cleaners for Mac</a>.</p>
+<ul><li><strong>Build Artifacts</strong> scans <code>node_modules</code>, <code>target</code>, <code>.build</code>, <code>.venv</code>, and <code>Pods</code> across the folders you grant (including <code>~/.claude/worktrees</code> and <code>~/.codex/worktrees</code>) and lists them by size alongside <strong>when each project was last modified</strong>.</li><li>Anything tracked by Git is automatically skipped (including inside Git worktrees), and recently modified folders are flagged as in use.</li><li>Project build folders are categorized as <strong>Review</strong> (never pre-selected) and are always <strong>moved to the Trash</strong>, so you can put them back if you need to.</li><li>In Smart Scan, CleanBit also cleans <code>npm</code> (<strong>4.38 GB</strong> on our measured Mac), Yarn, and <code>Bun</code> (<strong>829.1 MB</strong>) caches, while listing your <code>pnpm</code> store (<strong>7.69 GB</strong>) as <strong>Info Only</strong> (never deleted directly) and reminding you to use <code>pnpm store prune</code>.</li><li><strong>Honest sandbox limits</strong>: CleanBit runs inside Apple&#39;s App Sandbox with no root access or background helper daemon, so it only scans folders you authorize and never touches system directories, APFS snapshots, or iCloud Drive synced files.</li></ul>
+<p>For other common macOS storage folders outside your project directories, see our guides on <a href="/guides/how-to-free-up-disk-space-on-mac/">how to free up disk space on a Mac step by step</a>, <a href="/guides/mac-system-data-huge-how-to-clear/">how to clear System Data on a Mac safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a>, <a href="/guides/how-to-clear-browser-cache-on-mac/">how to clear browser cache on a Mac without losing logins</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">whether Xcode <code>DerivedData</code> is safe to delete</a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">deleting Xcode <code>iOS DeviceSupport</code> and <code>CoreSimulator</code> safely</a>, or our comparisons of <a href="/guides/best-developer-disk-cleaners-mac/">Best Mac Developer Disk Cleaners (2026): Xcode, Node &amp; CLI</a> and <a href="/guides/best-disk-cleaners-mac-app-store/">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</a>.</p>
 <figure class="prose-figure"><img src="/assets/screens/en-artifacts.webp" alt="CleanBit Build Artifacts view showing project folders, last modified dates, and Git-safe selection" loading="lazy" decoding="async" /><figcaption>CleanBit Build Artifacts lists project build folders with last-modified times and moves removed folders to the Trash.</figcaption></figure>
+<p><strong>Pricing:</strong> Unlimited Smart Scan, Build Artifacts, Space Analysis, Large Files, and Duplicate inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store (v1.0.2, 9 languages, macOS 15+). Unlimited cleaning is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 lifetime</strong> (one-time purchase).</p>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
 <h3 id="is-it-safe-to-delete-nodemodules-on-a-mac">Is it safe to delete <code>node_modules</code> on a Mac?<a class="heading-anchor" href="#is-it-safe-to-delete-nodemodules-on-a-mac" aria-label="Link to section">#</a></h3>
 <p>Yes, as long as the project is not currently running and its <code>package.json</code> (and lockfile) is intact. You will simply need to run <code>npm install</code> (or your package manager&#39;s install command) the next time you work on that project.</p>
@@ -148,22 +151,22 @@ pnpm store prune</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/mac-system-data-huge-how-to-clear/">
+          <a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
                 <div>
-                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>13 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">How to Clear System Data on Mac: Fix Huge Storage (2026)</h3>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/is-it-safe-to-delete-library-caches-mac/">
+              </a><a class="card guide-card" href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">
                 <div>
-                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>10 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Is ~/Library/Caches Safe to Delete on Mac? (2026 Guide)</h3>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>8 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/best-disk-cleaners-mac-app-store/">
+              </a><a class="card guide-card" href="/guides/claude-code-worktrees-disk-space-mac/">
                 <div>
-                  <div class="guide-meta"><span>Buying Guides</span><span>·</span><span>15 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</h3>
+                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>11 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Clean Up Claude Code &amp; Codex Git Worktrees on Mac (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>
