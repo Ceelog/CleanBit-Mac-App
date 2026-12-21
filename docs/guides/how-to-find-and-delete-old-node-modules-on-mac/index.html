@@ -92,7 +92,7 @@
               <span>·</span>
               <span>Updated 2026-12-20</span>
               <span>·</span>
-              <span>5 min read</span>
+              <span>6 min read</span>
             </div>
           </header>
 
@@ -126,7 +126,7 @@ pnpm store prune</code></pre></div>
 <h2 id="5-inspect-and-clean-visually-with-cleanbit">5. Inspect and clean visually with CleanBit<a class="heading-anchor" href="#5-inspect-and-clean-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
 <p>I&#39;m the developer of <strong>CleanBit</strong>, a sandboxed Mac App Store disk space cleaner for macOS 15+. If you don&#39;t want to write <code>find</code> commands or worry about wiping something Git tracks:</p>
 <ul><li><strong>Build Artifacts</strong> scans <code>node_modules</code>, <code>target</code>, <code>.build</code>, <code>.venv</code>, and <code>Pods</code> across the folders you grant (including <code>~/.claude/worktrees</code> and <code>~/.codex/worktrees</code>) and lists them by size alongside <strong>when each project was last modified</strong>.</li><li>Anything tracked by Git is automatically skipped (including inside Git worktrees), and recently modified folders are flagged as in use.</li><li>Project build folders are categorized as <strong>Review</strong> (never pre-selected) and are always <strong>moved to the Trash</strong>, so you can put them back if you need to.</li><li>In Smart Scan, CleanBit also cleans <code>npm</code> (<strong>4.38 GB</strong> on our measured Mac), Yarn, and <code>Bun</code> (<strong>829.1 MB</strong>) caches, while listing your <code>pnpm</code> store (<strong>7.69 GB</strong>) as <strong>Info Only</strong> (never deleted directly) and reminding you to use <code>pnpm store prune</code>.</li><li><strong>Honest sandbox limits</strong>: CleanBit runs inside Apple&#39;s App Sandbox with no root access or background helper daemon, so it only scans folders you authorize and never touches system directories, APFS snapshots, or iCloud Drive synced files.</li></ul>
-<p>For other common macOS storage folders outside your project directories, see our guides on <a href="/guides/how-to-free-up-disk-space-on-mac/">how to free up disk space on a Mac step by step</a>, <a href="/guides/mac-system-data-huge-how-to-clear/">how to clear System Data on a Mac safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a>, <a href="/guides/how-to-clear-browser-cache-on-mac/">how to clear browser cache on a Mac without losing logins</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">whether Xcode <code>DerivedData</code> is safe to delete</a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">deleting Xcode <code>iOS DeviceSupport</code> and <code>CoreSimulator</code> safely</a>, or our comparisons of <a href="/guides/best-developer-disk-cleaners-mac/">Best Mac Developer Disk Cleaners (2026): Xcode, Node &amp; CLI</a> and <a href="/guides/best-disk-cleaners-mac-app-store/">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</a>.</p>
+<p>For other common macOS storage folders outside your project directories, see our guides on <a href="/guides/how-to-clear-package-manager-caches-mac/">clearing npm, Homebrew, pip, and uv package manager caches on a Mac</a>, <a href="/guides/how-to-free-up-disk-space-on-mac/">how to free up disk space on a Mac step by step</a>, <a href="/guides/mac-system-data-huge-how-to-clear/">how to clear System Data on a Mac safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">whether <code>~/Library/Caches</code> is safe to delete</a>, <a href="/guides/how-to-clear-browser-cache-on-mac/">how to clear browser cache on a Mac without losing logins</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">whether Xcode <code>DerivedData</code> is safe to delete</a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">deleting Xcode <code>iOS DeviceSupport</code> and <code>CoreSimulator</code> safely</a>, or our comparisons of <a href="/guides/best-developer-disk-cleaners-mac/">Best Mac Developer Disk Cleaners (2026): Xcode, Node &amp; CLI</a> and <a href="/guides/best-disk-cleaners-mac-app-store/">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</a>.</p>
 <figure class="prose-figure"><img src="/assets/screens/en-artifacts.webp" alt="CleanBit Build Artifacts view showing project folders, last modified dates, and Git-safe selection" loading="lazy" decoding="async" /><figcaption>CleanBit Build Artifacts lists project build folders with last-modified times and moves removed folders to the Trash.</figcaption></figure>
 <p><strong>Pricing:</strong> Unlimited Smart Scan, Build Artifacts, Space Analysis, Large Files, and Duplicate inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store (v1.0.2, 9 languages, macOS 15+). Unlimited cleaning is optional at <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 lifetime</strong> (one-time purchase).</p>
 <p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
@@ -151,22 +151,22 @@ pnpm store prune</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
+          <a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>10 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/claude-code-cursor-codex-disk-space-mac/">
+                <div>
+                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
                 <div>
                   <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">
-                <div>
-                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>8 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/claude-code-worktrees-disk-space-mac/">
-                <div>
-                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>11 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Clean Up Claude Code &amp; Codex Git Worktrees on Mac (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>

@@ -1,17 +1,20 @@
 ---
-title: Claude Code, Cursor and Codex Eating Disk Space on Your Mac? Here's Where It Goes
-description: Find out why Claude Code, Cursor, and Codex consume gigabytes on macOS. Includes real developer Mac measurements, read-only audit commands, and safe cleanup steps.
+title: Claude Code, Cursor & Codex Disk Space on Mac: Fix (2026)
+description: Find why Claude Code, Cursor, and Codex eat gigabytes on Mac. Includes real developer Mac sizes, read-only audit commands, and safe cleanup steps.
 target_query: claude code disk space mac
 category: AI & Developer Storage
 date: 2026-11-21
-updated: 2026-11-26
+updated: 2026-12-21
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All measurements were taken on a real developer Mac.
 ---
 
-**AI coding agents eat disk space on macOS in four places: conversation transcripts (often bloated with base64 screenshots), leftover binary versions and Electron caches, duplicated build folders inside `git worktree` sandboxes, and local model weights.** If you run Claude Code, Codex, or Cursor daily, it is common to lose tens of gigabytes within a few weeks—even if your own source code is tiny.
+**AI coding agents eat disk space on macOS in four places: conversation transcripts (often bloated with base64 screenshots), leftover binary versions and Electron caches, duplicated build folders inside `git worktree` sandboxes, and local model weights.** You can audit every location read-only in Terminal below, or inspect old Claude Code versions, date-filtered Claude Code/Codex sessions, and Git-safe worktree build folders visually with a sandboxed Mac App Store cleaner like **CleanBit** ([Download CleanBit on the Mac App Store](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8) — unlimited free scan and first 2 cleans free).
 
-On one developer Mac we measured (read-only `du` across the home folder), AI tooling directories alone held **`~/.claude` at 1.9 GB**, **`~/.local/share/claude` at 902 MB**, **`~/.codex` at 5.2 GB**, and **`~/.cache/huggingface` at 17.0 GB**—on top of **304 `node_modules` folders occupying 66.3 GB**, 8 `.venv` folders (5.1 GB), and 7 `.build` folders (2.9 GB). Heavy agent users report even steeper spikes: in one [r/ClaudeCode discussion](https://www.reddit.com/r/ClaudeCode/comments/1xzgmo3/) on a 256 GB Mac, `~/.claude/projects` reached **11 GB** (with a single 262 MB `.jsonl` session full of embedded screenshots), `~/.codex` grew by roughly **650 MB per day**, `/private/tmp` accumulated 26 DerivedData copies (**6.5 GB**), and another developer's agent worktrees grew a workspace to **95 GB**.
+> [!TIP]
+> **Want to see where Claude Code, Codex, Cursor, and package caches are taking space before deleting anything?** Generate a 100% read-only audit snippet with our [Mac Disk Check tool](/tools/disk-check/), or inspect every tier visually in **[CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**.
+
+On one developer Mac we measured (read-only `du` across the home folder), AI tooling directories alone held **`~/.claude` at 1.5 GB**, **`~/.local/share/claude` at 983 MB**, **`~/.codex` at 4.8 GB**, and **`~/.cache/huggingface` at 17.7 GB**—on top of **314 `node_modules` folders occupying 66.8 GB**, 9 `.venv` folders (**5.1 GB**), 8 `.build` folders (**2.5 GB**), and **13.82 GB** of Python `uv` cache. Heavy agent users report even steeper spikes: in one [r/ClaudeCode discussion](https://www.reddit.com/r/ClaudeCode/comments/1xzgmo3/) on a 256 GB Mac, `~/.claude/projects` reached **11 GB** (with a single 262 MB `.jsonl` session full of embedded screenshots), `~/.codex` grew by roughly **650 MB per day**, `/private/tmp` accumulated 26 DerivedData copies (**6.5 GB**), and another developer's agent worktrees grew a workspace to **95 GB**.
 
 ## 1. Run a read-only audit first
 
@@ -109,7 +112,7 @@ git worktree remove /path/to/old-worktree
 git worktree prune
 ```
 
-For a complete walkthrough of checking unmerged branches, using `git worktree remove` and `git worktree prune`, and cleaning duplicated build trees inside parallel agent checkouts, see our dedicated guide on [finding and removing leftover Claude Code git worktrees](/guides/claude-code-worktrees-disk-space-mac/). To audit other large storage folders on macOS, see our guides on [finding and deleting old `node_modules` folders on a Mac](/guides/how-to-find-and-delete-old-node-modules-on-mac/), [cleaning Xcode `DerivedData` safely](/guides/is-xcode-deriveddata-safe-to-delete/), [reclaiming space from `iOS DeviceSupport` and Xcode Simulators](/guides/ios-devicesupport-and-simulators-disk-space-mac/), [whether `~/Library/Caches` is safe to delete on a Mac](/guides/is-it-safe-to-delete-library-caches-mac/), or our comparisons of the [best sandboxed disk cleaners on the Mac App Store](/guides/best-disk-cleaners-mac-app-store/) and the [best CLI and GUI developer disk cleaners for Mac](/guides/best-developer-disk-cleaners-mac/).
+For a complete walkthrough of checking unmerged branches, using `git worktree remove` and `git worktree prune`, and cleaning duplicated build trees inside parallel agent checkouts, see our dedicated guide on [finding and removing leftover Claude Code git worktrees](/guides/claude-code-worktrees-disk-space-mac/). To audit other large storage folders on macOS, see our guides on [clearing npm, Homebrew, pip, and uv package manager caches on a Mac](/guides/how-to-clear-package-manager-caches-mac/), [finding and deleting old `node_modules` folders on a Mac](/guides/how-to-find-and-delete-old-node-modules-on-mac/), [cleaning Xcode `DerivedData` safely](/guides/is-xcode-deriveddata-safe-to-delete/), [reclaiming space from `iOS DeviceSupport` and Xcode Simulators](/guides/ios-devicesupport-and-simulators-disk-space-mac/), [whether `~/Library/Caches` is safe to delete on a Mac](/guides/is-it-safe-to-delete-library-caches-mac/), or our comparisons of the [best sandboxed disk cleaners on the Mac App Store](/guides/best-disk-cleaners-mac-app-store/) and the [best CLI and GUI developer disk cleaners for Mac](/guides/best-developer-disk-cleaners-mac/).
 
 > [!WARNING]
 > **Be cautious about asking an AI coding agent to free disk space for you.** In the same `r/ClaudeCode` thread mentioned above, a user reported that the agent misidentified a folder containing source code as build artifacts and deleted it. Always inspect paths yourself and prefer moving project directories to the Trash over running blind `rm -rf` commands.
@@ -123,13 +126,17 @@ For a complete walkthrough of checking unmerged branches, using `git worktree re
 
 I'm the developer of **CleanBit**, a sandboxed Mac App Store disk space cleaner for macOS 15+. Because AI coding directories mix disposable caches with irreplaceable chat history and source code, CleanBit splits them by risk rather than offering a single blind button:
 
-- **Smart Scan (Recommended)**: Finds **Old Claude Code Versions** (`~/.local/share/claude/versions`, automatically preserving the active symlink target and newest version) and **Claude Desktop Caches** (blocked while Claude Desktop is running). On the developer Mac we measured, the engine found 945.9 MB of Claude Code versions (598.5 MB safely cleanable) and 57.5 MB of Claude Desktop cache.
+- **Smart Scan (Recommended)**: Finds **Old Claude Code Versions** (`~/.local/share/claude/versions`, automatically preserving the active symlink target and newest version) and **Claude Desktop Caches** (blocked while Claude Desktop is running). On the developer Mac we measured, the engine found **1.03 GB** of old Claude Code versions (**667 MB** safely cleanable) and **57.5 MB** of Claude Desktop cache—alongside **13.82 GB** of `uv` cache and **4.38 GB** of `npm` cache.
 - **AI Sessions (Review, moved to Trash)**: Lets you pick an age threshold (such as older than 30 days) and inspect `.jsonl` transcripts in `~/.claude/projects` (without entering `memory/`), `~/.codex/sessions`, and `~/.codex/archived_sessions`. Nothing is pre-selected, and removed transcripts move to the Trash.
 - **Build Artifacts (Review, moved to Trash)**: Scans your visible home folders plus `~/.claude/worktrees` and `~/.codex/worktrees` for `node_modules`, `target`, `.build`, `.venv`, `Pods`, and more. CleanBit parses `.git` files (including `gitdir:` pointers used by git worktrees) to skip Git-tracked directories, and moves selected build folders to the Trash without touching your source code or the worktree itself. (Worktrees placed inside hidden subfolders such as `<repo>/.claude/worktrees` are skipped during recursive traversal—use `git worktree list` for those.)
-- **Info Only (never deleted)**: Local model caches for Hugging Face, Ollama, LM Studio, and PyTorch are shown for visibility only so you know where those gigabytes went.
+- **Info Only (never deleted)**: Local model caches for Hugging Face (**19.05 GB** on our measured Mac), Ollama, LM Studio, and PyTorch (**377.7 MB**) are shown for visibility only so you know where those gigabytes went.
 - **Outside the App Sandbox**: CleanBit does not require root privileges or a background daemon, so it cannot touch `/private/tmp`, APFS local snapshots, or system caches, and it currently does not include a dedicated Cursor rule.
 
 ![CleanBit Smart Scan showing developer and AI caches with impact explanations before confirmation](/assets/screens/en-smart-scan.webp "CleanBit separates Recommended caches, Review items, and Info Only model directories with clear impact notes.")
+
+**Pricing:** Unlimited Smart Scan, AI Sessions, Build Artifacts, and Space Analysis—plus your **first 2 cleans**—are **free** on the Mac App Store (v1.0.2, 9 languages, macOS 15+). Optional paid plans are **$4.99/month**, **$19.99/year**, or **$29.99 lifetime** (one-time purchase).
+
+**[Download CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**
 
 ## Frequently Asked Questions
 

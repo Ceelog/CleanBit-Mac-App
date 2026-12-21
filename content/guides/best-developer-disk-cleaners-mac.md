@@ -106,7 +106,7 @@ pnpm store prune
 ```
 
 - **Strengths:** Always accurate for daemon-managed storage (`docker`, `CoreSimulatorService`) and hard-linked stores (`pnpm`). Zero extra software to install, works identically on any macOS version, and leaves no third-party permissions behind.
-- **Trade-offs & Limitations:** You have to remember half a dozen different commands across ecosystems, there is no unified view of what is taking the most space across your Mac, and most CLI commands delete permanently rather than moving files to the Trash. For deeper walkthroughs, see our guides on [Xcode `DerivedData`](/guides/is-xcode-deriveddata-safe-to-delete/), [`iOS DeviceSupport` and Simulators](/guides/ios-devicesupport-and-simulators-disk-space-mac/), and [leftover Claude Code git worktrees](/guides/claude-code-worktrees-disk-space-mac/).
+- **Trade-offs & Limitations:** You have to remember half a dozen different commands across ecosystems, there is no unified view of what is taking the most space across your Mac, and most CLI commands delete permanently rather than moving files to the Trash. For deeper walkthroughs, see our guides on [clearing npm, Homebrew, pip, and uv package manager caches on Mac](/guides/how-to-clear-package-manager-caches-mac/), [Xcode `DerivedData`](/guides/is-xcode-deriveddata-safe-to-delete/), [`iOS DeviceSupport` and Simulators](/guides/ios-devicesupport-and-simulators-disk-space-mac/), and [leftover Claude Code git worktrees](/guides/claude-code-worktrees-disk-space-mac/).
 
 ## 3. npkill (Open-Source CLI — v1.0.0, MIT)
 

@@ -143,7 +143,7 @@ du -sh ~/Library/Developer/Xcode/DerivedData \
 # 4. Check APFS local Time Machine snapshots (read-only, no sudo)
 tmutil listlocalsnapshots /</code></pre></div>
 <p>Depending on what shows up at the top:</p>
-<ul><li><strong>Xcode <code>DerivedData</code> / Simulators / <code>iOS DeviceSupport</code>:</strong> Follow <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Is Xcode DerivedData Safe to Delete?</a> and <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">iOS DeviceSupport and Simulators Taking 40 GB?</a>.</li><li><strong>Old <code>node_modules</code> or Git worktrees:</strong> Follow <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">How to Find and Delete Old <code>node_modules</code> Folders on a Mac</a> and <a href="/guides/claude-code-worktrees-disk-space-mac/">Claude Code Worktrees Filling Your Disk?</a>.</li><li><strong>AI coding tools (Claude Code, Cursor, Codex):</strong> Follow <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor and Codex Eating Disk Space on Your Mac?</a>.</li><li><strong><code>pnpm</code> store or Docker:</strong> Use their native commands (<code>pnpm store prune</code> and <code>docker system df</code> / <code>docker system prune</code>) rather than deleting internal store folders manually.</li><li><strong>Huge gray &quot;System Data&quot; bar:</strong> Follow <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a>.</li></ul>
+<ul><li><strong>Xcode <code>DerivedData</code> / Simulators / <code>iOS DeviceSupport</code>:</strong> Follow <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Is Xcode DerivedData Safe to Delete?</a> and <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">iOS DeviceSupport and Simulators Taking 40 GB?</a>.</li><li><strong>Old <code>node_modules</code>, package caches, or Git worktrees:</strong> Follow <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">How to Find and Delete Old <code>node_modules</code> Folders on a Mac</a>, <a href="/guides/how-to-clear-package-manager-caches-mac/">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</a>, and <a href="/guides/claude-code-worktrees-disk-space-mac/">Clean Up Claude Code &amp; Codex Git Worktrees on Mac (2026)</a>.</li><li><strong>AI coding tools (Claude Code, Cursor, Codex):</strong> Follow <a href="/guides/claude-code-cursor-codex-disk-space-mac/">Claude Code, Cursor and Codex Eating Disk Space on Your Mac?</a>.</li><li><strong><code>pnpm</code> store or Docker:</strong> Use their native commands (<code>pnpm store prune</code> and <code>docker system df</code> / <code>docker system prune</code>) rather than deleting internal store folders manually.</li><li><strong>Huge gray &quot;System Data&quot; bar:</strong> Follow <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a>.</li></ul>
 <h2 id="what-not-to-delete-when-clearing-mac-disk-space">What NOT to Delete When Clearing Mac Disk Space<a class="heading-anchor" href="#what-not-to-delete-when-clearing-mac-disk-space" aria-label="Link to section">#</a></h2>
 <p>Avoid these four traps—none of them require third-party &quot;deep system cleaners&quot;:</p>
 <ul><li><strong>Never delete <code>/System</code>, <code>/Library/Caches</code>, or <code>/private/var</code>:</strong> These belong to macOS; removing them can break apps or macOS itself.</li><li><strong>Never <code>rm -rf</code> APFS local snapshots:</strong> macOS automatically purges local Time Machine snapshots when free space drops or once a Time Machine backup completes.</li><li><strong>Never delete synced iCloud Drive files via Trash:</strong> Always use Finder&#39;s <strong>Remove Download</strong> so the cloud copy stays intact.</li><li><strong>Be cautious with local AI model folders (<code>~/.cache/huggingface</code>, Ollama, LM Studio):</strong> Deleting model weights frees 10–100+ GB, but you will have to re-download gigabytes later—only delete models you intentionally no longer use.</li></ul>
@@ -185,22 +185,22 @@ tmutil listlocalsnapshots /</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
+          <a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>10 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/claude-code-cursor-codex-disk-space-mac/">
+                <div>
+                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
                 <div>
                   <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">
-                <div>
-                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>8 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">
-                <div>
-                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">How to Find &amp; Delete Old node_modules on Mac Safely (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>

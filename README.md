@@ -29,6 +29,7 @@ CleanBit is a native SwiftUI disk space cleaner built for macOS 15+ and distribu
 
 Practical Mac storage guides with manual Terminal and Finder steps:
 
+- [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/)
 - [How to Clear Browser Cache on a Mac (Safari, Chrome, Arc, Brave & Firefox) Without Losing Logins (2026)](https://getcleanbit.app/guides/how-to-clear-browser-cache-on-mac/)
 - [How to Find and Remove Duplicate Files on a Mac Safely (2026)](https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/)
 - [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](https://getcleanbit.app/guides/how-to-find-large-files-on-mac/)
@@ -43,7 +44,7 @@ Practical Mac storage guides with manual Terminal and Finder steps:
 - [Clean Up Claude Code & Codex Git Worktrees on Mac (2026)](https://getcleanbit.app/guides/claude-code-worktrees-disk-space-mac/)
 - [Is `~/Library/Caches` Safe to Delete on Mac? (2026 Guide)](https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/)
 - [Delete Xcode iOS DeviceSupport & CoreSimulator Safely (2026)](https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/)
-- [Claude Code, Cursor and Codex Eating Disk Space on Your Mac? Here's Where It Goes](https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/)
+- [Claude Code, Cursor & Codex Disk Space on Mac: Fix (2026)](https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/)
 - [How to Find & Delete Old `node_modules` on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/)
 - [Is Xcode DerivedData Safe to Delete? How to Clean It (2026)](https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/)
 - [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/)

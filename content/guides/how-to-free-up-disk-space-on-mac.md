@@ -118,7 +118,7 @@ tmutil listlocalsnapshots /
 Depending on what shows up at the top:
 
 - **Xcode `DerivedData` / Simulators / `iOS DeviceSupport`:** Follow [Is Xcode DerivedData Safe to Delete?](/guides/is-xcode-deriveddata-safe-to-delete/) and [iOS DeviceSupport and Simulators Taking 40 GB?](/guides/ios-devicesupport-and-simulators-disk-space-mac/).
-- **Old `node_modules` or Git worktrees:** Follow [How to Find and Delete Old `node_modules` Folders on a Mac](/guides/how-to-find-and-delete-old-node-modules-on-mac/) and [Claude Code Worktrees Filling Your Disk?](/guides/claude-code-worktrees-disk-space-mac/).
+- **Old `node_modules`, package caches, or Git worktrees:** Follow [How to Find and Delete Old `node_modules` Folders on a Mac](/guides/how-to-find-and-delete-old-node-modules-on-mac/), [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](/guides/how-to-clear-package-manager-caches-mac/), and [Clean Up Claude Code & Codex Git Worktrees on Mac (2026)](/guides/claude-code-worktrees-disk-space-mac/).
 - **AI coding tools (Claude Code, Cursor, Codex):** Follow [Claude Code, Cursor and Codex Eating Disk Space on Your Mac?](/guides/claude-code-cursor-codex-disk-space-mac/).
 - **`pnpm` store or Docker:** Use their native commands (`pnpm store prune` and `docker system df` / `docker system prune`) rather than deleting internal store folders manually.
 - **Huge gray "System Data" bar:** Follow [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/).

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026) — CleanBit</title>
+  <meta name="description" content="Safely clear npm, Homebrew, pip, uv, Yarn, Bun, pnpm, SwiftPM, Cargo, and Go caches on macOS. Includes real Mac sizes, exact commands, and sandboxed GUI." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026) — CleanBit" />
+  <meta property="og:description" content="Safely clear npm, Homebrew, pip, uv, Yarn, Bun, pnpm, SwiftPM, Cargo, and Go caches on macOS. Includes real Mac sizes, exact commands, and sandboxed GUI." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026) — CleanBit" />
+  <meta name="twitter:description" content="Safely clear npm, Homebrew, pip, uv, Yarn, Bun, pnpm, SwiftPM, Cargo, and Go caches on macOS. Includes real Mac sizes, exact commands, and sandboxed GUI." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)","description":"Safely clear npm, Homebrew, pip, uv, Yarn, Bun, pnpm, SwiftPM, Cargo, and Go caches on macOS. Includes real Mac sizes, exact commands, and sandboxed GUI.","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/","image":"https://getcleanbit.app/assets/screens/en-smart-scan.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)","item":"https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is npm cache clean --force safe to run on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes. npm cache clean --force removes cached package tarballs inside ~/.npm/_cacache and does not delete your project node_modules, package.json, global CLI tools, or ~/.npmrc. The only trade-off is that your next npm install of a package not already in a project will download fresh tarballs from the registry."}},{"@type":"Question","name":"Does brew cleanup uninstall any of my apps or CLI tools?","acceptedAnswer":{"@type":"Answer","text":"No. brew cleanup deletes old downloaded installer archives in ~/Library/Caches/Homebrew/downloads and previous versions of formulas you have already upgraded. Your current Homebrew formulas and GUI casks continue working normally."}},{"@type":"Question","name":"Why shouldn't I delete ~/Library/pnpm/store manually?","acceptedAnswer":{"@type":"Answer","text":"pnpm saves disk space by hard-linking files from ~/Library/pnpm/store into each project's node_modules. Running pnpm store prune safely removes only packages that no project on your Mac references anymore, whereas deleting the store directory directly can disrupt active projects or require reinstalling dependencies."}},{"@type":"Question","name":"Will running uv cache clean or pip cache purge break my Python virtual environments?","acceptedAnswer":{"@type":"Answer","text":"No. Both commands only remove cached wheel archives and HTTP download caches (~/.cache/uv and ~/Library/Caches/pip). Packages already installed inside your .venv or Conda environments remain untouched."}},{"@type":"Question","name":"How much disk space can clearing package manager caches free on a Mac?","acceptedAnswer":{"@type":"Answer","text":"It depends on how many ecosystems you use. On one developer Mac we measured, package manager caches held over 28 GB in total—led by uv (13.82 GB), a pnpm store (7.69 GB, pruned via pnpm store prune), npm (4.38 GB), Bun (829.1 MB), SwiftPM (625.1 MB), Homebrew downloads (456.3 MB), and pip (284.1 MB). Run the read-only du -sh audit in Part 1 to check your own Mac first."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-clear-package-manager-caches-mac/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Developer Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Developer Storage</div>
+            <h1>Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</h1>
+            <p class="article-lead">Safely clear npm, Homebrew, pip, uv, Yarn, Bun, pnpm, SwiftPM, Cargo, and Go caches on macOS. Includes real Mac sizes, exact commands, and sandboxed GUI.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-21</span>
+              <span>·</span>
+              <span>10 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>Yes—package manager download and build caches (<code>npm</code>, Homebrew, <code>pip</code>, <code>uv</code>, Yarn, Bun, SwiftPM, CocoaPods, Go, Cargo, and Gradle build caches) are safe to clear on a Mac when no installs or builds are running, and clearing them does not uninstall your existing libraries or break active projects.</strong> Run each tool&#39;s native prune command (<code>npm cache clean --force</code>, <code>brew cleanup</code>, <code>pip cache purge</code>, <code>uv cache clean</code>, <code>pnpm store prune</code>) in Terminal, or inspect and clear 12+ developer caches in one pass—without touching config files or hard-linked <code>pnpm</code> stores—using a sandboxed Mac App Store cleaner like <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store</a> — unlimited free scan and first 2 cleans free).</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to measure your Mac&#39;s developer caches before deleting a single byte?</strong> Generate a 100% read-only Terminal audit command with our <a href="/tools/disk-check/">Mac Disk Check script generator</a>, or inspect every cache with plain-language impact notes in <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<p>Even if you already clean <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">old <code>node_modules</code> folders</a> and <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Xcode <code>DerivedData</code></a>, package managers quietly keep gigabytes of downloaded tarballs, wheels, bottles, and compiled artifacts inside <code>~/.cache</code>, <code>~/.npm</code>, and <code>~/Library/Caches</code>. On <strong>one developer Mac we measured</strong>, CleanBit&#39;s Smart Scan engine found <strong>over 28 GB</strong> across package manager caches alone—including <strong>13.82 GB</strong> in <code>uv</code> cache, <strong>7.69 GB</strong> in a <code>pnpm</code> store (listed as info-only), <strong>4.38 GB</strong> in <code>npm</code> cache, <strong>829.1 MB</strong> in <code>Bun</code> cache, <strong>625.1 MB</strong> in Swift Package Manager cache (<strong>564.1 MB</strong> cleanable), <strong>456.3 MB</strong> in Homebrew downloads, <strong>284.1 MB</strong> in <code>pip</code> cache, and <strong>24.1 MB</strong> in <code>pnpm</code> metadata cache (out of <strong>180.02 GB</strong> discovered and <strong>108.71 GB</strong> safely cleanable overall). Every Mac varies, so start with a read-only check.</p>
+<h2 id="quick-reference-macos-package-manager-caches-safe-commands">Quick Reference: macOS Package Manager Caches &amp; Safe Commands<a class="heading-anchor" href="#quick-reference-macos-package-manager-caches-safe-commands" aria-label="Link to section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Package Manager</th><th style="text-align:left">Cache Location on macOS</th><th style="text-align:left">Official Manual Command</th><th style="text-align:left">What Happens After Clearing</th><th style="text-align:left">CleanBit Coverage &amp; Guard</th></tr></thead><tbody><tr><td style="text-align:left"><strong>npm</strong></td><td style="text-align:left"><code>~/.npm/_cacache</code>, <code>_logs</code>, <code>_prebuilds</code></td><td style="text-align:left"><code>npm cache clean --force</code></td><td style="text-align:left">Next <code>npm install</code> re-downloads tarballs; existing <code>node_modules</code> stay intact</td><td style="text-align:left"><strong>Recommended</strong> (only <code>_cacache</code>/<code>_logs</code>/<code>_prebuilds</code>, skips configs; 10-min write guard)</td></tr><tr><td style="text-align:left"><strong>Yarn (Classic &amp; Berry)</strong></td><td style="text-align:left"><code>~/Library/Caches/Yarn</code>, <code>~/.yarn/berry/cache</code></td><td style="text-align:left"><code>yarn cache clean</code></td><td style="text-align:left">Re-downloads packages on next fresh install</td><td style="text-align:left"><strong>Recommended</strong> (10-min recent-write guard)</td></tr><tr><td style="text-align:left"><strong>pnpm</strong></td><td style="text-align:left"><code>~/Library/Caches/pnpm/metadata*</code> &amp; <code>~/Library/pnpm/store</code></td><td style="text-align:left"><code>pnpm store prune</code></td><td style="text-align:left">Removes unreferenced packages from the hard-linked store safely</td><td style="text-align:left"><strong>Metadata: Recommended</strong> · <strong>Store: Info Only</strong> (never deleted directly; prompts <code>pnpm store prune</code>)</td></tr><tr><td style="text-align:left"><strong>Bun</strong></td><td style="text-align:left"><code>~/.bun/install/cache</code></td><td style="text-align:left"><code>bun pm cache rm</code></td><td style="text-align:left">Re-downloads packages on next <code>bun install</code></td><td style="text-align:left"><strong>Recommended</strong> (10-min recent-write guard)</td></tr><tr><td style="text-align:left"><strong>node-gyp</strong></td><td style="text-align:left"><code>~/.cache/node-gyp</code></td><td style="text-align:left"><code>rm -rf ~/.cache/node-gyp</code></td><td style="text-align:left">Re-downloads Node headers next time a native addon compiles</td><td style="text-align:left"><strong>Recommended</strong></td></tr><tr><td style="text-align:left"><strong>uv (Python)</strong></td><td style="text-align:left"><code>~/.cache/uv</code></td><td style="text-align:left"><code>uv cache clean</code> (or <code>uv cache prune</code>)</td><td style="text-align:left">Re-downloads/rebuilds Python wheels on next <code>uv sync</code></td><td style="text-align:left"><strong>Recommended</strong> (30-min write guard; excludes <code>.lock</code> and <code>CACHEDIR.TAG</code>)</td></tr><tr><td style="text-align:left"><strong>pip (Python)</strong></td><td style="text-align:left"><code>~/Library/Caches/pip</code></td><td style="text-align:left"><code>pip cache purge</code></td><td style="text-align:left">Re-downloads wheels on next <code>pip install</code>; existing <code>.venv</code> untouched</td><td style="text-align:left"><strong>Recommended</strong> (10-min recent-write guard)</td></tr><tr><td style="text-align:left"><strong>Homebrew</strong></td><td style="text-align:left"><code>~/Library/Caches/Homebrew/downloads</code></td><td style="text-align:left"><code>brew cleanup --prune=all</code></td><td style="text-align:left">Removes old formula/cask downloads and outdated versions; installed apps keep working</td><td style="text-align:left"><strong>Recommended</strong> (<code>downloads</code> folder; 30-min recent-write guard)</td></tr><tr><td style="text-align:left"><strong>Swift Package Manager</strong></td><td style="text-align:left"><code>~/Library/Caches/org.swift.swiftpm</code></td><td style="text-align:left"><code>swift package purge-cache</code></td><td style="text-align:left">Re-fetches Swift packages on next clean resolution</td><td style="text-align:left"><strong>Recommended</strong> (blocked while Xcode is running + 10-min guard)</td></tr><tr><td style="text-align:left"><strong>CocoaPods</strong></td><td style="text-align:left"><code>~/Library/Caches/CocoaPods</code></td><td style="text-align:left"><code>pod cache clean --all</code></td><td style="text-align:left">Re-downloads pods on next <code>pod install</code></td><td style="text-align:left"><strong>Recommended</strong> (10-min recent-write guard)</td></tr><tr><td style="text-align:left"><strong>Go</strong></td><td style="text-align:left"><code>~/Library/Caches/go-build</code></td><td style="text-align:left"><code>go clean -cache</code></td><td style="text-align:left">Next <code>go build</code> recompiles packages (does not touch <code>~/go/pkg/mod</code>)</td><td style="text-align:left"><strong>Recommended</strong> (<code>go-build</code> only; 10-min guard)</td></tr><tr><td style="text-align:left"><strong>Cargo (Rust)</strong></td><td style="text-align:left"><code>~/.cargo/registry/cache</code></td><td style="text-align:left"><code>rm -rf ~/.cargo/registry/cache/*</code></td><td style="text-align:left">Re-downloads <code>.crate</code> archives when compiling a crate not already unpacked</td><td style="text-align:left"><strong>Recommended</strong> (<code>.crate</code> archives only; 10-min guard)</td></tr><tr><td style="text-align:left"><strong>Gradle</strong></td><td style="text-align:left"><code>~/.gradle/caches/build-cache-*</code></td><td style="text-align:left">Remove <code>build-cache-*</code> directories</td><td style="text-align:left">Next Gradle build skips local build-cache hits; downloaded JAR dependencies (<code>modules-2</code>) stay intact</td><td style="text-align:left"><strong>Review</strong> (moved to Trash; 30-min guard; skips <code>modules-2</code>)</td></tr></tbody></table></div>
+<h2 id="part-1-run-a-100-read-only-audit-first">Part 1: Run a 100% Read-Only Audit First<a class="heading-anchor" href="#part-1-run-a-100-read-only-audit-first" aria-label="Link to section">#</a></h2>
+<p>Before running any cleanup command, measure which package manager caches are actually large on your Mac. The command below is <strong>100% read-only</strong> (<code>du</code> reports total directory size, not necessarily what is safe to delete blindly):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 100% read-only size audit of macOS package manager caches
+du -sh \
+  ~/.npm \
+  ~/Library/Caches/Yarn \
+  ~/.yarn/berry/cache \
+  ~/Library/Caches/pnpm \
+  ~/Library/pnpm/store \
+  ~/.bun/install/cache \
+  ~/.cache/node-gyp \
+  ~/.cache/uv \
+  ~/Library/Caches/pip \
+  ~/Library/Caches/Homebrew \
+  ~/Library/Caches/org.swift.swiftpm \
+  ~/Library/Caches/CocoaPods \
+  ~/Library/Caches/go-build \
+  ~/.cargo/registry/cache \
+  ~/.gradle/caches/build-cache-* \
+  2&gt;/dev/null | sort -h</code></pre></div>
+<p>On the developer Mac we measured, raw <code>du</code> showed <strong><code>~/.cache/uv</code> at 12.9 GB</strong> (13.82 GB in decimal units reported by the scan engine), <strong><code>~/Library/pnpm/store</code> at 7.3 GB</strong>, <strong><code>~/.npm</code> at 5.2 GB</strong>, and <strong><code>~/Library/Caches/Homebrew</code> at 515 MB</strong>—making Python <code>uv</code> and JavaScript caches far larger than Homebrew on an AI-heavy setup.</p>
+<h2 id="part-2-step-by-step-manual-cleanup-commands">Part 2: Step-by-Step Manual Cleanup Commands<a class="heading-anchor" href="#part-2-step-by-step-manual-cleanup-commands" aria-label="Link to section">#</a></h2>
+<p>Close active IDE builds, package installs, and Xcode before clearing caches so nothing is written mid-cleanup.</p>
+<h3 id="1-javascript-typescript-npm-yarn-pnpm-bun-node-gyp">1. JavaScript &amp; TypeScript (<code>npm</code>, Yarn, <code>pnpm</code>, Bun, <code>node-gyp</code>)<a class="heading-anchor" href="#1-javascript-typescript-npm-yarn-pnpm-bun-node-gyp" aria-label="Link to section">#</a></h3>
+<p><strong>npm:</strong> Since npm v5, <code>npm cache clean</code> requires <code>--force</code> because npm verifies cache integrity automatically. It removes cached tarballs under <code>~/.npm/_cacache</code> without touching your installed projects or <code>~/.npmrc</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Check cache summary first, then clear
+npm cache ls 2&gt;/dev/null | wc -l
+npm cache clean --force</code></pre></div>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p>Avoid deleting the entire <code>~/.npm</code> folder blindly—keep configuration files and active <code>_npx</code> tools intact. Targeting <code>_cacache</code>, <code>_logs</code>, and <code>_prebuilds</code> (or using <code>npm cache clean --force</code>) is much cleaner.</p></aside>
+<p><strong>Yarn (Classic &amp; Berry):</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Yarn Classic (v1) or Yarn Berry (v2+)
+yarn cache clean</code></pre></div>
+<p><strong>pnpm (Important—Do Not <code>rm -rf</code> the Store Directly):</strong> Unlike <code>npm</code>, <code>pnpm</code> hard-links files from its global content-addressable store (<code>~/Library/pnpm/store</code>) into every project&#39;s <code>node_modules</code>. Deleting the store folder directly can break or orphan active projects. Always use <code>pnpm</code>&#39;s own prune command, which deletes only packages no longer referenced by any project:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code>pnpm store prune</code></pre></div>
+<p><strong>Bun &amp; <code>node-gyp</code>:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code>bun pm cache rm
+# Optional: remove cached Node C++ headers (re-downloaded if needed)
+rm -rf ~/.cache/node-gyp</code></pre></div>
+<h3 id="2-python-uv-and-pip">2. Python (<code>uv</code> and <code>pip</code>)<a class="heading-anchor" href="#2-python-uv-and-pip" aria-label="Link to section">#</a></h3>
+<p>Modern Python workflows using <strong><code>uv</code></strong> (especially alongside AI agents and local scripts) often accumulate the largest single cache on a Mac—<strong>13.82 GB</strong> on the developer Mac we measured. <code>uv</code> offers two commands: <code>prune</code> (keeps wheels still referenced by active environments) and <code>clean</code> (clears the whole cache):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Conservative: remove only unreachable entries
+uv cache prune
+
+# Full cache clear (safe when no uv commands are running)
+uv cache clean</code></pre></div>
+<p>For classic <strong><code>pip</code></strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Inspect pip cache size first
+pip cache info
+
+# Clear downloaded wheel and HTTP caches
+pip cache purge</code></pre></div>
+<p>Clearing <code>pip</code> or <code>uv</code> caches never removes packages already installed inside your project <code>.venv</code> directories.</p>
+<h3 id="3-macos-apple-ecosystems-homebrew-swiftpm-cocoapods">3. macOS &amp; Apple Ecosystems (Homebrew, SwiftPM, CocoaPods)<a class="heading-anchor" href="#3-macos-apple-ecosystems-homebrew-swiftpm-cocoapods" aria-label="Link to section">#</a></h3>
+<p><strong>Homebrew:</strong> By default, Homebrew caches downloaded bottles and cask installers in <code>~/Library/Caches/Homebrew/downloads</code> and retains older formula versions until periodic cleanup runs. Preview what <code>brew cleanup</code> will remove with <code>-n</code> (dry run) first:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Preview what Homebrew would remove (read-only)
+brew cleanup -n --prune=all
+
+# Remove outdated downloads and old formula versions
+brew cleanup --prune=all
+
+# Optional: remove unused dependency formulas
+brew autoremove</code></pre></div>
+<p><strong>Swift Package Manager &amp; CocoaPods:</strong> Quit Xcode first so active package resolution isn&#39;t interrupted:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code>swift package purge-cache
+pod cache clean --all</code></pre></div>
+<h3 id="4-go-rust-cargo-and-gradle">4. Go, Rust (<code>cargo</code>), and Gradle<a class="heading-anchor" href="#4-go-rust-cargo-and-gradle" aria-label="Link to section">#</a></h3>
+<p><strong>Go:</strong> Go separates its <strong>build cache</strong> (<code>~/Library/Caches/go-build</code>, safe to clear anytime) from its <strong>module download cache</strong> (<code>~/go/pkg/mod</code>, slower to re-download). Start with the build cache:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Clear compiled build cache only (fast, low friction)
+go clean -cache
+
+# Only if you also want to re-download Go module sources later:
+# go clean -modcache</code></pre></div>
+<p><strong>Cargo (Rust):</strong> Clearing <code>~/.cargo/registry/cache</code> removes compressed <code>.crate</code> archives while keeping unpacked crate sources (<code>~/.cargo/registry/src</code>) and installed binaries (<code>~/.cargo/bin</code>) intact. (To clean giant per-project <code>target/</code> folders, run <code>cargo clean</code> inside inactive repos instead.)</p>
+<p><strong>Gradle:</strong> Inside <code>~/.gradle/caches/</code>, <code>build-cache-*</code> holds reusable task outputs that can be removed safely, whereas <code>modules-2</code> stores downloaded library JARs that take much longer to fetch again. Move <code>build-cache-*</code> folders to the Trash rather than wiping all of <code>~/.gradle/caches/</code>.</p>
+<h2 id="part-3-what-not-to-delete-blindly">Part 3: What NOT to Delete Blindly<a class="heading-anchor" href="#part-3-what-not-to-delete-blindly" aria-label="Link to section">#</a></h2>
+<ul><li><strong>Do not <code>rm -rf ~/Library/pnpm/store</code>:</strong> Use <code>pnpm store prune</code> so active hard-linked projects stay intact.</li><li><strong>Do not wipe <code>~/.cache/uv/.lock</code> mid-install:</strong> Wait until active <code>uv sync</code> / <code>uv pip</code> commands finish.</li><li><strong>Do not wipe <code>~/.gradle/caches/modules-2</code> unless offline rebuild time doesn&#39;t matter:</strong> Clearing only <code>build-cache-*</code> reclaims space with minimal re-download pain.</li><li><strong>Do not confuse caches with project build folders:</strong> Clearing package caches leaves project-level <code>node_modules</code>, <code>.venv</code>, <code>.build</code>, and <code>target/</code> directories untouched. If those are also taking tens of gigabytes, follow our guides on <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">deleting old <code>node_modules</code> safely</a> and <a href="/guides/claude-code-worktrees-disk-space-mac/">cleaning up Claude Code &amp; Codex git worktrees</a>.</li><li><strong>Expect one-time slower rebuilds:</strong> Clearing caches frees disk space—it does not make macOS run faster or free RAM. Your next fresh install or clean build in each ecosystem will re-download what it needs.</li></ul>
+<h2 id="part-4-inspect-and-clear-all-12-package-caches-in-one-pass-with-cleanbit">Part 4: Inspect and Clear All 12+ Package Caches in One Pass with CleanBit<a class="heading-anchor" href="#part-4-inspect-and-clear-all-12-package-caches-in-one-pass-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit</strong>, a native SwiftUI disk space cleaner distributed exclusively on the Mac App Store inside Apple&#39;s <strong>App Sandbox</strong> (macOS 15+, 9 languages, no root privileges, no background helper daemon). Instead of memorizing a dozen CLI flags across Node, Python, Apple, Rust, Go, and JVM toolchains, CleanBit scans them in one place with explicit safety guards:</p>
+<ol><li><strong>Smart Scan groups package manager caches by risk tier:</strong></li></ol>
+<ul><li><strong>Recommended (rebuilds automatically):</strong> <code>npm</code> (<code>_cacache</code>, <code>_logs</code>, <code>_prebuilds</code> only), Yarn &amp; Yarn Berry, <code>pnpm</code> metadata cache, <code>Bun</code>, <code>node-gyp</code>, <code>pip</code>, <code>uv</code> (excluding <code>.lock</code> and <code>CACHEDIR.TAG</code>), Homebrew downloads, SwiftPM (blocked while Xcode is running), CocoaPods, Go build cache (<code>go-build</code>), and Cargo registry <code>.crate</code> archives. Every rule applies a <strong>10- or 30-minute recent-modification guard</strong> so caches touched by an active build or install are automatically locked.</li><li><strong>Review (never pre-selected; always moved to Trash):</strong> Gradle <code>build-cache-*</code> (never touching <code>modules-2</code>), plus project build artifacts (<code>node_modules</code>, <code>.venv</code>, <code>.build</code>, <code>target</code>, <code>Pods</code>—automatically skipping Git-tracked files) and Xcode Archives.</li><li><strong>Info Only (visibility only; never deletable):</strong> Hard-linked <code>pnpm</code> stores (<code>~/Library/pnpm/store</code>), Docker Desktop virtual disk images, and local AI model weights (Hugging Face, Ollama, LM Studio, PyTorch) are shown so you can see where gigabytes went without risking accidental deletion.</li></ul>
+<ol><li><strong>Per-group cleaning &amp; transparent confirmation:</strong> In v1.0.2, you can clean just the Developer group inside Smart Scan, and the confirmation dialog separates what is deleted permanently (switchable to Trash in Settings) from what moves to the Trash.</li><li><strong>Honest sandbox limits:</strong> Because CleanBit runs inside Apple&#39;s App Sandbox without root access, it cannot run <code>brew autoremove</code>, execute <code>pnpm store prune</code>, or inspect system-level directories outside your home folder like <code>/private/tmp</code> or APFS local snapshots.</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-smart-scan.webp" alt="CleanBit Smart Scan showing developer package manager caches with impact explanations before confirmation" loading="lazy" decoding="async" /><figcaption>CleanBit Smart Scan surfaces uv, npm, Bun, SwiftPM, Homebrew, and pip caches alongside clear impact notes and safety tiers.</figcaption></figure>
+<p><strong>Pricing:</strong> Unlimited Smart Scan, Build Artifacts, Space Analysis, Large Files, and Duplicate inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store. Optional paid plans are <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 lifetime</strong> (one-time purchase; regional App Store prices may vary).</p>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<p>For other high-impact Mac storage areas, see our guides on <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">finding and deleting old <code>node_modules</code> on a Mac</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">whether Xcode <code>DerivedData</code> is safe to delete</a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">deleting Xcode <code>iOS DeviceSupport</code> and <code>CoreSimulator</code> safely</a>, <a href="/guides/mac-system-data-huge-how-to-clear/">fixing huge Mac System Data storage</a>, <a href="/guides/how-to-clear-browser-cache-on-mac/">clearing browser cache on a Mac without losing logins</a>, or our comparisons of <a href="/guides/best-developer-disk-cleaners-mac/">Best Mac Developer Disk Cleaners (2026): Xcode, Node &amp; CLI</a> and <a href="/guides/best-disk-cleaners-mac-app-store/">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</a>.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="is-npm-cache-clean-force-safe-to-run-on-a-mac">Is <code>npm cache clean --force</code> safe to run on a Mac?<a class="heading-anchor" href="#is-npm-cache-clean-force-safe-to-run-on-a-mac" aria-label="Link to section">#</a></h3>
+<p>Yes. <code>npm cache clean --force</code> removes cached package tarballs inside <code>~/.npm/_cacache</code> and does not delete your project <code>node_modules</code>, <code>package.json</code>, global CLI tools, or <code>~/.npmrc</code>. The only trade-off is that your next <code>npm install</code> of a package not already in a project will download fresh tarballs from the registry.</p>
+<h3 id="does-brew-cleanup-uninstall-any-of-my-apps-or-cli-tools">Does <code>brew cleanup</code> uninstall any of my apps or CLI tools?<a class="heading-anchor" href="#does-brew-cleanup-uninstall-any-of-my-apps-or-cli-tools" aria-label="Link to section">#</a></h3>
+<p>No. <code>brew cleanup</code> deletes old downloaded installer archives in <code>~/Library/Caches/Homebrew/downloads</code> and previous versions of formulas you have already upgraded. Your current Homebrew formulas and GUI casks continue working normally.</p>
+<h3 id="why-shouldnt-i-delete-librarypnpmstore-manually">Why shouldn&#39;t I delete <code>~/Library/pnpm/store</code> manually?<a class="heading-anchor" href="#why-shouldnt-i-delete-librarypnpmstore-manually" aria-label="Link to section">#</a></h3>
+<p><code>pnpm</code> saves disk space by hard-linking files from <code>~/Library/pnpm/store</code> into each project&#39;s <code>node_modules</code>. Running <code>pnpm store prune</code> safely removes only packages that no project on your Mac references anymore, whereas deleting the store directory directly can disrupt active projects or require reinstalling dependencies.</p>
+<h3 id="will-running-uv-cache-clean-or-pip-cache-purge-break-my-python-virtual-environments">Will running <code>uv cache clean</code> or <code>pip cache purge</code> break my Python virtual environments?<a class="heading-anchor" href="#will-running-uv-cache-clean-or-pip-cache-purge-break-my-python-virtual-environments" aria-label="Link to section">#</a></h3>
+<p>No. Both commands only remove cached wheel archives and HTTP download caches (<code>~/.cache/uv</code> and <code>~/Library/Caches/pip</code>). Packages already installed inside your <code>.venv</code> or Conda environments remain untouched.</p>
+<h3 id="how-much-disk-space-can-clearing-package-manager-caches-free-on-a-mac">How much disk space can clearing package manager caches free on a Mac?<a class="heading-anchor" href="#how-much-disk-space-can-clearing-package-manager-caches-free-on-a-mac" aria-label="Link to section">#</a></h3>
+<p>It depends on how many ecosystems you use. On one developer Mac we measured, package manager caches held over 28 GB in total—led by <code>uv</code> (13.82 GB), a <code>pnpm</code> store (7.69 GB, pruned via <code>pnpm store prune</code>), <code>npm</code> (4.38 GB), <code>Bun</code> (829.1 MB), SwiftPM (625.1 MB), Homebrew downloads (456.3 MB), and <code>pip</code> (284.1 MB). Run the read-only <code>du -sh</code> audit in Part 1 to check your own Mac first.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All package manager cache sizes were measured on a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/claude-code-cursor-codex-disk-space-mac/">
+                <div>
+                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>8 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#quick-reference-macos-package-manager-caches-safe-commands">Quick Reference: macOS Package Manager Caches &amp; Safe Commands</a></li><li class="toc-h2"><a href="#part-1-run-a-100-read-only-audit-first">Part 1: Run a 100% Read-Only Audit First</a></li><li class="toc-h2"><a href="#part-2-step-by-step-manual-cleanup-commands">Part 2: Step-by-Step Manual Cleanup Commands</a></li><li class="toc-h3"><a href="#1-javascript-typescript-npm-yarn-pnpm-bun-node-gyp">1. JavaScript &amp; TypeScript (npm, Yarn, pnpm, Bun, node-gyp)</a></li><li class="toc-h3"><a href="#2-python-uv-and-pip">2. Python (uv and pip)</a></li><li class="toc-h3"><a href="#3-macos-apple-ecosystems-homebrew-swiftpm-cocoapods">3. macOS &amp; Apple Ecosystems (Homebrew, SwiftPM, CocoaPods)</a></li><li class="toc-h3"><a href="#4-go-rust-cargo-and-gradle">4. Go, Rust (cargo), and Gradle</a></li><li class="toc-h2"><a href="#part-3-what-not-to-delete-blindly">Part 3: What NOT to Delete Blindly</a></li><li class="toc-h2"><a href="#part-4-inspect-and-clear-all-12-package-caches-in-one-pass-with-cleanbit">Part 4: Inspect and Clear All 12+ Package Caches in One Pass with CleanBit</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#is-npm-cache-clean-force-safe-to-run-on-a-mac">Is npm cache clean --force safe to run on a Mac?</a></li><li class="toc-h3"><a href="#does-brew-cleanup-uninstall-any-of-my-apps-or-cli-tools">Does brew cleanup uninstall any of my apps or CLI tools?</a></li><li class="toc-h3"><a href="#why-shouldnt-i-delete-librarypnpmstore-manually">Why shouldn&#39;t I delete ~/Library/pnpm/store manually?</a></li><li class="toc-h3"><a href="#will-running-uv-cache-clean-or-pip-cache-purge-break-my-python-virtual-environments">Will running uv cache clean or pip cache purge break my Python virtual environments?</a></li><li class="toc-h3"><a href="#how-much-disk-space-can-clearing-package-manager-caches-free-on-a-mac">How much disk space can clearing package manager caches free on a Mac?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>

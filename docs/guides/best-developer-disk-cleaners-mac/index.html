@@ -143,7 +143,7 @@ xcrun simctl runtime delete --notUsedSinceDays 30
 # Package managers: Homebrew old bottles &amp; unreferenced pnpm store packages
 brew cleanup --prune=all
 pnpm store prune</code></pre></div>
-<ul><li><strong>Strengths:</strong> Always accurate for daemon-managed storage (<code>docker</code>, <code>CoreSimulatorService</code>) and hard-linked stores (<code>pnpm</code>). Zero extra software to install, works identically on any macOS version, and leaves no third-party permissions behind.</li><li><strong>Trade-offs &amp; Limitations:</strong> You have to remember half a dozen different commands across ecosystems, there is no unified view of what is taking the most space across your Mac, and most CLI commands delete permanently rather than moving files to the Trash. For deeper walkthroughs, see our guides on <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Xcode <code>DerivedData</code></a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/"><code>iOS DeviceSupport</code> and Simulators</a>, and <a href="/guides/claude-code-worktrees-disk-space-mac/">leftover Claude Code git worktrees</a>.</li></ul>
+<ul><li><strong>Strengths:</strong> Always accurate for daemon-managed storage (<code>docker</code>, <code>CoreSimulatorService</code>) and hard-linked stores (<code>pnpm</code>). Zero extra software to install, works identically on any macOS version, and leaves no third-party permissions behind.</li><li><strong>Trade-offs &amp; Limitations:</strong> You have to remember half a dozen different commands across ecosystems, there is no unified view of what is taking the most space across your Mac, and most CLI commands delete permanently rather than moving files to the Trash. For deeper walkthroughs, see our guides on <a href="/guides/how-to-clear-package-manager-caches-mac/">clearing npm, Homebrew, pip, and uv package manager caches on Mac</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Xcode <code>DerivedData</code></a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/"><code>iOS DeviceSupport</code> and Simulators</a>, and <a href="/guides/claude-code-worktrees-disk-space-mac/">leftover Claude Code git worktrees</a>.</li></ul>
 <h2 id="3-npkill-open-source-cli-v100-mit">3. npkill (Open-Source CLI — v1.0.0, MIT)<a class="heading-anchor" href="#3-npkill-open-source-cli-v100-mit" aria-label="Link to section">#</a></h2>
 <p><strong>Best for:</strong> JavaScript/TypeScript and full-stack developers who want the fastest interactive Terminal workflow to hunt down old <code>node_modules</code> and project artifacts without installing a desktop app.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Inspect and clean interactively inside a specific workspace directory
@@ -194,22 +194,22 @@ kondo --older 60d ~/Repos</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
+          <a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>10 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/claude-code-cursor-codex-disk-space-mac/">
+                <div>
+                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
                 <div>
                   <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">
-                <div>
-                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>8 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">
-                <div>
-                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">How to Find &amp; Delete Old node_modules on Mac Safely (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>

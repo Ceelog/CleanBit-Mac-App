@@ -7,6 +7,20 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</title>
+      <link>https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Safely clear npm, Homebrew, pip, uv, Yarn, Bun, pnpm, SwiftPM, Cargo, and Go caches on macOS. Includes real Mac sizes, exact commands, and sandboxed GUI.</description>
+    </item>
+    <item>
+      <title>Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</title>
+      <link>https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Find why Claude Code, Cursor, and Codex eat gigabytes on Mac. Includes real developer Mac sizes, read-only audit commands, and safe cleanup steps.</description>
+    </item>
+    <item>
       <title>Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</title>
       <link>https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/</guid>
@@ -117,13 +131,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/best-free-mac-cleaners/</guid>
       <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
       <description>Compare the best free Mac cleaners in 2026—macOS Storage, Pearcleaner, AppCleaner, OnyX, GrandPerspective, Mole, and CleanBit&#39;s free scan + 2 free cleans.</description>
-    </item>
-    <item>
-      <title>Claude Code, Cursor and Codex Eating Disk Space on Your Mac? Here&#39;s Where It Goes</title>
-      <link>https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/</guid>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Find out why Claude Code, Cursor, and Codex consume gigabytes on macOS. Includes real developer Mac measurements, read-only audit commands, and safe cleanup steps.</description>
     </item>
   </channel>
 </rss>
