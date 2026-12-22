@@ -153,8 +153,9 @@ Instead of hiding files behind an opaque "System Junk" score, CleanBit lets you 
 
 **[Download CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**
 
-## Related Guides & Comparisons
+## Related Guides & Tools
 
+- Want to check exactly how much disk space is free vs. purgeable before cleaning? Read [How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)](/guides/how-to-check-storage-on-mac/).
 - Need to track down oversized files, hidden multi-file folders, or exact duplicate copies? Read [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](/guides/how-to-find-large-files-on-mac/) and [How to Find and Remove Duplicate Files on a Mac Safely (2026)](/guides/how-to-find-and-remove-duplicate-files-on-mac/).
 - Still seeing huge gray **System Data**? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/).
 - Clearing caches or removing old apps? Read [How to Clear Browser Cache on a Mac Without Losing Logins (2026)](/guides/how-to-clear-browser-cache-on-mac/), [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/), and [How to Uninstall Apps on a Mac Completely](/guides/how-to-uninstall-apps-on-mac-completely/).

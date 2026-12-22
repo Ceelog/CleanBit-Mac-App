@@ -150,7 +150,7 @@ docker system df 2&gt;/dev/null</code></pre></div>
 <aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest Sandbox Boundaries — What CleanBit Cannot Access or Delete:</strong> Because CleanBit runs inside Apple&#39;s App Sandbox without root privileges, it only reads folders you explicitly authorize (Full Disk Access is optional and needed only if you want to include Trash, Safari cache, or other app containers). It <strong>cannot</strong> delete APFS local Time Machine snapshots, pending macOS updates, <code>/System/Library/Caches</code>, <code>/Library/Caches</code>, <code>/private/tmp</code>, or iCloud Drive synced files (it prompts you to use Finder&#39;s <em>Remove Download</em>). CleanBit does not claim to &quot;free RAM&quot; or &quot;speed up Mac.&quot;</p></aside>
 <p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
 <h2 id="related-guides-tools">Related Guides &amp; Tools<a class="heading-anchor" href="#related-guides-tools" aria-label="Link to section">#</a></h2>
-<ul><li>Want a complete Mac cleanup checklist or safe duplicate cleanup too? Read <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</a> and <a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">How to Find and Remove Duplicate Files on a Mac Safely (2026)</a>.</li><li>Comparing visual Mac disk analyzers? See <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a>.</li><li>Dealing with huge gray <strong>System Data</strong>, caches, or app leftovers? Read <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is It Safe to Delete <code>~/Library/Caches</code> on a Mac?</a>, and <a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely</a>.</li><li>Want a zero-install Terminal script instead? Try our read-only <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li></ul>
+<ul><li>Want a complete Mac storage check or cleanup checklist too? Read <a href="/guides/how-to-check-storage-on-mac/">How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</a>, <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</a>, and <a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">How to Find and Remove Duplicate Files on a Mac Safely (2026)</a>.</li><li>Comparing visual Mac disk analyzers? See <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a>.</li><li>Dealing with huge gray <strong>System Data</strong>, caches, or app leftovers? Read <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is and How to Clear It Safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is It Safe to Delete <code>~/Library/Caches</code> on a Mac?</a>, and <a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely</a>.</li><li>Want a zero-install Terminal script instead? Try our read-only <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li></ul>
 <h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
 <h3 id="how-do-i-find-the-largest-files-on-my-mac-without-downloading-an-app">How do I find the largest files on my Mac without downloading an app?<a class="heading-anchor" href="#how-do-i-find-the-largest-files-on-my-mac-without-downloading-an-app" aria-label="Link to section">#</a></h3>
 <p>Open <strong>System Settings → General → Storage</strong>, click the info (<code>i</code>) icon next to <strong>Documents</strong>, and select <strong>Large Files</strong>. For a deeper search across your whole Home folder—including hidden <code>~/Library</code> files—press <strong><code>Command + F</code></strong> in Finder, add the <strong>File Size</strong> filter (<code>is greater than 100 MB</code> or <code>500 MB</code>), and add <strong>System files → are included</strong>.</p>
@@ -178,7 +178,13 @@ docker system df 2&gt;/dev/null</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
+          <a class="card guide-card" href="/guides/how-to-check-storage-on-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>11 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
                 <div>
                   <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>10 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</h3>
@@ -188,12 +194,6 @@ docker system df 2&gt;/dev/null</code></pre></div>
                 <div>
                   <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>9 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
-                <div>
-                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>

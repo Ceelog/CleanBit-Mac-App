@@ -7,6 +7,13 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</title>
+      <link>https://getcleanbit.app/guides/how-to-check-storage-on-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-check-storage-on-mac/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Check disk space on a Mac in System Settings, Finder, Disk Utility, and Terminal—decode Available vs Purgeable storage and inspect hidden folders safely.</description>
+    </item>
+    <item>
       <title>Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</title>
       <link>https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/</guid>

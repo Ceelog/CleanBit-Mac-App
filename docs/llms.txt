@@ -15,6 +15,7 @@
 - Safety Model: Recommended caches rebuild automatically (deleted permanently by default, Trash optional); Review items, project build artifacts, manual selections, and uninstalled apps always move to Trash; Info Only items (local AI models, pnpm store, Docker disk image) are never deleted.
 
 ## English Guides
+- [How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)](https://getcleanbit.app/guides/how-to-check-storage-on-mac/): Check disk space on a Mac in System Settings, Finder, Disk Utility, and Terminal—decode Available vs Purgeable storage and inspect hidden folders safely.
 - [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/): Safely clear npm, Homebrew, pip, uv, Yarn, Bun, pnpm, SwiftPM, Cargo, and Go caches on macOS. Includes real Mac sizes, exact commands, and sandboxed GUI.
 - [Claude Code, Cursor & Codex Disk Space on Mac: Fix (2026)](https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/): Find why Claude Code, Cursor, and Codex eat gigabytes on Mac. Includes real developer Mac sizes, read-only audit commands, and safe cleanup steps.
 - [Is Xcode DerivedData Safe to Delete? How to Clean It (2026)](https://getcleanbit.app/guides/is-xcode-deriveddata-safe-to-delete/): Yes—Xcode DerivedData is safe to delete on Mac. See what's inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data.

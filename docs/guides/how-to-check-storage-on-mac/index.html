@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026) — CleanBit</title>
+  <meta name="description" content="Check disk space on a Mac in System Settings, Finder, Disk Utility, and Terminal—decode Available vs Purgeable storage and inspect hidden folders safely." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/how-to-check-storage-on-mac/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-check-storage-on-mac/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-check-storage-on-mac/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026) — CleanBit" />
+  <meta property="og:description" content="Check disk space on a Mac in System Settings, Finder, Disk Utility, and Terminal—decode Available vs Purgeable storage and inspect hidden folders safely." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/how-to-check-storage-on-mac/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026) — CleanBit" />
+  <meta name="twitter:description" content="Check disk space on a Mac in System Settings, Finder, Disk Utility, and Terminal—decode Available vs Purgeable storage and inspect hidden folders safely." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-space.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)","description":"Check disk space on a Mac in System Settings, Finder, Disk Utility, and Terminal—decode Available vs Purgeable storage and inspect hidden folders safely.","datePublished":"2026-12-22","dateModified":"2026-12-22","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-check-storage-on-mac/","image":"https://getcleanbit.app/assets/screens/en-space.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)","item":"https://getcleanbit.app/guides/how-to-check-storage-on-mac/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I check storage on a MacBook in macOS Sequoia or newer?","acceptedAnswer":{"@type":"Answer","text":"Click the Apple menu () in the top-left corner, open System Settings → General → Storage, and wait 1–2 minutes for the color-coded storage bar to finish calculating. Click the info (i) icon beside Applications, Documents, Messages, Mail, or Developer to inspect individual items."}},{"@type":"Question","name":"Why do Finder, System Settings, and Disk Utility show different free space on Mac?","acceptedAnswer":{"@type":"Answer","text":"Finder and System Settings report Available space, which combines truly empty blocks with Purgeable storage (iCloud Drive local copies, local Time Machine snapshots, and temporary caches macOS can reclaim on demand). Disk Utility and Terminal's df -h distinguish strictly free blocks from purgeable space, which is why the numbers can differ by tens of gigabytes."}},{"@type":"Question","name":"How can I see hidden folders like ~/Library when checking Mac storage?","acceptedAnswer":{"@type":"Answer","text":"In Finder, open your Home folder (Shift + Command + H) and press Shift + Command + . (period) to show hidden directories such as ~/Library, ~/.cache, and ~/.npm. Switch to List view (Command + 2), press Command + J, and enable Calculate all sizes—or run du -sh ~/Library/* 2>/dev/null | sort -hr | head -n 15 in Terminal for an instant read-only summary."}},{"@type":"Question","name":"What is \"Purgeable\" storage on a Mac, and can I delete it manually?","acceptedAnswer":{"@type":"Answer","text":"Purgeable space is data macOS tracks as safe to reclaim automatically when free space gets low—such as local copies of files already synced to iCloud Drive, local APFS Time Machine snapshots, and Apple TV/Music caches. You should not delete system snapshot directories manually; instead, use Finder's *Remove Download* on unneeded iCloud Drive folders, finish any pending Time Machine backup, or let macOS reclaim purgeable space automatically."}},{"@type":"Question","name":"How can I check what is taking up space on my Mac without using Terminal?","acceptedAnswer":{"@type":"Answer","text":"Combine System Settings → General → Storage (for Documents, Applications, Messages, and Mail) with Finder's Calculate all sizes (Command + 2, then Command + J) and Disk Utility (to see Purgeable space and APFS snapshots). If you want a single visual breakdown that also inspects hidden ~/Library caches and developer folders without root access, CleanBit offers unlimited free Space Analysis and Smart Scan on the Mac App Store."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-check-storage-on-mac/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac Storage</div>
+            <h1>How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</h1>
+            <p class="article-lead">Check disk space on a Mac in System Settings, Finder, Disk Utility, and Terminal—decode Available vs Purgeable storage and inspect hidden folders safely.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-22</span>
+              <span>·</span>
+              <span>11 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>To check storage on a Mac in macOS Sequoia or newer, open the Apple menu () → System Settings → General → Storage and wait 1–2 minutes for macOS to calculate each category.</strong> For an exact folder-by-folder breakdown—including hidden <code>~/Library</code> directories and why <strong>Available</strong> and <strong>Purgeable</strong> numbers disagree—use <strong>Finder</strong> (<code>Command + I</code> and <code>Calculate all sizes</code>), <strong>Disk Utility</strong>, or read-only <strong>Terminal</strong> commands (<code>df -h</code>, <code>du -sh</code>), or inspect your folders visually with a free read-only scan in <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store</a> — unlimited free scan, Space Analysis, and first 2 cleans free).</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want a 100% read-only Terminal storage audit without typing commands by hand?</strong> Generate a copy-paste audit script with our <a href="/tools/disk-check/">Mac Disk Check tool</a>, or explore your folders visually inside Apple&#39;s App Sandbox with <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<p>Most people check Mac storage for one reason: the drive feels unexpectedly full and macOS&#39;s built-in color bar hides tens of gigabytes inside vague buckets like <strong>System Data</strong> or <strong>Documents</strong>. Below are the four safest ways to check disk space on a MacBook or desktop Mac—from zero-Terminal graphical steps to exact APFS and hidden-folder audits.</p>
+<h2 id="quick-comparison-4-ways-to-check-disk-space-on-a-mac">Quick Comparison: 4 Ways to Check Disk Space on a Mac<a class="heading-anchor" href="#quick-comparison-4-ways-to-check-disk-space-on-a-mac" aria-label="Link to section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Method</th><th style="text-align:left">Best For</th><th style="text-align:left">Shows Hidden <code>~/Library</code> &amp; Dotfiles?</th><th style="text-align:left">Separates Purgeable / Snapshots?</th><th style="text-align:left">Needs Admin / Root?</th></tr></thead><tbody><tr><td style="text-align:left"><strong>System Settings → Storage</strong></td><td style="text-align:left">Fast category overview, Messages/Mail attachments, large Documents</td><td style="text-align:left">No (lumps most into <em>System Data</em>)</td><td style="text-align:left">No (blends purgeable into <em>Available</em>)</td><td style="text-align:left">No</td></tr><tr><td style="text-align:left"><strong>Finder (<code>⌘I</code>, <code>⌘/</code>, <code>⌘J</code>)</strong></td><td style="text-align:left">Checking drive free space and sorting visible folders by size</td><td style="text-align:left">Only after pressing <code>Shift + Command + .</code></td><td style="text-align:left">Shows Purgeable in <code>Get Info</code> (<code>⌘I</code>)</td><td style="text-align:left">No</td></tr><tr><td style="text-align:left"><strong>Disk Utility &amp; Terminal (<code>df</code>/<code>du</code>)</strong></td><td style="text-align:left">Exact APFS volume math, <code>~/Library</code> audit, local Time Machine snapshots</td><td style="text-align:left">Yes (<code>du -sh ~/Library/*</code>)</td><td style="text-align:left">Yes (<code>diskutil apfs list</code>, <code>tmutil</code>)</td><td style="text-align:left">No (for Home &amp; APFS status)</td></tr><tr><td style="text-align:left"><strong>CleanBit (Mac App Store)</strong></td><td style="text-align:left">Interactive folder tree (<strong>Space Analysis</strong>) + plain-language cache breakdown</td><td style="text-align:left">Yes (all authorized Home folders &amp; dev/AI caches)</td><td style="text-align:left">Shows Home-folder System Data; notes APFS snapshots are macOS-managed</td><td style="text-align:left">No (App Sandbox; FDA optional)</td></tr></tbody></table></div>
+<h2 id="part-1-how-to-check-storage-on-a-mac-without-terminal-3-built-in-ways">Part 1: How to Check Storage on a Mac Without Terminal (3 Built-In Ways)<a class="heading-anchor" href="#part-1-how-to-check-storage-on-a-mac-without-terminal-3-built-in-ways" aria-label="Link to section">#</a></h2>
+<h3 id="method-1-system-settings-general-storage-macos-1315">Method 1: System Settings → General → Storage (macOS 13–15+)<a class="heading-anchor" href="#method-1-system-settings-general-storage-macos-1315" aria-label="Link to section">#</a></h3>
+<p>This is the quickest graphical starting point on modern MacBooks and desktop Macs:</p>
+<ol><li>Click the <strong>Apple menu ()</strong> in the top-left corner of your screen and choose <strong>System Settings</strong>.</li><li>In the left sidebar, click <strong>General</strong>, then click <strong>Storage</strong>. (On older macOS Monterey 12 and earlier, open <strong>Apple menu → About This Mac → Storage</strong> instead.)</li><li><strong>Wait 1–3 minutes</strong> for the colored bar to finish calculating—especially the gray <strong>System Data</strong> section at the right end.</li><li>Click the <strong>info (<code>i</code>)</strong> button beside each category to inspect what is inside:</li></ol>
+<ul><li><strong>Applications:</strong> Sort installed apps by size or last accessed date.</li><li><strong>Documents:</strong> Switch tabs between <strong>Large Files</strong>, <strong>Downloads</strong>, <strong>Unsupported Apps</strong>, and <strong>File Browser</strong>.</li><li><strong>Messages &amp; Mail:</strong> Surface large video clips and attachments quickly.</li><li><strong>Developer</strong> (shown if Xcode is installed): Summarizes Xcode caches, Device Support, and project build data.</li></ul>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p>System Settings intentionally hides most contents inside <code>~/Library</code> and dot-folders (<code>~/.npm</code>, <code>~/.cache</code>, <code>~/.claude</code>, <code>~/.codex</code>) inside the gray <strong>System Data</strong> bar, so clicking <code>(i)</code> will not appear on System Data itself.</p></aside>
+<h3 id="method-2-finder-get-info-status-bar-calculate-all-sizes">Method 2: Finder (<code>Get Info</code>, Status Bar &amp; <code>Calculate all sizes</code>)<a class="heading-anchor" href="#method-2-finder-get-info-status-bar-calculate-all-sizes" aria-label="Link to section">#</a></h3>
+<p>Finder gives you both a quick drive summary and folder-level size sorting:</p>
+<ol><li><strong>Check total capacity, Available, and Purgeable space:</strong> Select <strong>Macintosh HD</strong> on your Desktop (or press <code>Shift + Command + C</code> in Finder to open <em>Computer</em>), then press <strong><code>Command + I</code></strong> (<em>Get Info</em>). You will see <strong>Capacity</strong>, <strong>Available</strong> (with <strong>purgeable</strong> listed in parentheses), and <strong>Used</strong>.</li><li><strong>Keep free space visible in every Finder window:</strong> Press <strong><code>Command + /</code></strong> (or choose <strong>View → Show Status Bar</strong>) to display remaining space at the bottom of every Finder window.</li><li><strong>See folder sizes inside your Home folder:</strong> Press <strong><code>Shift + Command + H</code></strong> to open your Home folder, switch to List view (<strong><code>Command + 2</code></strong>), press <strong><code>Command + J</code></strong> (<em>Show View Options</em>), and check <strong>Calculate all sizes</strong>. Click the <strong>Size</strong> column header to sort largest folders to the top.</li><li><strong>Reveal hidden folders:</strong> Press <strong><code>Shift + Command + .</code></strong> (period) in Finder to toggle hidden folders like <code>~/Library</code>, <code>~/.cache</code>, and <code>~/.npm</code> into view (press the same shortcut again to hide them).</li></ol>
+<h3 id="method-3-disk-utility-exact-apfs-volume-snapshot-breakdown">Method 3: Disk Utility (Exact APFS Volume &amp; Snapshot Breakdown)<a class="heading-anchor" href="#method-3-disk-utility-exact-apfs-volume-snapshot-breakdown" aria-label="Link to section">#</a></h3>
+<p>When Finder and System Settings seem to disagree about how much disk space is actually free, open <strong>Disk Utility</strong> (<code>Command + Space</code> → type <em>Disk Utility</em>):</p>
+<ol><li>Click <strong>View → Show All Devices</strong> (<code>Command + 2</code>) in the menu bar.</li><li>Select <strong>Macintosh HD - Data</strong> (the APFS volume holding your apps and files) under the internal SSD container.</li><li>Check the bar at the top—Disk Utility separates <strong>Used</strong>, <strong>Other Volumes</strong>, <strong>Purgeable</strong>, and true <strong>Free</strong> space, and lists any active <strong>APFS Snapshots</strong> underneath (choose <strong>View → Show APFS Snapshots</strong>).</li></ol>
+<h2 id="part-2-why-mac-storage-numbers-often-dont-add-up">Part 2: Why Mac Storage Numbers Often Don&#39;t Add Up<a class="heading-anchor" href="#part-2-why-mac-storage-numbers-often-dont-add-up" aria-label="Link to section">#</a></h2>
+<p>If you just deleted 30 GB of videos and your Mac still says the disk is full, one of four macOS storage mechanics is usually responsible:</p>
+<ol><li><strong>Trash isn&#39;t emptied:</strong> Moving files to the Trash does not release SSD blocks until you empty the Trash (<code>Shift + Command + Delete</code> in Finder).</li><li><strong>&quot;Available&quot; includes Purgeable space:</strong> Finder and System Settings count <strong>Purgeable</strong> data (cached iCloud files, local Time Machine snapshots, and temporary system caches) as <em>Available</em>, while installers and command-line tools often look at strictly <strong>Free</strong> blocks.</li><li><strong>APFS local Time Machine snapshots:</strong> Even without an external backup drive plugged in, macOS can hold hourly APFS snapshots for ~24 hours that retain blocks from recently deleted files until macOS automatically thins them.</li><li><strong>Hidden <code>~/Library</code> and developer/AI directories:</strong> Browser caches, app leftovers, Xcode simulators, package manager caches (<code>uv</code>, <code>npm</code>, <code>pnpm</code>), and AI coding tool data live inside hidden directories that standard Finder browsing skips.</li></ol>
+<h3 id="real-storage-breakdown-from-one-developer-mac">Real Storage Breakdown from One Developer Mac<a class="heading-anchor" href="#real-storage-breakdown-from-one-developer-mac" aria-label="Link to section">#</a></h3>
+<p>To illustrate how much disk space hides outside <code>Documents</code> and <code>Downloads</code>, here is a read-only audit from <strong>one developer Mac</strong> (926 GB startup SSD, 120 GB available, measured on 2026-12-22):</p>
+<ul><li><strong>Raw directory footprint via read-only <code>du</code></strong> <em>(note: <code>du</code> measures total folder size, not what should be deleted blindly)</em>:</li><li><code>CoreSimulator/Devices</code>: <strong>73.8 GB</strong></li><li>Project <code>node_modules</code> (318 folders in Home, excluding <code>Library</code>): <strong>68.8 GB</strong></li><li><code>iOS DeviceSupport</code>: <strong>44.2 GB</strong></li><li><code>Xcode DerivedData</code>: <strong>33.2 GB</strong></li><li><code>~/.cache/huggingface</code> (local AI models): <strong>17.7 GB</strong></li><li><code>uv</code> cache: <strong>16.3 GB</strong> · <code>pnpm</code> store: <strong>7.9 GB</strong> · <code>~/.npm</code>: <strong>5.4 GB</strong> · Homebrew cache: <strong>454 MB</strong></li><li>VS Code <code>Application Support</code>: <strong>6.6 GB</strong> · <code>.venv</code> (10 folders): <strong>5.3 GB</strong> · <code>~/.codex</code>: <strong>5.0 GB</strong> · <code>.build</code> (8 folders): <strong>2.5 GB</strong> · <code>~/.claude</code>: <strong>1.5 GB</strong></li><li><strong>Read-only CleanBit Smart Scan engine on the same Mac:</strong> Discovered <strong>201.23 GB</strong> across built-in rules and flagged <strong>130.22 GB</strong> as safely cleanable in <strong>11.6 seconds</strong>—including <strong>35.66 GB</strong> in <code>Xcode DerivedData</code>, <strong>33.19 GB</strong> cleanable out of 47.41 GB in old <code>iOS DeviceSupport</code>, <strong>22 GB</strong> cleanable out of 47.94 GB in shut-down simulator caches, <strong>17.46 GB</strong> in <code>uv</code> cache, <strong>9.26 GB</strong> in everyday user <code>App Caches</code>, <strong>5.06 GB</strong> in Chrome Disk Cache, <strong>4.7 GB</strong> in <code>npm</code> cache, and <strong>667 MB</strong> cleanable in old Claude Code versions—while listing <strong>19.05 GB</strong> of Hugging Face models and <strong>8.32 GB</strong> of hard-linked <code>pnpm</code> store strictly as <strong>Info Only</strong> (never deleted).</li></ul>
+<p>Every Mac is different: even on a non-developer Mac, old <code>.dmg</code> installers, browser caches, Messages videos, uninstalled app leftovers, and forgotten exports commonly account for 20–60+ GB.</p>
+<h2 id="part-3-read-only-terminal-commands-to-check-mac-disk-space">Part 3: Read-Only Terminal Commands to Check Mac Disk Space<a class="heading-anchor" href="#part-3-read-only-terminal-commands-to-check-mac-disk-space" aria-label="Link to section">#</a></h2>
+<p>Every command below is <strong>100% read-only</strong>—none of them modify or delete files, and none require <code>sudo</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># 1. Exact capacity, used, and free space on your macOS Data volume
+df -h /System/Volumes/Data
+
+# 2. APFS container breakdown (capacity in use, free space, snapshots)
+diskutil apfs list
+
+# 3. Largest top-level folders in your Home directory (including dotfiles)
+du -sh ~/* ~/.[!.]* 2&gt;/dev/null | sort -hr | head -n 15
+
+# 4. Largest folders hidden inside ~/Library
+du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -n 15
+
+# 5. Check APFS local Time Machine snapshots (no sudo needed)
+tmutil listlocalsnapshots /</code></pre></div>
+<p>Want a tailored read-only command that also checks Xcode, package managers, <code>node_modules</code>, and AI tool folders? Generate one in seconds with our <a href="/tools/disk-check/">Mac Disk Check read-only audit tool</a>.</p>
+<h2 id="part-4-check-your-mac-storage-visually-with-cleanbit">Part 4: Check Your Mac Storage Visually with CleanBit<a class="heading-anchor" href="#part-4-check-your-mac-storage-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.2, macOS 15+, 9 interface languages), a native SwiftUI utility distributed exclusively on the <strong>Mac App Store</strong> inside Apple&#39;s <strong>App Sandbox</strong>—with no root password and no background helper daemon.</p>
+<p>If you want to see both <strong>where space went</strong> and <strong>what is actually safe to remove</strong> without juggling Finder shortcuts and Terminal <code>du</code> flags:</p>
+<figure class="prose-figure"><img src="/assets/screens/en-space.webp" alt="CleanBit Space Analysis tree view showing folder sizes across a Mac" loading="lazy" decoding="async" /><figcaption>CleanBit Space Analysis maps folder sizes level by level so oversized directories, caches, and project folders stand out immediately.</figcaption></figure>
+<ol><li><strong>Drill down folder by folder in Space Analysis:</strong> Inspect your authorized Home folders in a fast tree view so both giant individual files and multi-file folders (<code>~/Library</code>, <code>node_modules</code>, <code>DerivedData</code>, old archives) appear immediately.</li><li><strong>Understand every item in Smart Scan before deciding:</strong> CleanBit groups discovered storage into <strong>Recommended</strong> (rebuildable app, browser, and developer caches—running apps automatically locked), <strong>Review</strong> (never pre-selected; always moved to the <strong>Trash</strong>—old <code>.dmg</code>/<code>.pkg</code> installers, uninstalled app leftovers, Git-safe project build folders, date-filtered Claude Code &amp; Codex sessions), and <strong>Info Only</strong> (Hugging Face/Ollama/LM Studio/PyTorch models, <code>pnpm</code> store, Docker disk images—shown for visibility, never deleted). Nothing is deleted until you review the confirmation split and click confirm.</li><li><strong>Spot Large Files, Duplicates &amp; Low-Space Warnings:</strong> Filter <strong>Large Files</strong> by size and last-opened date, find byte-identical <strong>Duplicates</strong> (always keeping at least one copy), or enable optional <strong>menu bar status and low-disk-space alerts</strong> so storage never surprises you before a macOS update.</li></ol>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest App Sandbox Boundaries:</strong> CleanBit only reads folders you explicitly authorize through the macOS open panel; file names, paths, and file contents never leave your Mac (CleanBit collects anonymous usage counts such as rule IDs and cleaned MB via Firebase Analytics, not file details). Full Disk Access is optional and only needed to inspect Trash, Safari cache, and other app containers. CleanBit cannot delete APFS local snapshots, <code>/private/tmp</code>, or protected <code>/System</code> caches, and does not claim to free RAM or speed up a healthy Mac.</p></aside>
+<p><strong>Pricing:</strong> Unlimited <strong>Space Analysis</strong>, <strong>Smart Scan</strong>, <strong>Large Files</strong>, <strong>Duplicates</strong>, and <strong>App Uninstaller</strong> inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store. Optional paid upgrades are <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 lifetime</strong> (one-time purchase; regional App Store prices may vary).</p>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<h2 id="next-steps-after-checking-your-storage">Next Steps After Checking Your Storage<a class="heading-anchor" href="#next-steps-after-checking-your-storage" aria-label="Link to section">#</a></h2>
+<p>Once you know what is using disk space, jump directly to the safe cleanup guide for that bucket:</p>
+<ul><li>General cleanup checklist: <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</a></li><li>Huge gray System Data bar: <a href="/guides/mac-system-data-huge-how-to-clear/">How to Clear System Data on Mac: Fix Huge Storage (2026)</a></li><li>Big files, duplicates, caches &amp; old apps: <a href="/guides/how-to-find-large-files-on-mac/">How to Find Large Files on a Mac</a>, <a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">How to Find and Remove Duplicate Files on a Mac</a>, <a href="/guides/how-to-clear-browser-cache-on-mac/">How to Clear Browser Cache on a Mac Without Losing Logins</a>, and <a href="/guides/how-to-uninstall-apps-on-mac-completely/">How to Uninstall Apps on a Mac Completely</a></li><li>Developer &amp; AI coding storage: <a href="/guides/how-to-clear-package-manager-caches-mac/">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Is Xcode DerivedData Safe to Delete?</a>, <a href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely</a>, and <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">How to Find &amp; Delete Old <code>node_modules</code> on Mac Safely</a></li><li>Comparing visual analyzers &amp; cleaners: <a href="/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/">Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026)</a> and <a href="/guides/best-disk-cleaners-mac-app-store/">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</a></li></ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="how-do-i-check-storage-on-a-macbook-in-macos-sequoia-or-newer">How do I check storage on a MacBook in macOS Sequoia or newer?<a class="heading-anchor" href="#how-do-i-check-storage-on-a-macbook-in-macos-sequoia-or-newer" aria-label="Link to section">#</a></h3>
+<p>Click the <strong>Apple menu ()</strong> in the top-left corner, open <strong>System Settings → General → Storage</strong>, and wait 1–2 minutes for the color-coded storage bar to finish calculating. Click the info (<code>i</code>) icon beside Applications, Documents, Messages, Mail, or Developer to inspect individual items.</p>
+<h3 id="why-do-finder-system-settings-and-disk-utility-show-different-free-space-on-mac">Why do Finder, System Settings, and Disk Utility show different free space on Mac?<a class="heading-anchor" href="#why-do-finder-system-settings-and-disk-utility-show-different-free-space-on-mac" aria-label="Link to section">#</a></h3>
+<p>Finder and System Settings report <strong>Available</strong> space, which combines truly empty blocks with <strong>Purgeable</strong> storage (iCloud Drive local copies, local Time Machine snapshots, and temporary caches macOS can reclaim on demand). <strong>Disk Utility</strong> and Terminal&#39;s <code>df -h</code> distinguish strictly free blocks from purgeable space, which is why the numbers can differ by tens of gigabytes.</p>
+<h3 id="how-can-i-see-hidden-folders-like-library-when-checking-mac-storage">How can I see hidden folders like <code>~/Library</code> when checking Mac storage?<a class="heading-anchor" href="#how-can-i-see-hidden-folders-like-library-when-checking-mac-storage" aria-label="Link to section">#</a></h3>
+<p>In Finder, open your Home folder (<code>Shift + Command + H</code>) and press <strong><code>Shift + Command + .</code></strong> (period) to show hidden directories such as <code>~/Library</code>, <code>~/.cache</code>, and <code>~/.npm</code>. Switch to List view (<code>Command + 2</code>), press <code>Command + J</code>, and enable <strong>Calculate all sizes</strong>—or run <code>du -sh ~/Library/* 2&gt;/dev/null | sort -hr | head -n 15</code> in Terminal for an instant read-only summary.</p>
+<h3 id="what-is-purgeable-storage-on-a-mac-and-can-i-delete-it-manually">What is &quot;Purgeable&quot; storage on a Mac, and can I delete it manually?<a class="heading-anchor" href="#what-is-purgeable-storage-on-a-mac-and-can-i-delete-it-manually" aria-label="Link to section">#</a></h3>
+<p>Purgeable space is data macOS tracks as safe to reclaim automatically when free space gets low—such as local copies of files already synced to iCloud Drive, local APFS Time Machine snapshots, and Apple TV/Music caches. You should not delete system snapshot directories manually; instead, use Finder&#39;s <em>Remove Download</em> on unneeded iCloud Drive folders, finish any pending Time Machine backup, or let macOS reclaim purgeable space automatically.</p>
+<h3 id="how-can-i-check-what-is-taking-up-space-on-my-mac-without-using-terminal">How can I check what is taking up space on my Mac without using Terminal?<a class="heading-anchor" href="#how-can-i-check-what-is-taking-up-space-on-my-mac-without-using-terminal" aria-label="Link to section">#</a></h3>
+<p>Combine <strong>System Settings → General → Storage</strong> (for Documents, Applications, Messages, and Mail) with <strong>Finder&#39;s Calculate all sizes</strong> (<code>Command + 2</code>, then <code>Command + J</code>) and <strong>Disk Utility</strong> (to see Purgeable space and APFS snapshots). If you want a single visual breakdown that also inspects hidden <code>~/Library</code> caches and developer folders without root access, <strong>CleanBit</strong> offers unlimited free <strong>Space Analysis</strong> and <strong>Smart Scan</strong> on the Mac App Store.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All disk usage figures were measured read-only on a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>10 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/claude-code-cursor-codex-disk-space-mac/">
+                <div>
+                  <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>9 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#quick-comparison-4-ways-to-check-disk-space-on-a-mac">Quick Comparison: 4 Ways to Check Disk Space on a Mac</a></li><li class="toc-h2"><a href="#part-1-how-to-check-storage-on-a-mac-without-terminal-3-built-in-ways">Part 1: How to Check Storage on a Mac Without Terminal (3 Built-In Ways)</a></li><li class="toc-h3"><a href="#method-1-system-settings-general-storage-macos-1315">Method 1: System Settings → General → Storage (macOS 13–15+)</a></li><li class="toc-h3"><a href="#method-2-finder-get-info-status-bar-calculate-all-sizes">Method 2: Finder (Get Info, Status Bar &amp; Calculate all sizes)</a></li><li class="toc-h3"><a href="#method-3-disk-utility-exact-apfs-volume-snapshot-breakdown">Method 3: Disk Utility (Exact APFS Volume &amp; Snapshot Breakdown)</a></li><li class="toc-h2"><a href="#part-2-why-mac-storage-numbers-often-dont-add-up">Part 2: Why Mac Storage Numbers Often Don&#39;t Add Up</a></li><li class="toc-h3"><a href="#real-storage-breakdown-from-one-developer-mac">Real Storage Breakdown from One Developer Mac</a></li><li class="toc-h2"><a href="#part-3-read-only-terminal-commands-to-check-mac-disk-space">Part 3: Read-Only Terminal Commands to Check Mac Disk Space</a></li><li class="toc-h2"><a href="#part-4-check-your-mac-storage-visually-with-cleanbit">Part 4: Check Your Mac Storage Visually with CleanBit</a></li><li class="toc-h2"><a href="#next-steps-after-checking-your-storage">Next Steps After Checking Your Storage</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#how-do-i-check-storage-on-a-macbook-in-macos-sequoia-or-newer">How do I check storage on a MacBook in macOS Sequoia or newer?</a></li><li class="toc-h3"><a href="#why-do-finder-system-settings-and-disk-utility-show-different-free-space-on-mac">Why do Finder, System Settings, and Disk Utility show different free space on Mac?</a></li><li class="toc-h3"><a href="#how-can-i-see-hidden-folders-like-library-when-checking-mac-storage">How can I see hidden folders like ~/Library when checking Mac storage?</a></li><li class="toc-h3"><a href="#what-is-purgeable-storage-on-a-mac-and-can-i-delete-it-manually">What is &quot;Purgeable&quot; storage on a Mac, and can I delete it manually?</a></li><li class="toc-h3"><a href="#how-can-i-check-what-is-taking-up-space-on-my-mac-without-using-terminal">How can I check what is taking up space on my Mac without using Terminal?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>

@@ -145,7 +145,7 @@ ncdu --read-only ~</code></pre></div>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code>du -sh ~/* ~/Library/* 2&gt;/dev/null | sort -hr | head -n 20</code></pre></div>
 <p>Want a fuller read-only audit covering Xcode, package managers, <code>node_modules</code>, and AI coding directories? Copy a customized read-only command from our <a href="/tools/disk-check/">Mac Disk Check audit script generator</a>.</p>
 <p>And if you are comparing broader cleanup tools beyond disk analyzers, see our companion guides:</p>
-<ul><li><a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a></li><li><a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a></li><li><a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives for Mac (2026)</a></li><li><a href="/guides/best-developer-disk-cleaners-mac/">Best Developer Disk Cleaners for Mac (CLI &amp; GUI)</a></li><li>Deep dives on specific folders and workflows: <a href="/guides/how-to-find-large-files-on-mac/">How to Find Large Files on a Mac (and Delete Them Safely, 2026)</a>, <a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">How to Find and Remove Duplicate Files on a Mac Safely (2026)</a>, <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is &amp; How to Clear It Safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is <code>~/Library/Caches</code> safe to delete?</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Is Xcode <code>DerivedData</code> safe to delete?</a>, and <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">Finding old <code>node_modules</code> on a Mac</a>.</li></ul>
+<ul><li><a href="/guides/best-disk-cleaners-mac-app-store/">Best Disk Cleaners on the Mac App Store (2026)</a></li><li><a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026)</a></li><li><a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives for Mac (2026)</a></li><li><a href="/guides/best-developer-disk-cleaners-mac/">Best Developer Disk Cleaners for Mac (CLI &amp; GUI)</a></li><li>Deep dives on specific folders and workflows: <a href="/guides/how-to-check-storage-on-mac/">How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</a>, <a href="/guides/how-to-find-large-files-on-mac/">How to Find Large Files on a Mac (and Delete Them Safely, 2026)</a>, <a href="/guides/how-to-find-and-remove-duplicate-files-on-mac/">How to Find and Remove Duplicate Files on a Mac Safely (2026)</a>, <a href="/guides/mac-system-data-huge-how-to-clear/">Mac &quot;System Data&quot; Is Huge: What It Is &amp; How to Clear It Safely</a>, <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is <code>~/Library/Caches</code> safe to delete?</a>, <a href="/guides/is-xcode-deriveddata-safe-to-delete/">Is Xcode <code>DerivedData</code> safe to delete?</a>, and <a href="/guides/how-to-find-and-delete-old-node-modules-on-mac/">Finding old <code>node_modules</code> on a Mac</a>.</li></ul>
 <h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
 <h3 id="what-is-the-best-free-daisydisk-alternative-on-mac">What is the best free DaisyDisk alternative on Mac?<a class="heading-anchor" href="#what-is-the-best-free-daisydisk-alternative-on-mac" aria-label="Link to section">#</a></h3>
 <p>For a <strong>visual map</strong>, <strong>GrandPerspective</strong> (free GPLv2 on SourceForge or <code>brew install --cask grandperspective</code>) is the best free DaisyDisk alternative. For a <strong>clean folder list</strong> without charts, use <strong>OmniDiskSweeper</strong> (freeware). For Terminal users, <strong>ncdu</strong> (<code>brew install ncdu</code>) is fast and open source. If you want a <strong>free Mac App Store Space Analysis tree view</strong> paired with plain-language cache explanations, <strong>CleanBit</strong> offers unlimited free Space Analysis and Smart Scan plus 2 free cleans.</p>
@@ -173,7 +173,13 @@ ncdu --read-only ~</code></pre></div>
           <section style="margin-top:44px">
         <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
         <div class="grid-2">
-          <a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
+          <a class="card guide-card" href="/guides/how-to-check-storage-on-mac/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>11 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/how-to-clear-package-manager-caches-mac/">
                 <div>
                   <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>10 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</h3>
@@ -183,12 +189,6 @@ ncdu --read-only ~</code></pre></div>
                 <div>
                   <div class="guide-meta"><span>AI &amp; Developer Storage</span><span>·</span><span>9 min read</span></div>
                   <h3 style="margin-top:6px;font-size:16px">Claude Code, Cursor &amp; Codex Disk Space on Mac: Fix (2026)</h3>
-                </div>
-                <span class="guide-more">Read guide →</span>
-              </a><a class="card guide-card" href="/guides/is-xcode-deriveddata-safe-to-delete/">
-                <div>
-                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>5 min read</span></div>
-                  <h3 style="margin-top:6px;font-size:16px">Is Xcode DerivedData Safe to Delete? How to Clean It (2026)</h3>
                 </div>
                 <span class="guide-more">Read guide →</span>
               </a>
