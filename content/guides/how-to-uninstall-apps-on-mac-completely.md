@@ -1,10 +1,10 @@
 ---
-title: How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)
-description: Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.
+title: Uninstall Apps on Mac Completely & Clear Leftovers (2026)
+description: Dragging a Mac app to the Trash leaves gigabytes in ~/Library. Safe Finder steps, Bundle ID Terminal checks, and sandboxed uninstaller rules (no root).
 target_query: how to uninstall apps on mac completely
 category: Mac Storage
 date: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-23
 alt_de: programme-auf-mac-komplett-deinstallieren
 alt_ja: mac-uninstall-apps-completely
 image: /assets/screens/en-uninstall.webp
@@ -38,8 +38,8 @@ macOS keeps an application's executable code separate from the files it creates 
 
 To illustrate how large app support folders and caches grow outside `/Applications`, here is what we measured on **one developer Mac** (read-only `du` folder totals plus CleanBit's read-only scan engine—note that `du` directory size shows total footprint, not what should be blindly deleted):
 
-- **Single-app support & tool directories (`du` totals):** **5.9 GB** inside VS Code's `~/Library/Application Support` folder alone, **4.8 GB** in `~/.codex`, **1.5 GB** in `~/.claude`, and **983 MB** in `~/.local/share/claude` (plus **17.7 GB** in `~/.cache/huggingface` for local models).
-- **CleanBit read-only Smart Scan engine:** Discovered **160.57 GB** across built-in rules and marked **93.25 GB** as safely cleanable in 9.8 seconds—including **6.6 GB** across 74 user `App Caches` (`~/Library/Caches`), **4.92 GB** of Chrome Disk Cache, **25.89 GB** of Xcode `DerivedData`, **40.21 GB** of `iOS DeviceSupport` (**25.9 GB** cleanable while keeping the 2 newest), and **34.09 GB** of Simulator device caches (**27.06 GB** cleanable).
+- **Single-app support & tool directories (`du` totals):** **6.6 GB** inside VS Code's `~/Library/Application Support` folder alone, **5.0 GB** in `~/.codex`, **1.5 GB** in `~/.claude`, and **983 MB** in `~/.local/share/claude` (plus **17.7 GB** in `~/.cache/huggingface` for local models).
+- **CleanBit read-only Smart Scan engine:** Discovered **201.23 GB** across built-in rules and marked **130.22 GB** as safely cleanable in 11.6 seconds—including **9.26 GB** across 79 user `App Caches` (`~/Library/Caches`), **5.06 GB** of Chrome Disk Cache, **35.66 GB** of Xcode `DerivedData`, **47.41 GB** of `iOS DeviceSupport` (**33.19 GB** cleanable while keeping the 2 newest), and **47.94 GB** of Simulator device caches (**22 GB** cleanable).
 
 Even on a non-developer Mac, leaving two or three old Electron apps, creative suites, or messaging clients behind in `~/Library/Application Support` and `~/Library/Caches` easily ties up 10–30 GB inside macOS's gray **System Data** bar.
 
@@ -127,10 +127,10 @@ CleanBit handles both **fresh uninstalls** (via the **App Uninstaller** tab) and
 
 ## Related Guides & Comparisons
 
-- Need a broader step-by-step storage cleanup checklist for everyday and developer files? Read [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](/guides/how-to-free-up-disk-space-on-mac/).
+- Need to check your Mac's overall storage breakdown or follow a full cleanup checklist? Read [How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)](/guides/how-to-check-storage-on-mac/) and [How to Free Up Disk Space on Mac & MacBook (2026 Guide)](/guides/how-to-free-up-disk-space-on-mac/).
 - Comparing uninstallers and Mac cleaners across free, open-source, and Mac App Store options? Read [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/) (covers **AppCleaner** and **Pearcleaner** alongside CleanBit), [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/), and [Best CleanMyMac Alternatives for Mac (2026)](/guides/best-cleanmymac-alternatives-mac/).
-- Still seeing huge gray storage after removing old apps? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/) and [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/).
-- Developer or AI coding Mac? Check [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/) or generate a read-only audit script with the [Mac Disk Check tool](/tools/disk-check/).
+- Still seeing huge gray storage after removing old apps? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/), [Clear Browser Cache on Mac Without Losing Logins (2026)](/guides/how-to-clear-browser-cache-on-mac/), and [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/).
+- Developer or AI coding Mac? Check [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](/guides/how-to-clear-package-manager-caches-mac/), [Best Developer Disk Cleaners for Mac (CLI & GUI)](/guides/best-developer-disk-cleaners-mac/), or generate a read-only audit script with the [Mac Disk Check tool](/tools/disk-check/).
 - Deutsch / 日本語: [Programme auf dem Mac komplett deinstallieren (ohne Reste in `~/Library`)](/de/guides/programme-auf-mac-komplett-deinstallieren/) · [Mac・MacBook アプリの完全な消し方・アンインストール方法（`~/Library` 残りファイル対策）](/ja/guides/mac-uninstall-apps-completely/).
 
 ## Frequently Asked Questions

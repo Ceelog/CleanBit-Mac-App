@@ -1,13 +1,13 @@
 ---
-title: Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026): Visual Maps, Tree Views & Sandboxed Options
+title: Best Mac Disk Space Analyzers & DaisyDisk Alternatives
 description: Compare top Mac disk space analyzers and DaisyDisk alternatives in 2026: DaisyDisk, GrandPerspective, OmniDiskSweeper, Disk Inventory X, ncdu, and CleanBit.
 target_query: mac disk space analyzer
 category: Buying Guides
 date: 2026-12-04
-updated: 2026-12-17
+updated: 2026-12-23
 image: /assets/screens/en-space.webp
 competitor_list: true
-ai_disclosure: Written by the CleanBit developer with AI assistance. All versions, pricing, distribution channels, and feature boundaries below were verified from official developer websites, Homebrew, and the US Mac App Store on 2026-12-04.
+ai_disclosure: Written by the CleanBit developer with AI assistance. All competitor versions, pricing, distribution channels, and feature boundaries below were verified from official developer websites, Homebrew, and the US Mac App Store on 2026-12-04; CleanBit specs and measurements were updated on 2026-12-23.
 ---
 
 > [!NOTE]
@@ -27,7 +27,7 @@ A pure **Mac disk space visualizer** solves the first half of a full-SSD problem
 - **Best 100% free visual treemap (closest to WinDirStat/WizTree visually):** **GrandPerspective** (v3.8.1, free GPLv2 on SourceForge/Homebrew; $2.99 on Mac App Store) — Color-coded proportional rectangles make giant single files jump out immediately.
 - **Best 100% free column-list folder browser:** **OmniDiskSweeper** (freeware) — Clean Finder-style columns sorted largest-to-smallest without visual clutter.
 - **Best 100% free Terminal analyzer (developers & SSH):** **ncdu** (v2.9.x, free MIT open source via `brew install ncdu`) — Fast keyboard-driven folder tree in Terminal.
-- **Best sandboxed Mac App Store analyzer + guided cleaner (everyday + developer/AI):** **CleanBit** (v1.0.1, free unlimited Space Analysis & Smart Scan + first 2 cleans free; optional $4.99/mo, $19.99/yr, or $29.99 lifetime) — Pairs tree-view Space Analysis with plain-language impact notes, three safety tiers, Trash recovery for review items, and developer/AI rules.
+- **Best sandboxed Mac App Store analyzer + guided cleaner (everyday + developer/AI):** **CleanBit** (v1.0.2, free unlimited Space Analysis & Smart Scan + first 2 cleans free; optional $4.99/mo, $19.99/yr, or $29.99 lifetime) — Pairs tree-view Space Analysis with plain-language impact notes, three safety tiers, Trash recovery for review items, and developer/AI rules.
 
 ## Side-by-Side Comparison: Best Mac Disk Space Analyzers (Verified 2026-12-04)
 
@@ -41,7 +41,7 @@ All pricing, versions, and distribution models below were verified on **2026-12-
 | **OmniDiskSweeper** | Finder-like size-sorted columns | **100% Freeware** | Direct download from The Omni Group (outside App Sandbox) | No (shows raw folders) | Explicit Delete / Trash actions per selected folder | Modern macOS · Universal |
 | **Disk Inventory X** (v1.3) | Treemap + file-type list | **100% Free** (GPLv2) | Direct download / Homebrew (discontinued; outside App Sandbox) | No (visualizer only) | Reveal in Finder or move to **Trash** | Intel-only (needs **Rosetta 2** on Apple Silicon) |
 | **ncdu** (v2.9.x) | Keyboard Terminal tree (TUI) | **100% Free** (MIT open source) | Homebrew (`brew install ncdu`, Terminal) | No (shows raw folders) | Optional interactive permanent delete (`d`) | Recent macOS · Universal |
-| **CleanBit** (v1.0.1) | Tree-view Space Analysis + Large Files + Duplicates | **Free unlimited Space Analysis & Smart Scan + 2 free cleans**; optional **$4.99/mo**, **$19.99/yr**, or **$29.99 lifetime** | **Mac App Store only** (App Sandbox, no root helper, optional FDA) | **Yes** — plain-language impact note per Smart Scan rule + 3 safety tiers | Review items, build artifacts, AI sessions & manual file selections move to **Trash** | macOS 15+ · Universal · 9 languages |
+| **CleanBit** (v1.0.2) | Tree-view Space Analysis + Large Files + Duplicates | **Free unlimited Space Analysis & Smart Scan + 2 free cleans**; optional **$4.99/mo**, **$19.99/yr**, or **$29.99 lifetime** | **Mac App Store only** (App Sandbox, no root helper, optional FDA) | **Yes** — plain-language impact note per Smart Scan rule + 3 safety tiers | Review items, build artifacts, AI sessions & manual file selections move to **Trash** | macOS 15+ · Universal · 9 languages |
 
 > [!TIP]
 > **Want both a folder tree view and plain-language guidance on `~/Library` caches?** CleanBit lets you browse your folders with **Space Analysis** and inspect **Large Files** and **Duplicates** for free—plus run your **first 2 cleans free** inside Apple's App Sandbox. **[Try CleanBit on the Mac App Store →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**
@@ -50,7 +50,7 @@ All pricing, versions, and distribution models below were verified on **2026-12-
 
 **Best for:** Everyday Mac users, company-managed Macs, and developers who not only want to see *which folders are big*, but also want plain-language explanations of *what is safe to delete* inside Apple's Mac App Store App Sandbox.
 
-Most disk visualizers stop once they point at a 35 GB folder inside `~/Library`. **CleanBit** (v1.0.1, macOS 15+, native SwiftUI, 9 languages) combines an interactive tree-view **Space Analysis** browser, **Large Files** filter (by size and last-opened date), and byte-identical **Duplicates** finder (always keeping at least one copy) with a rule-based **Smart Scan** that explains every item in plain language before anything is removed.
+Most disk visualizers stop once they point at a 35 GB folder inside `~/Library`. **CleanBit** (v1.0.2, macOS 15+, native SwiftUI, 9 languages) combines an interactive tree-view **Space Analysis** browser, **Large Files** filter (by size and last-opened date), and byte-identical **Duplicates** finder (always keeping at least one copy) with a rule-based **Smart Scan** that explains every item in plain language before anything is removed.
 
 ![CleanBit Space Analysis tree view showing folder sizes across a Mac home directory](/assets/screens/en-space.webp "CleanBit's Space Analysis lets you drill down folder by folder alongside Large Files and Duplicate inspection.")
 
@@ -60,7 +60,7 @@ CleanBit runs exclusively on the Mac App Store inside Apple's **App Sandbox**—
 - **Review (never pre-selected; always moved to Trash):** Old `.dmg`/`.pkg`/`.iso`/`.xip` installers in Downloads, uninstalled app leftovers, project build artifacts (`node_modules`, Rust `target/`, Swift `.build/`, Python `.venv/`, `Pods`—showing last-modified dates and automatically skipping Git-tracked files, including `~/.claude/worktrees` and `~/.codex/worktrees`), date-filtered Claude Code and Codex sessions, manual file selections, and uninstalled apps.
 - **Info Only (visibility only; never deletable):** Local AI models (Hugging Face, Ollama, LM Studio, PyTorch), hard-linked `pnpm` stores, and Docker Desktop virtual disk images—so multi-gigabyte storage hogs are visible without accidental deletion.
 
-On one developer Mac we measured (read-only engine scan), CleanBit's Smart Scan rules discovered **152.45 GB** and marked **108.91 GB** as safely cleanable—including **25.86 GB** of Xcode `DerivedData`, **32.07 GB** of shut-down simulator caches, **10.58 GB** of `uv` cache, **5.88 GB** of app caches, and **4.79 GB** of Chrome disk cache (while a separate `du` audit on the same machine showed **307 `node_modules` folders occupying 67.4 GB** and **17.7 GB** of Hugging Face models). Before deleting anything, a confirmation dialog splits items moving to the **Trash** from permanent deletions and re-verifies each path and running-app lock.
+On one developer Mac we measured (read-only engine scan), CleanBit's Smart Scan rules discovered **201.23 GB** and marked **130.22 GB** as safely cleanable in 11.6 seconds—including **35.66 GB** of Xcode `DerivedData`, **22 GB** cleanable out of 47.94 GB of shut-down simulator caches, **33.19 GB** cleanable out of 47.41 GB of old `iOS DeviceSupport`, **17.46 GB** of `uv` cache, **9.26 GB** of app caches, and **5.06 GB** of Chrome disk cache (while a separate `du` audit on the same machine showed **318 `node_modules` folders occupying 68.8 GB** and **17.7 GB** of Hugging Face models). Before deleting anything, a confirmation dialog splits items moving to the **Trash** from permanent deletions and re-verifies each path and running-app lock.
 
 ![CleanBit confirmation dialog separating items moved to Trash from permanent deletions](/assets/screens/en-confirm.webp "Before deleting anything, CleanBit separates Trash-recoverable items from permanent deletions.")
 

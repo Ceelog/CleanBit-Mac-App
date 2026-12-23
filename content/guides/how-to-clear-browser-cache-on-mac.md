@@ -1,10 +1,10 @@
 ---
-title: How to Clear Browser Cache on a Mac (Safari, Chrome, Arc, Brave & Firefox) Without Losing Logins (2026)
-description: Clear browser cache on a Mac in Safari, Chrome, Arc, Brave, Edge, Vivaldi, and Firefox—freeing gigabytes of disk space without deleting cookies or logins.
+title: Clear Browser Cache on Mac Without Losing Logins (2026)
+description: Clear Safari, Chrome, Arc, Brave, Edge, Vivaldi & Firefox cache on Mac without losing cookies or logins—plus hidden profile cache paths & real Mac sizes.
 target_query: how to clear browser cache on mac
 category: Mac Storage
 date: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-23
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All browser cache paths and storage measurements come from a real developer Mac.
 ---
@@ -32,7 +32,7 @@ Most guides lump "cache" and "cookies" together, which is why people accidentall
 
 Before clicking anything, it helps to know what each browser bucket actually stores:
 
-- **Browser Cache (safe to clear):** Saved copies of webpage images, stylesheets, JavaScript/WebAssembly bytecode (`Code Cache`), and GPU shader caches (`GPUCache`, `DawnCache`, `GrShaderCache`). Clearing cache frees disk space and forces stale web apps to reload fresh assets. On **one developer Mac** we measured with CleanBit's scan engine, **Chrome Disk Cache** alone held **4.99 GB across 8 items** (alongside **7.54 GB** of general App Caches out of **180.02 GB** scanned).
+- **Browser Cache (safe to clear):** Saved copies of webpage images, stylesheets, JavaScript/WebAssembly bytecode (`Code Cache`), and GPU shader caches (`GPUCache`, `DawnCache`, `GrShaderCache`). Clearing cache frees disk space and forces stale web apps to reload fresh assets. On **one developer Mac** we measured with CleanBit's scan engine, **Chrome Disk Cache** alone held **5.06 GB across 8 items** (alongside **9.26 GB** of general App Caches out of **201.23 GB** discovered and **130.22 GB** safely cleanable).
 - **Cookies & Site Data (skip to stay signed in):** Authentication tokens, login sessions, shopping carts, and per-site preferences (stored in separate profile databases such as `Cookies`, `Local Storage`, `IndexedDB`, and Safari Website Data).
 - **History, Bookmarks & Passwords (never part of cache):** Stored in dedicated files (like Chromium `History`, `Bookmarks`, `Login Data`, Firefox `places.sqlite` / `logins.json`, or macOS Keychain / Passwords). Clearing only cache leaves all of these completely untouched.
 
@@ -144,8 +144,10 @@ I built **CleanBit** ([Mac App Store](https://apps.apple.com/app/apple-store/id6
 
 Browser caches usually account for 1–8 GB on a typical Mac. If your SSD is still critically tight, the real culprit is often one of these larger categories:
 
+- [How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)](/guides/how-to-check-storage-on-mac/) — see exact Available vs. Purgeable space and hidden folders
 - [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/) — safely audit third-party app and developer caches
-- [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide)](/guides/how-to-free-up-disk-space-on-mac/) — complete non-Terminal walkthrough
+- [How to Free Up Disk Space on Mac & MacBook (2026 Guide)](/guides/how-to-free-up-disk-space-on-mac/) — complete non-Terminal walkthrough
+- [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](/guides/how-to-clear-package-manager-caches-mac/) — reclaim gigabytes from developer package caches
 - [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/) — find out what really hides in System Data
 - [How to Find Large Files on a Mac (and Delete Them Safely)](/guides/how-to-find-large-files-on-mac/) — locate multi-GB videos, DMGs, and archives
 - [How to Find and Remove Duplicate Files on a Mac Safely](/guides/how-to-find-and-remove-duplicate-files-on-mac/) — remove exact duplicate downloads and photos
@@ -161,7 +163,7 @@ No—as long as you clear **only** the cache. In Safari, use **Develop → Empty
 Because Safari's **History → Clear History…** bundles browsing history, cookies, website data, and cached files into one action. If you only want to clear cached assets and keep your logins, enable **Safari → Settings → Advanced → Show features for web developers** and press **`Option + Command + E`** (**Develop → Empty Caches**).
 
 ### How much disk space does clearing browser cache actually free on a Mac?
-It varies by how many browsers and profiles you use. Everyday browsing typically accumulates **500 MB to 5+ GB** across HTTP caches, JavaScript `Code Cache`, and GPU shader caches—on one developer Mac we measured, Chrome Disk Cache alone held **4.99 GB**. If you need tens of gigabytes back, check `Downloads`, large files, uninstalled app leftovers, or developer folders like Xcode `DerivedData` and `node_modules`.
+It varies by how many browsers and profiles you use. Everyday browsing typically accumulates **500 MB to 5+ GB** across HTTP caches, JavaScript `Code Cache`, and GPU shader caches—on one developer Mac we measured, Chrome Disk Cache alone held **5.06 GB**. If you need tens of gigabytes back, check `Downloads`, large files, uninstalled app leftovers, or developer folders like Xcode `DerivedData` and `node_modules`.
 
 ### Should I quit Chrome or Safari before deleting cache folders manually?
 Yes. Always press **`Command + Q`** to quit a browser completely before deleting files inside `~/Library/Caches` or browser profile cache folders. Deleting cache files while the browser holds open file handles can cause tab crashes or prevent macOS from reclaiming the freed disk blocks until the browser exits.

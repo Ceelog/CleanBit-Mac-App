@@ -1,10 +1,10 @@
 ---
-title: How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)
-description: Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers.
+title: How to Free Up Disk Space on Mac & MacBook (2026 Guide)
+description: Free up disk space on Mac or MacBook safely in 6 Finder steps—no Terminal needed. Clear installers, caches, app leftovers & dev bloat with real Mac data.
 target_query: how to free up disk space on mac
 category: Mac Storage
 date: 2026-12-13
-updated: 2026-12-17
+updated: 2026-12-23
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -34,11 +34,11 @@ Work from top to bottom. Starting with low-risk, high-yield items prevents accid
 
 To show how fast everyday caches and developer directories stack up on a real machine, here is what we measured on **one developer Mac** (read-only CleanBit scan engine plus separate `du` directory totals—note that `du` shows total folder footprint, not what should be blindly deleted):
 
-- **CleanBit read-only Smart Scan engine:** Discovered **160.57 GB** across built-in rules and flagged **93.25 GB** as safely cleanable in 9.8 seconds, including:
-  - **Everyday user caches & browsers:** **6.6 GB** across 74 user `App Caches` (`~/Library/Caches`) and **4.92 GB** of Chrome Disk Cache
-  - **Xcode & iOS Simulators:** **25.89 GB** of `DerivedData`, **40.21 GB** of `iOS DeviceSupport` (**25.9 GB** cleanable while keeping the 2 newest), and **34.09 GB** of Simulator device caches (**27.06 GB** cleanable)
-  - **Package managers & AI tools:** **12.35 GB** of `uv` cache, **4.33 GB** of `npm` cache, **758.9 MB** of Bun cache, **456.3 MB** of Homebrew downloads, **1.03 GB** of old Claude Code versions (**667 MB** cleanable), plus **7.69 GB** `pnpm` store and **19.05 GB** Hugging Face models (both **Info Only**, never deleted)
-- **Separate `du` directory totals on the same Mac:** **67.4 GB** across 308 `node_modules` folders, **51.7 GB** in `CoreSimulator/Devices`, **37.4 GB** in `iOS DeviceSupport`, **24.1 GB** in `DerivedData`, **17.7 GB** in `~/.cache/huggingface`, **11.5 GB** in `uv` cache, **5.9 GB** in VS Code `Application Support`, and **4.8 GB** in `~/.codex`.
+- **CleanBit read-only Smart Scan engine:** Discovered **201.23 GB** across built-in rules and flagged **130.22 GB** as safely cleanable in 11.6 seconds, including:
+  - **Everyday user caches & browsers:** **9.26 GB** across 79 user `App Caches` (`~/Library/Caches`) and **5.06 GB** of Chrome Disk Cache
+  - **Xcode & iOS Simulators:** **35.66 GB** of `DerivedData`, **47.41 GB** of `iOS DeviceSupport` (**33.19 GB** cleanable while keeping the 2 newest), and **47.94 GB** of Simulator device caches (**22 GB** cleanable)
+  - **Package managers & AI tools:** **17.46 GB** of `uv` cache, **4.7 GB** of `npm` cache, **829.1 MB** of Bun cache, **406.2 MB** of Homebrew downloads, **1.03 GB** of old Claude Code versions (**667 MB** cleanable), plus **8.32 GB** `pnpm` store and **19.05 GB** Hugging Face models (both **Info Only**, never deleted)
+- **Separate `du` directory totals on the same Mac:** **68.8 GB** across 318 `node_modules` folders, **73.8 GB** in `CoreSimulator/Devices`, **44.2 GB** in `iOS DeviceSupport`, **33.2 GB** in `DerivedData`, **17.7 GB** in `~/.cache/huggingface`, **16.3 GB** in `uv` cache, **6.6 GB** in VS Code `Application Support`, and **5.0 GB** in `~/.codex`.
 
 Even on a non-developer Mac used mainly for office work, browsing, design, or study, old `.dmg` installers, browser caches, Messages video attachments, unused apps, and forgotten exports routinely tie up 20–60 GB.
 
@@ -86,7 +86,7 @@ For exact safety rules and bundle-ID checks, see our full guide on [how to unins
 3. Turn on **Calculate all sizes** (`Command + J`), sort by **Size**, and move only large **third-party, non-running** app cache folders to the **Trash**—skip all `com.apple.*` folders, password managers, cloud sync apps, and anything you do not recognize.
 4. Use your apps normally for a day before emptying the Trash. Note that clearing browser disk caches does **not** remove bookmarks or saved passwords if you avoid deleting profile/cookie folders.
 
-See our detailed breakdown on [whether `~/Library/Caches` is safe to delete](/guides/is-it-safe-to-delete-library-caches-mac/) before cleaning manually.
+See our detailed breakdowns on [whether `~/Library/Caches` is safe to delete](/guides/is-it-safe-to-delete-library-caches-mac/) and [how to clear browser cache on a Mac without losing logins](/guides/how-to-clear-browser-cache-on-mac/) before cleaning manually.
 
 ### Step 6: Offload local iCloud Drive downloads and finish pending macOS updates
 

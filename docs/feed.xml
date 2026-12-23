@@ -7,6 +7,41 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>Uninstall Apps on Mac Completely &amp; Clear Leftovers (2026)</title>
+      <link>https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Dragging a Mac app to the Trash leaves gigabytes in ~/Library. Safe Finder steps, Bundle ID Terminal checks, and sandboxed uninstaller rules (no root).</description>
+    </item>
+    <item>
+      <title>How to Free Up Disk Space on Mac &amp; MacBook (2026 Guide)</title>
+      <link>https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Free up disk space on Mac or MacBook safely in 6 Finder steps—no Terminal needed. Clear installers, caches, app leftovers &amp; dev bloat with real Mac data.</description>
+    </item>
+    <item>
+      <title>How to Find Large Files on Mac &amp; Delete Safely (2026)</title>
+      <link>https://getcleanbit.app/guides/how-to-find-large-files-on-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-find-large-files-on-mac/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Find large files and hidden ~/Library folders on Mac using System Settings, Finder (Command+F), read-only Terminal commands, or visual Space Analysis.</description>
+    </item>
+    <item>
+      <title>Clear Browser Cache on Mac Without Losing Logins (2026)</title>
+      <link>https://getcleanbit.app/guides/how-to-clear-browser-cache-on-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-clear-browser-cache-on-mac/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Clear Safari, Chrome, Arc, Brave, Edge, Vivaldi &amp; Firefox cache on Mac without losing cookies or logins—plus hidden profile cache paths &amp; real Mac sizes.</description>
+    </item>
+    <item>
+      <title>Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives</title>
+      <link>https://getcleanbit.app/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Compare top Mac disk space analyzers and DaisyDisk alternatives in 2026: DaisyDisk, GrandPerspective, OmniDiskSweeper, Disk Inventory X, ncdu, and CleanBit.</description>
+    </item>
+    <item>
       <title>How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</title>
       <link>https://getcleanbit.app/guides/how-to-check-storage-on-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-check-storage-on-mac/</guid>
@@ -84,46 +119,11 @@
       <description>Compare 7 CLI &amp; GUI developer disk cleaners for Mac (2026)—Xcode DerivedData, node_modules, Docker &amp; AI caches, with sandboxed App Store, free &amp; MIT picks.</description>
     </item>
     <item>
-      <title>How to Clear Browser Cache on a Mac (Safari, Chrome, Arc, Brave &amp; Firefox) Without Losing Logins (2026)</title>
-      <link>https://getcleanbit.app/guides/how-to-clear-browser-cache-on-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-clear-browser-cache-on-mac/</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Clear browser cache on a Mac in Safari, Chrome, Arc, Brave, Edge, Vivaldi, and Firefox—freeing gigabytes of disk space without deleting cookies or logins.</description>
-    </item>
-    <item>
-      <title>How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)</title>
-      <link>https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/</guid>
-      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Running out of Mac storage? Follow this safe step-by-step guide to clear disk space in Finder, System Settings, and Terminal—with real Mac numbers.</description>
-    </item>
-    <item>
-      <title>How to Find Large Files on a Mac (and Delete Them Safely, 2026)</title>
-      <link>https://getcleanbit.app/guides/how-to-find-large-files-on-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-find-large-files-on-mac/</guid>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Learn how to find large files and hidden folders on a Mac using Finder, System Settings, Terminal, and visual Space Analysis—with real Mac measurements.</description>
-    </item>
-    <item>
       <title>How to Find and Remove Duplicate Files on a Mac Safely (2026)</title>
       <link>https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
       <description>Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools.</description>
-    </item>
-    <item>
-      <title>Best Mac Disk Space Analyzers &amp; DaisyDisk Alternatives (2026): Visual Maps, Tree Views &amp; Sandboxed Options</title>
-      <link>https://getcleanbit.app/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Compare top Mac disk space analyzers and DaisyDisk alternatives in 2026: DaisyDisk, GrandPerspective, OmniDiskSweeper, Disk Inventory X, ncdu, and CleanBit.</description>
-    </item>
-    <item>
-      <title>How to Uninstall Apps on a Mac Completely (and Remove Leftover Files Safely)</title>
-      <link>https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Dragging a Mac app to the Trash leaves caches and support files in ~/Library. Finder steps, read-only Terminal checks, and sandboxed uninstaller safety.</description>
     </item>
     <item>
       <title>Best CleanMyMac Alternatives for Mac (2026): Sandboxed, One-Time Purchase &amp; Open-Source Options</title>

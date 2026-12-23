@@ -1,10 +1,10 @@
 ---
-title: How to Find Large Files on a Mac (and Delete Them Safely, 2026)
-description: Learn how to find large files and hidden folders on a Mac using Finder, System Settings, Terminal, and visual Space Analysis—with real Mac measurements.
+title: How to Find Large Files on Mac & Delete Safely (2026)
+description: Find large files and hidden ~/Library folders on Mac using System Settings, Finder (Command+F), read-only Terminal commands, or visual Space Analysis.
 target_query: find large files on mac
 category: Mac Storage
 date: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-23
 image: /assets/screens/en-space.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All storage measurements were taken on a real developer Mac.
 ---
@@ -32,16 +32,16 @@ Each built-in method has a blind spot. Use this table to pick the fastest option
 
 On **one developer Mac** we measured (read-only CleanBit scan engine plus separate `du` directory totals—note that `du` shows total folder size, not what should be blindly deleted), almost none of the biggest storage hogs were single movie files on the Desktop:
 
-- **CleanBit read-only Smart Scan engine (180.02 GB discovered, 108.71 GB recommended to clean in 10.5 seconds):**
-  - **Xcode & iOS Simulators:** **41.53 GB** in Simulator device caches (**14.6 GB** cleanable across shut-down devices), **40.21 GB** in `Old iOS DeviceSupport` (**25.9 GB** cleanable while keeping the 2 newest), **34.55 GB** in `Xcode DerivedData`, and **2.5 GB** in `Xcode Archives` (Review)
-  - **Everyday caches & browsers:** **7.54 GB** across 79 user `App Caches` (`~/Library/Caches`) and **4.99 GB** of Chrome Disk Cache
-  - **Package managers & AI tools:** **13.82 GB** in `uv` cache, **4.38 GB** in `npm` cache, **829.1 MB** in Bun cache, **456.3 MB** in Homebrew downloads, **1.03 GB** in old Claude Code versions (**667 MB** cleanable), plus **19.05 GB** in Hugging Face models and **7.69 GB** in `pnpm` store (both **Info Only**, never deleted automatically)
-- **Separate `du` directory totals on the same Mac:** **66.8 GB** spread across **314 `node_modules` folders**, **66.4 GB** in `CoreSimulator/Devices`, **37.4 GB** in `iOS DeviceSupport`, **32.2 GB** in `Xcode DerivedData`, **17.7 GB** in `~/.cache/huggingface`, **12.9 GB** in `uv` cache, **7.3 GB** in `pnpm` store, **5.2 GB** in `~/.npm`, **5.1 GB** across 9 `.venv` folders, **4.9 GB** in VS Code `Application Support`, **4.8 GB** in `~/.codex`, **2.5 GB** across 8 `.build` folders, and **1.5 GB** in `~/.claude`.
+- **CleanBit read-only Smart Scan engine (201.23 GB discovered, 130.22 GB recommended to clean in 11.6 seconds):**
+  - **Xcode & iOS Simulators:** **47.94 GB** in Simulator device caches (**22 GB** cleanable across shut-down devices), **47.41 GB** in `Old iOS DeviceSupport` (**33.19 GB** cleanable while keeping the 2 newest), **35.66 GB** in `Xcode DerivedData`, and **2.66 GB** in `Xcode Archives` (Review)
+  - **Everyday caches & browsers:** **9.26 GB** across 79 user `App Caches` (`~/Library/Caches`) and **5.06 GB** of Chrome Disk Cache
+  - **Package managers & AI tools:** **17.46 GB** in `uv` cache, **4.7 GB** in `npm` cache, **829.1 MB** in Bun cache, **406.2 MB** in Homebrew downloads, **1.03 GB** in old Claude Code versions (**667 MB** cleanable), plus **19.05 GB** in Hugging Face models and **8.32 GB** in `pnpm` store (both **Info Only**, never deleted automatically)
+- **Separate `du` directory totals on the same Mac:** **68.8 GB** spread across **318 `node_modules` folders**, **73.8 GB** in `CoreSimulator/Devices`, **44.2 GB** in `iOS DeviceSupport`, **33.2 GB** in `Xcode DerivedData`, **17.7 GB** in `~/.cache/huggingface`, **16.3 GB** in `uv` cache, **7.9 GB** in `pnpm` store, **5.4 GB** in `~/.npm`, **5.3 GB** across 10 `.venv` folders, **6.6 GB** in VS Code `Application Support`, **5.0 GB** in `~/.codex`, **2.5 GB** across 8 `.build` folders, and **1.5 GB** in `~/.claude`.
 
 Notice the two blind spots this exposes:
 
 1. **Hidden folders:** Default Finder and Storage views skip `~/Library` and hidden dotfiles (`~/.cache`, `~/.npm`, `~/.claude`, `~/.codex`).
-2. **Multi-file giants:** Those **66.8 GB** of `node_modules` consist of hundreds of thousands of tiny files—so searching for "files larger than 500 MB" returns **zero** of them.
+2. **Multi-file giants:** Those **68.8 GB** of `node_modules` consist of hundreds of thousands of tiny files—so searching for "files larger than 500 MB" returns **zero** of them.
 
 To reclaim serious space, you need both a **large-file search** and a **folder-size breakdown**.
 
@@ -143,7 +143,7 @@ Instead of switching between Finder filters and Terminal `du` scripts, CleanBit 
 
 - Want a complete Mac storage check or cleanup checklist too? Read [How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)](/guides/how-to-check-storage-on-mac/), [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](/guides/how-to-free-up-disk-space-on-mac/), and [How to Find and Remove Duplicate Files on a Mac Safely (2026)](/guides/how-to-find-and-remove-duplicate-files-on-mac/).
 - Comparing visual Mac disk analyzers? See [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/).
-- Dealing with huge gray **System Data**, caches, or app leftovers? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/), [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/), and [How to Uninstall Apps on a Mac Completely](/guides/how-to-uninstall-apps-on-mac-completely/).
+- Dealing with huge gray **System Data**, caches, package caches, or app leftovers? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/), [Clear Browser Cache on Mac Without Losing Logins (2026)](/guides/how-to-clear-browser-cache-on-mac/), [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](/guides/how-to-clear-package-manager-caches-mac/), [Is It Safe to Delete `~/Library/Caches` on a Mac?](/guides/is-it-safe-to-delete-library-caches-mac/), and [Uninstall Apps on Mac Completely & Clear Leftovers (2026)](/guides/how-to-uninstall-apps-on-mac-completely/).
 - Want a zero-install Terminal script instead? Try our read-only [Mac Disk Check Audit Generator](/tools/disk-check/).
 
 ## Frequently Asked Questions
