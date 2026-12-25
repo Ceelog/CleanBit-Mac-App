@@ -4,7 +4,7 @@ description: Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches & Speicher
 target_query: mac systemdaten bereinigen
 category: Mac-Speicher
 date: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-25
 alt_slug: mac-system-data-huge-how-to-clear
 image: /assets/screens/en-space.webp
 ai_disclosure: Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Speicher-Messwerte wurden auf einem realen Entwickler-Mac erhoben.
@@ -31,12 +31,12 @@ Da macOS den grauen Balken **Systemdaten** nicht weiter aufschlüsselt, wirkt er
 
 Wie stark allein der Benutzer-Anteil die Anzeige in die Höhe treibt, zeigen schreibgeschützte Messungen auf **einem realen Entwickler-Mac** (getrennt nach CleanBit-Scan-Engine und `du`-Gesamtgrößen):
 
-- **CleanBit Scan-Engine (schreibgeschützter Probelauf)** entdeckte **152,45 GB** über eingebaute Regeln und stufte **108,91 GB** in 7,9 Sekunden als sicher bereinigbar ein:
-  - **Alltags-Caches:** **5,88 GB** Benutzer-App-Caches (`~/Library/Caches`) + **4,79 GB** Chrome-Disk-Cache
-  - **Xcode & iOS-Simulatoren:** **25,86 GB** `DerivedData`, **33,19 GB** alte `iOS DeviceSupport`-Dateien (**18,86 GB** sicher bereinigbar, die 2 neuesten bleiben gesperrt), **32,07 GB** Caches in gestoppten Simulatoren und **3,85 GB** SwiftUI-Preview-Daten
-  - **Paketmanager:** **10,58 GB** `uv`-Cache, **4,32 GB** `npm`-Cache, **611,2 MB** Bun-Cache, **456,3 MB** Homebrew-Downloads sowie **7,69 GB** `pnpm`-Store (als *Nur Info* gelistet – Bereinigung über `pnpm store prune`)
-  - **KI-Coding-Tools & Modelle:** **1,03 GB** alte Claude-Code-Versionen (**667 MB** bereinigbar) + **19,05 GB** Hugging-Face-Modelle (als *Nur Info* gelistet, niemals löschbar)
-- **Separate `du`-Ordnergrößen auf demselben Mac** (reine Belegung, **nicht** pauschal löschbar, da Git-getrackte oder aktive Projekte geschützt bleiben sollten): **67,4 GB** über 307 `node_modules`-Ordner, **49,5 GB** in `CoreSimulator/Devices`, **4,8 GB** in `~/.codex`, **4,5 GB** in VS Code Application Support und **1,7 GB** in `~/.claude`.
+- **CleanBit Scan-Engine (schreibgeschützter Probelauf)** entdeckte **201,23 GB** über eingebaute Regeln und stufte **130,22 GB** in 11,6 Sekunden als sicher bereinigbar ein:
+  - **Alltags-Caches:** **9,26 GB** Benutzer-App-Caches (`~/Library/Caches`) + **5,06 GB** Chrome-Disk-Cache
+  - **Xcode & iOS-Simulatoren:** **35,66 GB** `DerivedData`, **47,41 GB** alte `iOS DeviceSupport`-Dateien (**33,19 GB** sicher bereinigbar, die 2 neuesten bleiben gesperrt), **47,94 GB** Caches in Simulatoren (**22 GB** aus gestoppten Simulatoren bereinigbar) und **2,66 GB** Xcode-Archive (*Prüfen*)
+  - **Paketmanager:** **17,46 GB** `uv`-Cache, **4,7 GB** `npm`-Cache, **829,1 MB** Bun-Cache, **629,2 MB** SwiftPM-Cache (**563 MB** bereinigbar), **406,2 MB** Homebrew-Downloads sowie **8,32 GB** `pnpm`-Store (als *Nur Info* gelistet – Bereinigung über `pnpm store prune`)
+  - **KI-Coding-Tools & Modelle:** **1,03 GB** alte Claude-Code-Versionen (**667 MB** bereinigbar), **57,5 MB** Claude-Desktop-Cache + **19,05 GB** Hugging-Face-Modelle (als *Nur Info* gelistet, niemals löschbar)
+- **Separate `du`-Ordnergrößen auf demselben Mac** (reine Belegung, **nicht** pauschal löschbar, da Git-getrackte oder aktive Projekte geschützt bleiben sollten): **68,8 GB** über 318 `node_modules`-Ordner, **73,8 GB** in `CoreSimulator/Devices`, **6,6 GB** in VS Code Application Support, **5,0 GB** in `~/.codex` und **1,5 GB** in `~/.claude`.
 
 Auch ohne Entwicklungsumgebung summieren sich Browser-Caches, alte Installer, Reste entfernter Programme in `~/Library/Application Support` und große Mail-/Nachrichten-Anhänge im Alltag schnell auf 20 bis 60 GB.
 
@@ -111,7 +111,11 @@ symbolscache status
 
 Meldet `symbolscache status` nur wenige Hundert MB, lassen Sie den Cache unberührt. Erst wenn dort zig oder Hunderte Gigabyte Crash-Symbole gemeldet werden, lässt er sich über Apples offiziellen Befehl (`sudo symbolscache delete`) samt anschließendem Neustart zurücksetzen.
 
-### 3. Die größten Ordner in `~/Library` und `~/Library/Caches` finden (schreibgeschützt)
+### 3. Verdeckte `/Volumes`-Ordner nach getrennten Backup-Laufwerken prüfen
+
+Ein seltener, aber extremer Auslöser für Hunderte Gigabyte „versteckter“ Systemdaten sind verwaiste Ordner unter `/Volumes`, die entstehen, wenn eine externe Time-Machine- oder Backup-Festplatte mitten beim Schreiben getrennt wird. Ohne angeschlossene externe Laufwerke zeigt `ls -la /Volumes` (rein schreibgeschützt) normalerweise nur den Symlink zu Ihrem Startvolume – taucht dort ein normaler Ordner mit dem Namen einer getrennten Festplatte auf, liegen die Dateien direkt auf Ihrer internen SSD und werden beim erneuten Anstecken überdeckt. Sandbox-Apps aus dem Mac App Store greifen bewusst nicht in `/Volumes`-Mountpoints oder APFS-Volume-Strukturen ein; bei Bedarf hilft hier das Festplattendienstprogramm (*Erste Hilfe*).
+
+### 4. Die größten Ordner in `~/Library` und `~/Library/Caches` finden (schreibgeschützt)
 
 ```bash
 # Die 15 größten Ordner in Ihrer Benutzer-Library (schreibgeschützt)
@@ -149,7 +153,7 @@ Statt eine unklare Gesamtzahl neben einen blinden Löschknopf zu stellen, lässt
 - Alte Programme sauber entfernen? Lesen Sie unsere neue Schritt-für-Schritt-Anleitung **[Programme auf dem Mac komplett deinstallieren (ohne Reste in `~/Library`)](/de/guides/programme-auf-mac-komplett-deinstallieren/)**.
 - Sie möchten Mac-Cleaner mit Einmalkauf, App Sandbox und kostenlose Optionen direkt vergleichen? Lesen Sie unseren deutschen Vergleich **[Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](/de/guides/beste-cleaner-app-mac-app-store/)** oder besuchen Sie die [CleanBit-Startseite auf Deutsch](/de/).
 - Lieber zuerst rein schreibgeschützt im Terminal nachmessen? Nutzen Sie den [Mac Speicher-Check-Befehlsgenerator](/tools/disk-check/).
-- Weitere Sprachversionen und Vertiefungen: [Mac "System Data" Is Huge: What It Is and How to Clear It Safely (Englisch)](/guides/mac-system-data-huge-how-to-clear/), [Is It Safe to Delete `~/Library/Caches` on a Mac? (Englisch)](/guides/is-it-safe-to-delete-library-caches-mac/) und [Mac の「システムデータ」を減らす安全な方法（Japanisch）](/ja/guides/mac-system-data-huge-how-to-clear/).
+- Weitere Sprachversionen und Vertiefungen: [How to Clear System Data on Mac (Englisch)](/guides/mac-system-data-huge-how-to-clear/), [How to Check Storage on a Mac (Englisch)](/guides/how-to-check-storage-on-mac/), [Clear Browser Cache on Mac Without Losing Logins (Englisch)](/guides/how-to-clear-browser-cache-on-mac/), [Is `~/Library/Caches` Safe to Delete on Mac? (Englisch)](/guides/is-it-safe-to-delete-library-caches-mac/) und [Mac システムデータの減らし方（Japanisch）](/ja/guides/mac-system-data-huge-how-to-clear/).
 
 ## Häufige Fragen (FAQ)
 

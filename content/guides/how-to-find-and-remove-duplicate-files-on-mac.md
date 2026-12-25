@@ -1,10 +1,10 @@
 ---
-title: How to Find and Remove Duplicate Files on a Mac Safely (2026)
-description: Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools.
+title: Find & Delete Duplicate Files on Mac Safely (2026 Guide)
+description: Find and delete duplicate files & photos on Mac safely using Apple Photos, Finder Smart Folders, read-only SHA-256 checks, and a sandboxed duplicate finder.
 target_query: find duplicate files on mac
 category: Mac Storage
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-25
 image: /assets/screens/en-confirm.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All architecture details and storage measurements come from a real developer Mac.
 ---
@@ -33,7 +33,7 @@ Before you spend an hour hunting for copies, understand two macOS APFS behaviors
 
 1. **APFS clones (copy-on-write):** When you duplicate a 2 GB video inside Finder on the same APFS volume (`Command + D` or `cp -c`), macOS creates a lightweight clone that shares the exact same disk blocks. Finder reports both files as 2 GB, so deleting one clone **does not immediately reclaim 2 GB** of free space—you only reclaim blocks once all clones referencing them are gone.
 2. **Real space-hogging duplicates come from separate writes:** Re-downloaded `.dmg`/`.zip`/`.pdf` files in `Downloads`, media saved multiple times from Messages, Slack, or cloud drives, files copied back from an external SSD, and repeated video/design exports each consume full, separate disk blocks—removing extras reclaims 100% of their size once you empty the Trash.
-3. **Hard links and developer stores are not "duplicates" to delete:** Package stores like `pnpm` rely on hard links pointing to the same inode. On **one developer Mac** we measured (read-only CleanBit scan engine plus separate `du` totals—note `du` shows total directory size, not what should be blindly removed), the `pnpm` store held **7.69 GB** (shown as **Info Only** so nothing breaks it), while **314 `node_modules` folders** totaled **66.8 GB** by `du`. Running a generic duplicate-file deleter inside `node_modules` or `pnpm` breaks projects instead of cleaning them properly.
+3. **Hard links and developer stores are not "duplicates" to delete:** Package stores like `pnpm` rely on hard links pointing to the same inode. On **one developer Mac** we measured (read-only CleanBit scan engine plus separate `du` totals—note `du` shows total directory size, not what should be blindly removed), the `pnpm` store held **8.32 GB** (shown as **Info Only** so nothing breaks it), while **318 `node_modules` folders** totaled **68.8 GB** by `du`. Running a generic duplicate-file deleter inside `node_modules` or `pnpm` breaks projects instead of cleaning them properly.
 
 ## Part 1: Find Duplicate Photos & Files Without Terminal (Built-In Mac Methods)
 
@@ -172,7 +172,7 @@ CleanBit's built-in **Duplicates** finder uses the same safety-first three-stage
 1. **Fast three-stage byte-identical matching:** CleanBit groups files (≥ 1 MB) by logical size, counts hard links sharing the same inode only once, filters with a **64 KB SHA-256** head hash, and confirms every duplicate group with a **full-file SHA-256** digest.
 2. **Automatic package & developer safety exclusions:** While scanning your authorized personal folders, CleanBit automatically skips `Library`, `.Trash`, `node_modules`, `.git`, `.svn`, `.hg`, hidden dot-files/folders, symbolic links, other volumes, and 14 macOS package types (`.app`, `.photoslibrary`, `.bundle`, `.framework`, `.xcodeproj`, `.xcworkspace`, `.musiclibrary`, `.tvlibrary`, `.fcpbundle`, `.imovielibrary`, `.logicx`, `.band`, `.photolibrary`, `.aplibrary`).
 3. **Sorted by reclaimable space, keeping at least one copy:** Duplicate groups are sorted from largest reclaimable size downward, with copies inside each group ordered from oldest to newest modification date. CleanBit always requires **at least one copy per group to remain**, and every copy you select to remove **moves to the Trash** so you can restore it anytime with **Put Back**.
-4. **Combine Duplicates with Smart Scan & Space Analysis:** If duplicates turn out to be only a small slice of what is filling your SSD (on our measured developer Mac, **180.02 GB** sat in caches, Xcode `DerivedData`, `iOS DeviceSupport`, simulator caches, and package caches—**108.71 GB** recommended to clean in 10.5 seconds), you can switch straight to **Smart Scan**, **Large Files**, or **Space Analysis** in the same window.
+4. **Combine Duplicates with Smart Scan & Space Analysis:** If duplicates turn out to be only a small slice of what is filling your SSD (on our measured developer Mac, **201.23 GB** sat in caches, Xcode `DerivedData`, `iOS DeviceSupport`, simulator caches, and package caches—**130.22 GB** recommended to clean in 11.6 seconds), you can switch straight to **Smart Scan**, **Large Files**, or **Space Analysis** in the same window.
 
 ![CleanBit confirmation sheet separating Trash items from permanent deletions before cleanup](/assets/screens/en-confirm.webp "Before anything moves, CleanBit splits Trash items and permanent deletions clearly—duplicate removals always move to the Trash.")
 
@@ -187,8 +187,8 @@ CleanBit's built-in **Duplicates** finder uses the same safety-first three-stage
 
 ## Related Guides & Tools
 
-- Hunting down single giant files and multi-file folders too? Read [How to Find Large Files on a Mac (and Delete Them Safely, 2026)](/guides/how-to-find-large-files-on-mac/).
-- Need a full step-by-step storage cleanup plan? Follow [How to Free Up Disk Space on a Mac Safely (Step-by-Step Guide, 2026)](/guides/how-to-free-up-disk-space-on-mac/).
+- Checking what is actually filling your SSD first? Start with [How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)](/guides/how-to-check-storage-on-mac/) and [How to Find Large Files on Mac & Delete Safely (2026)](/guides/how-to-find-large-files-on-mac/).
+- Need a full step-by-step storage cleanup plan or browser cache rules? Follow [How to Free Up Disk Space on Mac & MacBook (2026 Guide)](/guides/how-to-free-up-disk-space-on-mac/) and [Clear Browser Cache on Mac Without Losing Logins (2026)](/guides/how-to-clear-browser-cache-on-mac/).
 - Comparing visual disk analyzers or Mac App Store cleaners? See [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/) and [Best Disk Cleaners on the Mac App Store (2026)](/guides/best-disk-cleaners-mac-app-store/).
 - Seeing huge gray **System Data** or hundreds of `node_modules` folders? Read [Mac "System Data" Is Huge: What It Is and How to Clear It Safely](/guides/mac-system-data-huge-how-to-clear/) and [How to Find and Delete Old `node_modules` Folders on a Mac](/guides/how-to-find-and-delete-old-node-modules-on-mac/).
 - Prefer a zero-install read-only Terminal command? Try our [Mac Disk Check Audit Generator](/tools/disk-check/).

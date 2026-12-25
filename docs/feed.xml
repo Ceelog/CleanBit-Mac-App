@@ -7,6 +7,27 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>How to Clear System Data on Mac: Fix Huge Storage (2026)</title>
+      <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots &amp; coresymbolicationd, and compare safe tools.</description>
+    </item>
+    <item>
+      <title>Find &amp; Delete Duplicate Files on Mac Safely (2026 Guide)</title>
+      <link>https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Find and delete duplicate files &amp; photos on Mac safely using Apple Photos, Finder Smart Folders, read-only SHA-256 checks, and a sandboxed duplicate finder.</description>
+    </item>
+    <item>
+      <title>Best CleanMyMac Alternatives (2026): Free &amp; One-Time Apps</title>
+      <link>https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Compare 7 CleanMyMac alternatives for Mac (2026)—free, open-source, sandboxed Mac App Store, and one-time purchase apps with honest trade-offs.</description>
+    </item>
+    <item>
       <title>Uninstall Apps on Mac Completely &amp; Clear Leftovers (2026)</title>
       <link>https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/</guid>
@@ -91,13 +112,6 @@
       <description>How to remove leftover Claude Code and Codex git worktrees on Mac without losing code. Read-only du audit, git worktree remove/prune, and safe cleanup.</description>
     </item>
     <item>
-      <title>How to Clear System Data on Mac: Fix Huge Storage (2026)</title>
-      <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots &amp; coresymbolicationd, and compare safe tools.</description>
-    </item>
-    <item>
       <title>Is ~/Library/Caches Safe to Delete on Mac? (2026 Guide)</title>
       <link>https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/</guid>
@@ -117,20 +131,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
       <description>Compare 7 CLI &amp; GUI developer disk cleaners for Mac (2026)—Xcode DerivedData, node_modules, Docker &amp; AI caches, with sandboxed App Store, free &amp; MIT picks.</description>
-    </item>
-    <item>
-      <title>How to Find and Remove Duplicate Files on a Mac Safely (2026)</title>
-      <link>https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/</guid>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools.</description>
-    </item>
-    <item>
-      <title>Best CleanMyMac Alternatives for Mac (2026): Sandboxed, One-Time Purchase &amp; Open-Source Options</title>
-      <link>https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Compare 7 CleanMyMac alternatives for Mac in 2026—including free, open-source, sandboxed Mac App Store, and one-time purchase options with honest trade-offs.</description>
     </item>
     <item>
       <title>Best Free Mac Cleaners (2026): Built-In Tools, Open-Source Utilities &amp; Free-to-Try App Store Options</title>

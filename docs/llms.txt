@@ -15,6 +15,9 @@
 - Safety Model: Recommended caches rebuild automatically (deleted permanently by default, Trash optional); Review items, project build artifacts, manual selections, and uninstalled apps always move to Trash; Info Only items (local AI models, pnpm store, Docker disk image) are never deleted.
 
 ## English Guides
+- [How to Clear System Data on Mac: Fix Huge Storage (2026)](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/): Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots & coresymbolicationd, and compare safe tools.
+- [Find & Delete Duplicate Files on Mac Safely (2026 Guide)](https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/): Find and delete duplicate files & photos on Mac safely using Apple Photos, Finder Smart Folders, read-only SHA-256 checks, and a sandboxed duplicate finder.
+- [Best CleanMyMac Alternatives (2026): Free & One-Time Apps](https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/): Compare 7 CleanMyMac alternatives for Mac (2026)—free, open-source, sandboxed Mac App Store, and one-time purchase apps with honest trade-offs.
 - [Uninstall Apps on Mac Completely & Clear Leftovers (2026)](https://getcleanbit.app/guides/how-to-uninstall-apps-on-mac-completely/): Dragging a Mac app to the Trash leaves gigabytes in ~/Library. Safe Finder steps, Bundle ID Terminal checks, and sandboxed uninstaller rules (no root).
 - [How to Free Up Disk Space on Mac & MacBook (2026 Guide)](https://getcleanbit.app/guides/how-to-free-up-disk-space-on-mac/): Free up disk space on Mac or MacBook safely in 6 Finder steps—no Terminal needed. Clear installers, caches, app leftovers & dev bloat with real Mac data.
 - [How to Find Large Files on Mac & Delete Safely (2026)](https://getcleanbit.app/guides/how-to-find-large-files-on-mac/): Find large files and hidden ~/Library folders on Mac using System Settings, Finder (Command+F), read-only Terminal commands, or visual Space Analysis.
@@ -27,12 +30,9 @@
 - [Delete Xcode iOS DeviceSupport & CoreSimulator Safely (2026)](https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/): What is CoreSimulator on Mac, and is iOS DeviceSupport safe to delete? Clean 40+ GB with xcrun simctl commands, real Mac data, and sandboxed limits.
 - [How to Find & Delete Old node_modules on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/): Find and delete old node_modules folders on Mac safely without breaking active, Git-tracked, or pnpm projects. Includes read-only find/du, npkill & GUI.
 - [Clean Up Claude Code & Codex Git Worktrees on Mac (2026)](https://getcleanbit.app/guides/claude-code-worktrees-disk-space-mac/): How to remove leftover Claude Code and Codex git worktrees on Mac without losing code. Read-only du audit, git worktree remove/prune, and safe cleanup.
-- [How to Clear System Data on Mac: Fix Huge Storage (2026)](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/): Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots & coresymbolicationd, and compare safe tools.
 - [Is ~/Library/Caches Safe to Delete on Mac? (2026 Guide)](https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/): Yes—most ~/Library/Caches folders are safe to clear on Mac, but leave /Library/Caches alone. See what to skip, safe Finder steps, Terminal commands & real data.
 - [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps](https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/): Compare 7 sandboxed Mac App Store disk cleaners (2026)—CleanBit, CleanMyMac, DaisyDisk & free picks. No root helpers, one-time purchase options & safety tiers.
 - [Best Mac Developer Disk Cleaners (2026): Xcode, Node & CLI](https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/): Compare 7 CLI & GUI developer disk cleaners for Mac (2026)—Xcode DerivedData, node_modules, Docker & AI caches, with sandboxed App Store, free & MIT picks.
-- [How to Find and Remove Duplicate Files on a Mac Safely (2026)](https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/): Learn how to find and delete duplicate files and photos on a Mac safely using Photos, Finder Smart Folders, read-only Terminal SHA-256 checks, and sandboxed tools.
-- [Best CleanMyMac Alternatives for Mac (2026): Sandboxed, One-Time Purchase & Open-Source Options](https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/): Compare 7 CleanMyMac alternatives for Mac in 2026—including free, open-source, sandboxed Mac App Store, and one-time purchase options with honest trade-offs.
 - [Best Free Mac Cleaners (2026): Built-In Tools, Open-Source Utilities & Free-to-Try App Store Options](https://getcleanbit.app/guides/best-free-mac-cleaners/): Compare the best free Mac cleaners in 2026—macOS Storage, Pearcleaner, AppCleaner, OnyX, GrandPerspective, Mole, and CleanBit's free scan + 2 free cleans.
 
 ## Chinese Guides
@@ -40,14 +40,14 @@
 - [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/): 实测并对比 2026 年主流 Mac 清理工具与 CleanMyMac 替代方案：涵盖 Mac App Store 沙盒买断、免费开源、可视化空间分析与开发者命令行工具，讲清权限与边界。
 
 ## Japanese Guides
+- [Mac システムデータの減らし方｜肥大化の原因と安全な整理手順（2026）](https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/): Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショット・coresymbolicationd 確認、開発用 Mac 実測値付き。
+- [Mac のキャッシュ削除は安全？安全な消し方と容量を減らす手順（2026）](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/): Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）を安全に削除して容量を減らす手順を解説。Finder 操作、開発用 Mac の実測データ、注意点付き。
 - [Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）](https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/): Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。
-- [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/): Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。
-- [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](https://getcleanbit.app/ja/guides/mac-cache-delete-safely/): Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）を安全に削除して容量を減らす手順を解説。Finder 操作、開発用 Mac の実測データ、注意点付き。
 - [Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/): 2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。
 
 ## German Guides
-- [Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)](https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/): App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check & Sandbox-App ohne Datenverlust.
 - [Mac Systemdaten bereinigen & Cache sicher leeren (2026)](https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/): Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches & Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten & Sandbox-Grenzen.
+- [Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)](https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/): App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check & Sandbox-App ohne Datenverlust.
 - [Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/): Vergleich von 7 Sandbox-Cleaner-Apps im Mac App Store (2026) – inklusive CleanMyMac-Alternative, Einmalkauf ohne Abo, Kostenlos-Optionen & ehrlicher Grenzen.
 
 ## Documentation & Legal

@@ -1,10 +1,10 @@
 ---
-title: Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）
-description: Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショットや coresymbolicationd の確認、開発用 Mac 実測値付き。
+title: Mac システムデータの減らし方｜肥大化の原因と安全な整理手順（2026）
+description: Mac のシステムデータが 100GB 以上に肥大化したときの安全な減らし方を解説。Terminal 不要の Finder 手順、APFS スナップショット・coresymbolicationd 確認、開発用 Mac 実測値付き。
 target_query: mac システムデータ 減らす
 category: Mac ストレージ
 date: 2026-12-08
-updated: 2026-12-14
+updated: 2026-12-25
 alt_slug: mac-system-data-huge-how-to-clear
 alt_en: mac-system-data-huge-how-to-clear
 alt_de: mac-systemdaten-und-cache-sicher-loeschen
@@ -33,12 +33,12 @@ macOS のストレージ画面では「システムデータ」の内訳が表�
 
 ホームフォルダ内のキャッシュや開発データがどれほど急速に膨らむかを示すため、**1 台の開発用 Mac** で読み取り専用スキャンと `du` 計測を行った最新の実測値（2026 年 12 月計測）を共有します。
 
-- **CleanBit スキャンエンジン（サンドボックス外プローブ、所要 9.8 秒）**：合計 **160.57 GB** を検出し、うち **93.25 GB** を安全に整理可能な推奨対象として特定しました。
-  - **日常キャッシュ：** アプリキャッシュ（`~/Library/Caches`）**6.6 GB** ＋ Chrome ディスクキャッシュ **4.92 GB**
-  - **Xcode・シミュレータ関連：** Xcode `DerivedData` **25.89 GB**、古い `iOS DeviceSupport` **40.21 GB**（最新 2 版を保護しつつ **25.9 GB** を整理可能）、停止済みシミュレータ内キャッシュ **34.09 GB**（うち **27.06 GB** を整理可能）、Xcode Archives **1.8 GB**（要確認）
-  - **パッケージマネージャ：** `uv` キャッシュ **12.35 GB**、`npm` キャッシュ **4.33 GB**、Bun キャッシュ **758.9 MB**、SwiftPM キャッシュ **601.6 MB**、Homebrew ダウンロード **456.3 MB**、`pnpm store` **7.69 GB**（表示のみ：`pnpm store prune` で整理）
-  - **AI ツール・ローカルモデル：** 古い Claude Code バージョン **1.03 GB**（整理可能 **667 MB**）＋ Hugging Face モデル **19.05 GB**（表示のみ・削除不可）＋ PyTorch モデルキャッシュ **377.7 MB**（表示のみ）
-- **同一 Mac での `du` 計測（フォルダ全体の占有サイズであり、そのまま全部消せる容量ではありません）：** ホーム内の 308 個の `node_modules` が合計 **67.4 GB**、`CoreSimulator/Devices` が **51.7 GB**、VS Code の Application Support が **5.9 GB**、`~/.codex` が **4.8 GB**、`~/.claude` が **1.5 GB**。
+- **CleanBit スキャンエンジン（サンドボックス外プローブ、所要 11.6 秒）**：合計 **201.23 GB** を検出し、うち **130.22 GB** を安全に整理可能な推奨対象として特定しました。
+  - **日常キャッシュ：** アプリキャッシュ（`~/Library/Caches`）**9.26 GB** ＋ Chrome ディスクキャッシュ **5.06 GB**
+  - **Xcode・シミュレータ関連：** Xcode `DerivedData` **35.66 GB**、古い `iOS DeviceSupport` **47.41 GB**（最新 2 版を保護しつつ **33.19 GB** を整理可能）、シミュレータ内キャッシュ **47.94 GB**（停止済みから **22 GB** を整理可能）、Xcode Archives **2.66 GB**（要確認）
+  - **パッケージマネージャ：** `uv` キャッシュ **17.46 GB**、`npm` キャッシュ **4.7 GB**、Bun キャッシュ **829.1 MB**、SwiftPM キャッシュ **629.2 MB**（**563 MB** 整理可能）、Homebrew ダウンロード **406.2 MB**、`pnpm store` **8.32 GB**（表示のみ：`pnpm store prune` で整理）
+  - **AI ツール・ローカルモデル：** 古い Claude Code バージョン **1.03 GB**（整理可能 **667 MB**）、Claude デスクトップキャッシュ **57.5 MB** ＋ Hugging Face モデル **19.05 GB**（表示のみ・削除不可）＋ PyTorch モデルキャッシュ **377.7 MB**（表示のみ）
+- **同一 Mac での `du` 計測（フォルダ全体の占有サイズであり、そのまま全部消せる容量ではありません）：** ホーム内の 318 個の `node_modules` が合計 **68.8 GB**、`CoreSimulator/Devices` が **73.8 GB**、VS Code の Application Support が **6.6 GB**、`~/.codex` が **5.0 GB**、`~/.claude` が **1.5 GB**。
 
 開発をしていない一般的な Mac でも、ブラウザキャッシュ、削除済みアプリの `~/Library/Application Support` 残留フォルダ、メッセージ／メールの動画添付ファイル、古い `.dmg` だけで 20〜60 GB に達するケースは珍しくありません。
 
@@ -110,7 +110,11 @@ symbolscache status
 
 数百 MB 程度であれば正常なので触る必要はありません。数十〜数百 GB に異常肥大している場合のみ、Apple 標準コマンド（`sudo symbolscache delete`）でクリアして再起動してください。
 
-### 3. `~/Library` 内で最も容量を使っている上位フォルダを調べる（読み取り専用）
+### 3. 外付けドライブ切断による `/Volumes` の隠しフォルダを確認する
+
+外付け Time Machine ドライブ等が書き込み途中で抜けた場合、内蔵 SSD の `/Volumes/<ドライブ名>` に数百 GB が書き込まれ、再接続時にマウントで隠れて「システムデータ」だけ異常に増えるケースがあります。外付けドライブをすべて安全に取り外した状態で `ls -la /Volumes`（読み取り専用）を実行し、起動ボリュームへのシンボリックリンク以外に不審な実フォルダが残っていないか確認してください（サンドボックス版アプリは `/Volumes` マウント領域には介入できません）。
+
+### 4. `~/Library` 内で最も容量を使っている上位フォルダを調べる（読み取り専用）
 
 ```bash
 # ユーザー Library 内の容量上位 15 フォルダを表示（読み取り専用）
