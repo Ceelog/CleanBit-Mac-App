@@ -1,10 +1,10 @@
 ---
 title: Delete Xcode iOS DeviceSupport & CoreSimulator Safely (2026)
-description: What is CoreSimulator on Mac, and is iOS DeviceSupport safe to delete? Clean 40+ GB with xcrun simctl commands, real Mac data, and sandboxed limits.
+description: Yes—old iOS DeviceSupport & CoreSimulator caches are safe to delete. Reclaim 30–50+ GB on Mac with exact xcrun simctl commands & real 2026 Mac sizes.
 target_query: ios devicesupport delete
 category: Developer Storage
 date: 2026-11-22
-updated: 2026-12-20
+updated: 2026-12-26
 image: /assets/screens/en-smart-scan.webp
 ai_disclosure: Written by the CleanBit developer with AI assistance. All measurements were taken on a real developer Mac.
 ---

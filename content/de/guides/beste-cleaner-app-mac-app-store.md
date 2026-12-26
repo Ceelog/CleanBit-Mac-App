@@ -1,13 +1,13 @@
 ---
-title: Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich
-description: Vergleich von 7 Sandbox-Cleaner-Apps im Mac App Store (2026) – inklusive CleanMyMac-Alternative, Einmalkauf ohne Abo, Kostenlos-Optionen & ehrlicher Grenzen.
+title: Beste Cleaner-App für Mac (2026): 7 App-Store-Tools
+description: Die 7 besten Cleaner-Apps für Mac im App Store (2026): App Sandbox, Einmalkauf ohne Abo & Gratis-Optionen im Vergleich – mit ehrlichen Systemdaten-Grenzen.
 target_query: cleaner app mac
 category: Kaufberatung
 date: 2026-12-01
-updated: 2026-12-10
+updated: 2026-12-26
 image: /assets/screens/en-smart-scan.webp
 competitor_list: true
-ai_disclosure: Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Preise, Versionen und Funktionsangaben wurden am 2026-12-01 anhand öffentlicher Einträge im deutschen und US-amerikanischen Mac App Store geprüft.
+ai_disclosure: Verfasst vom CleanBit-Entwickler mit KI-Unterstützung. Alle Drittanbieter-Preise, Versionen und Funktionsangaben wurden am 2026-12-01 anhand öffentlicher Einträge im deutschen und US-amerikanischen Mac App Store geprüft; CleanBit-Details und Messwerte wurden am 2026-12-26 aktualisiert.
 ---
 
 > [!NOTE]
@@ -34,7 +34,7 @@ Alle Angaben beziehen sich auf die jeweiligen **Mac-App-Store-Versionen** (Stand
 
 | App (Mac App Store) | Preismodell (Stand: 2026-12-01) | Sandbox / Kein Root-Helper | Erklärung vor Löschung & Papierkorb | Entwickler- & KI-Tool-Caches | Sprachen & min. macOS |
 |---|---|---|---|---|---|
-| **CleanBit** (v1.0.1) | Scan & 2 Bereinigungen gratis; **$4,99/Monat**, **$19,99/Jahr** oder **$29,99 Lifetime** (US-Referenz; lokale EUR-Preise im DE-Store) | Ja (nur MAS; optional Festplattenvollzugriff) | Hinweis pro Eintrag; *Prüfen*, Artefakte, KI-Sitzungen & entfernte Apps immer in den Papierkorb (*Empfohlen* optional) | Xcode, 12+ Paketmanager, Git-sichere `node_modules`/`target`/`.build`/`.venv`, Claude Code & Codex; lokale Modelle *Nur Info* | 9 Sprachen (inkl. Deutsch) · macOS 15.6+ |
+| **CleanBit** (v1.0.2) | Scan & 2 Bereinigungen gratis; **$4,99/Monat**, **$19,99/Jahr** oder **$29,99 Lifetime** (US-Referenz; lokale EUR-Preise im DE-Store) | Ja (nur MAS; optional Festplattenvollzugriff) | Hinweis pro Eintrag; *Prüfen*, Artefakte, KI-Sitzungen & entfernte Apps immer in den Papierkorb (*Empfohlen* optional) | Xcode, 12+ Paketmanager, Git-sichere `node_modules`/`target`/`.build`/`.venv`, Claude Code & Codex; lokale Modelle *Nur Info* | 9 Sprachen (inkl. Deutsch) · macOS 15+ |
 | **CleanMyMac** (v5.7.4) | Gratis-Download + Test; Abo-In-App-Käufe sowie Einmalkauf-Option für aktuelle Hauptversion (laut Store-Eintrag) | Ja (MAS-Version mit Sandbox; Direkt-Download nutzt Helper) | Geführte Kategorien mit Bestätigung; die meisten Junk-Kategorien werden direkt gelöscht | Basis-Xcode-/Entwickler-Reste; keine eigenen KI-Agent-Sitzungs- oder Git-Worktree-Regeln | 12 Sprachen (inkl. Deutsch) · macOS 11+ |
 | **DaisyDisk** (v4.34.3) | **9,99 € einmalig** (kein Abo) | Ja (MAS-Version ohne Admin- & Cloud-Scan) | Interaktive Sunburst-Ansicht; Sammler-Leiste mit expliziter Löschbestätigung | Zeigt nur Ordnergrößen; keine automatische Cache- oder Git-Klassifizierung | 13+ Sprachen (inkl. Deutsch) · macOS 12+ |
 | **Cleaner One Pro** (v6.6.9) | Gratis-Download; wiederkehrende Abo-In-App-Käufe im Store | Ja (MAS-Sandbox) | Kategorien-Scan, ähnliche Fotos & App-Verwaltung | Allgemeine Logs/Caches; keine gezielten KI-Tool- oder Git-Artefakt-Regeln | 17+ Sprachen (inkl. Deutsch) · macOS 10.15+ |
@@ -49,7 +49,7 @@ Alle Angaben beziehen sich auf die jeweiligen **Mac-App-Store-Versionen** (Stand
 
 **Ideal für:** Mac-Nutzer, die vor dem Löschen genau verstehen möchten, was entfernt wird; Firmen-Macs mit App-Store-Pflicht; sowie Entwickler und KI-Coding-Nutzer, die Alltags-Ballast und zig Gigabyte Build- oder KI-Caches mit einem Werkzeug abdecken möchten.
 
-CleanBit ist nativ in SwiftUI für macOS 15+ entwickelt und ausschließlich über den Mac App Store mit Apples App Sandbox erhältlich. Auf einem realen Entwickler-Mac fand die Scan-Engine von CleanBit **152,45 GB** und stufte **108,91 GB** als sicher bereinigbar ein – darunter **25,86 GB Xcode `DerivedData`**, **32,07 GB gestoppte Simulator-Caches**, **5,88 GB App-Caches**, **4,79 GB Chrome-Disk-Cache** und **10,58 GB `uv`-Cache** (während per `du` gemessene **307 `node_modules`-Ordner weitere 67,4 GB** belegten).
+CleanBit ist nativ in SwiftUI für macOS 15+ entwickelt und ausschließlich über den Mac App Store mit Apples App Sandbox erhältlich. Auf einem realen Entwickler-Mac fand die schreibgeschützte Scan-Engine von CleanBit **201,23 GB** und stufte **130,22 GB** in 11,6 Sekunden als sicher bereinigbar ein – darunter **35,66 GB Xcode `DerivedData`**, **33,19 GB** bereinigbare ältere `iOS DeviceSupport`-Versionen (von 47,41 GB), **22 GB** gestoppte Simulator-Caches (von 47,94 GB), **17,46 GB `uv`-Cache**, **9,26 GB App-Caches** und **5,06 GB Chrome-Disk-Cache** (während per `du` gemessene **318 `node_modules`-Ordner weitere 68,8 GB** belegten).
 
 Statt nur eine große Summe neben einen blinden Löschknopf zu stellen, ordnet CleanBit alle Funde drei Sicherheitsstufen zu:
 

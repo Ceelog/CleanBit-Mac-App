@@ -1,13 +1,13 @@
 ---
-title: Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証
-description: 2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。
+title: Mac クリーナーおすすめ7選（2026）無料・買い切り比較
+description: 2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス版の違いや、APFSスナップショットの限界まで正直に整理。
 target_query: mac クリーナー おすすめ
 category: 比較・選び方
 date: 2026-12-05
-updated: 2026-12-14
+updated: 2026-12-26
 image: /assets/screens/en-smart-scan.webp
 competitor_list: true
-ai_disclosure: CleanBit 開発者が AI 補助を用いて執筆しています。各アプリの価格・バージョン・配布形式は 2026-12-05 時点で公開されている Mac App Store 情報および公式サイト・GitHub リポジトリを確認した内容です。
+ai_disclosure: CleanBit 開発者が AI 補助を用いて執筆しています。他社アプリの価格・バージョン・配布形式は 2026-12-05 時点で公開されている Mac App Store 情報および公式サイト・GitHub リポジトリを確認した内容です（CleanBit の実測値は 2026-12-26 更新）。
 ---
 
 > [!NOTE]
@@ -52,7 +52,7 @@ ai_disclosure: CleanBit 開発者が AI 補助を用いて執筆しています�
 
 CleanBit は macOS 15 以降向けに SwiftUI でネイティブ開発され、**Mac App Store のみで配信されている App Sandbox アプリ**です。root パスワードの要求や常駐バックグラウンドヘルパーのインストールを行わず、macOS 標準パネルでユーザーが許可したフォルダだけをローカルでスキャンします。
 
-1 台の開発用 Mac で CleanBit のスキャンエンジン（サンドボックス外プローブ）を実測したところ、合計 **152.45 GB** を検出し、うち **108.91 GB** を推奨クリーン対象として特定しました（アプリキャッシュ **5.88 GB**、Chrome ディスクキャッシュ **4.79 GB**、Xcode `DerivedData` **25.86 GB**、古い `iOS DeviceSupport` **33.19 GB** のうち安全に整理可能な古い版 **18.86 GB**、停止済みシミュレータ内キャッシュ **32.07 GB**、`uv` キャッシュ **10.58 GB**、`npm` キャッシュ **4.32 GB** など）。また、`du` 計測ではホームフォルダ内の **307 個の `node_modules` が合計 67.4 GB** を占めていました（`du` の数値はフォルダ全体の占有量であり、そのまま全部削除可能という意味ではありません）。
+1 台の開発用 Mac で CleanBit のスキャンエンジン（サンドボックス外プローブ、所要 11.6 秒）を実測したところ、合計 **201.23 GB** を検出し、うち **130.22 GB** を推奨クリーン対象として特定しました（アプリキャッシュ **9.26 GB**、Chrome ディスクキャッシュ **5.06 GB**、Xcode `DerivedData` **35.66 GB**、古い `iOS DeviceSupport` **47.41 GB** のうち安全に整理可能な古い版 **33.19 GB**、停止済みシミュレータ内キャッシュ **47.94 GB** のうち **22 GB**、`uv` キャッシュ **17.46 GB**、`npm` キャッシュ **4.7 GB** など）。また、`du` 計測ではホームフォルダ内の **318 個の `node_modules` が合計 68.8 GB** を占めていました（`du` の数値はフォルダ全体の占有量であり、そのまま全部削除可能という意味ではありません）。
 
 CleanBit は「合計何 GB のゴミ」と 1 ボタンだけを見せる設計を避け、すべての検出結果を **3 つの安全区分** に分けて表示します。
 
@@ -128,14 +128,14 @@ CleanBit は「合計何 GB のゴミ」と 1 ボタンだけを見せる設計�
 
 さらに英語・他言語での詳細な比較記事も公開しています：
 - [CleanBit 日本語トップページ（機能・安全設計の詳細）](/ja/)
-- [Mac・MacBook アプリの完全な消し方・アンインストール方法（`~/Library` 残りファイル対策）](/ja/guides/mac-uninstall-apps-completely/)
-- [Mac の「システムデータ」を減らす安全な方法：肥大化する原因と手動・アプリ手順（2026）](/ja/guides/mac-system-data-huge-how-to-clear/)
-- [Mac のキャッシュ削除は安全？容量を減らす手順と開発用キャッシュの整理方法](/ja/guides/mac-cache-delete-safely/)
-- [Best Disk Cleaners on the Mac App Store (2026)（英語）](/guides/best-disk-cleaners-mac-app-store/)
-- [Best CleanMyMac Alternatives for Mac (2026)（英語）](/guides/best-cleanmymac-alternatives-mac/)
-- [Best Free Mac Cleaners (2026)（英語）](/guides/best-free-mac-cleaners/)
-- [Best Mac Disk Space Analyzers & DaisyDisk Alternatives (2026)（英語）](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/)
-- [Beste Cleaner-App für Mac (2026)（ドイツ語）](/de/guides/beste-cleaner-app-mac-app-store/)
+- [Mac アプリの完全な消し方・アンインストール手順（2026）](/ja/guides/mac-uninstall-apps-completely/)
+- [Mac の「システムデータ」を減らす安全な方法（2026）](/ja/guides/mac-system-data-huge-how-to-clear/)
+- [Mac のキャッシュ削除は安全？容量を減らす手順](/ja/guides/mac-cache-delete-safely/)
+- [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps（英語）](/guides/best-disk-cleaners-mac-app-store/)
+- [Best CleanMyMac Alternatives (2026): Free & One-Time Apps（英語）](/guides/best-cleanmymac-alternatives-mac/)
+- [Best Free Mac Cleaners (2026): 100% Free & Open Source（英語）](/guides/best-free-mac-cleaners/)
+- [Best Mac Disk Space Analyzers & DaisyDisk Alternatives（英語）](/guides/best-mac-disk-space-analyzers-daisydisk-alternatives/)
+- [Beste Cleaner-App für Mac (2026): 7 App-Store-Tools（ドイツ語）](/de/guides/beste-cleaner-app-mac-app-store/)
 - [2026 年 Mac 磁盘清理工具怎么选（中国語）](/zh/guides/best-mac-disk-cleaners-comparison/)
 
 ## よくある質問（FAQ）

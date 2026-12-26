@@ -7,6 +7,20 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</title>
+      <link>https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Yes—old iOS DeviceSupport &amp; CoreSimulator caches are safe to delete. Reclaim 30–50+ GB on Mac with exact xcrun simctl commands &amp; real 2026 Mac sizes.</description>
+    </item>
+    <item>
+      <title>Best Free Mac Cleaners (2026): 100% Free &amp; Open Source</title>
+      <link>https://getcleanbit.app/guides/best-free-mac-cleaners/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/best-free-mac-cleaners/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Truly $0 Mac cleaners in 2026: macOS built-in Storage, Pearcleaner, AppCleaner, GrandPerspective, OmniDiskSweeper, OnyX, Mole &amp; free-to-try scan limits.</description>
+    </item>
+    <item>
       <title>How to Clear System Data on Mac: Fix Huge Storage (2026)</title>
       <link>https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/</guid>
@@ -91,13 +105,6 @@
       <description>Yes—Xcode DerivedData is safe to delete on Mac. See what&#39;s inside, when to quit Xcode, Finder and Terminal cleanup commands, and real Mac size data.</description>
     </item>
     <item>
-      <title>Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</title>
-      <link>https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-      <description>What is CoreSimulator on Mac, and is iOS DeviceSupport safe to delete? Clean 40+ GB with xcrun simctl commands, real Mac data, and sandboxed limits.</description>
-    </item>
-    <item>
       <title>How to Find &amp; Delete Old node_modules on Mac Safely (2026)</title>
       <link>https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/</guid>
@@ -131,13 +138,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
       <description>Compare 7 CLI &amp; GUI developer disk cleaners for Mac (2026)—Xcode DerivedData, node_modules, Docker &amp; AI caches, with sandboxed App Store, free &amp; MIT picks.</description>
-    </item>
-    <item>
-      <title>Best Free Mac Cleaners (2026): Built-In Tools, Open-Source Utilities &amp; Free-to-Try App Store Options</title>
-      <link>https://getcleanbit.app/guides/best-free-mac-cleaners/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/best-free-mac-cleaners/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Compare the best free Mac cleaners in 2026—macOS Storage, Pearcleaner, AppCleaner, OnyX, GrandPerspective, Mole, and CleanBit&#39;s free scan + 2 free cleans.</description>
     </item>
   </channel>
 </rss>

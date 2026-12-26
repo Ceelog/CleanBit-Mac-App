@@ -1,10 +1,10 @@
 ---
-title: Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)
-description: App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check & Sandbox-App ohne Datenverlust.
+title: Programme auf Mac komplett deinstallieren (2026 Guide)
+description: App in den Papierkorb reicht oft nicht: Programme auf dem Mac komplett deinstallieren inkl. ~/Library-Resten – 4 Finder-Schritte, Terminal & Sandbox-App.
 target_query: programme deinstallieren mac
 category: Mac-Speicher
 date: 2026-12-10
-updated: 2026-12-14
+updated: 2026-12-26
 alt_slug: how-to-uninstall-apps-on-mac-completely
 alt_en: how-to-uninstall-apps-on-mac-completely
 alt_ja: mac-uninstall-apps-completely
@@ -39,8 +39,8 @@ macOS trennt das ausführbare Programm-Paket strikt von den Daten, die eine App 
 
 Wie viel Platz App-Daten und Caches außerhalb von `/Applications` beanspruchen können, zeigen schreibgeschützte Messungen auf **einem realen Entwickler-Mac** (getrennt nach `du`-Gesamtgrößen und CleanBit-Scan-Engine – beachten Sie, dass `du` die Gesamtbelegung misst und nicht pauschal als löschbar gilt):
 
-- **Einzelne App-Support- & Tool-Ordner (`du`-Gesamtbelegung):** Allein **5,9 GB** im `~/Library/Application Support`-Ordner von VS Code, **4,8 GB** in `~/.codex`, **1,5 GB** in `~/.claude` und **983 MB** in `~/.local/share/claude` (hinzu kommen **17,7 GB** in `~/.cache/huggingface` für lokale Modelle).
-- **CleanBit Scan-Engine (schreibgeschützter Probelauf):** Entdeckte **160,57 GB** über eingebaute Regeln und stufte **93,25 GB** in 9,8 Sekunden als sicher bereinigbar ein – darunter **6,6 GB** über 74 Benutzer-`App Caches` (`~/Library/Caches`), **4,92 GB** Chrome-Disk-Cache, **25,89 GB** Xcode `DerivedData`, **40,21 GB** `iOS DeviceSupport` (**25,9 GB** bereinigbar, die 2 neuesten bleiben gesperrt) sowie **34,09 GB** Caches in Simulatoren (**27,06 GB** bereinigbar).
+- **Einzelne App-Support- & Tool-Ordner (`du`-Gesamtbelegung):** Allein **6,6 GB** im `~/Library/Application Support`-Ordner von VS Code, **5,0 GB** in `~/.codex`, **1,5 GB** in `~/.claude` und **983 MB** in `~/.local/share/claude` (hinzu kommen **17,7 GB** in `~/.cache/huggingface` für lokale Modelle).
+- **CleanBit Scan-Engine (schreibgeschützter Probelauf):** Entdeckte **201,23 GB** über eingebaute Regeln und stufte **130,22 GB** in 11,6 Sekunden als sicher bereinigbar ein – darunter **9,26 GB** über 79 Benutzer-`App Caches` (`~/Library/Caches`), **5,06 GB** Chrome-Disk-Cache, **35,66 GB** Xcode `DerivedData`, **47,41 GB** `iOS DeviceSupport` (**33,19 GB** bereinigbar, die 2 neuesten bleiben gesperrt) sowie **47,94 GB** Caches in Simulatoren (**22 GB** bereinigbar).
 
 Auch auf einem normalen Arbeits- oder Uni-Mac reichen zwei oder drei alte Electron-Apps, Messenger oder Kreativ-Programme in `~/Library/Application Support` und `~/Library/Caches`, um unbemerkt 10 bis 30 GB im grauen Balken **Systemdaten** zu binden.
 
@@ -128,7 +128,7 @@ CleanBit deckt sowohl **gezielte Deinstallationen** (über den Tab **App-Uninsta
 
 ## Weiterführende Guides & Vergleiche
 
-- Mac-Cleaner im App Store mit Einmalkauf und App Sandbox direkt vergleichen? Lesen Sie **[Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox & Einmalkauf im Vergleich](/de/guides/beste-cleaner-app-mac-app-store/)** oder besuchen Sie die [CleanBit-Startseite auf Deutsch](/de/).
+- Mac-Cleaner im App Store mit Einmalkauf und App Sandbox direkt vergleichen? Lesen Sie **[Beste Cleaner-App für Mac (2026): 7 App-Store-Tools](/de/guides/beste-cleaner-app-mac-app-store/)** oder besuchen Sie die [CleanBit-Startseite auf Deutsch](/de/).
 - Nach dem Deinstallieren noch immer viele graue Systemdaten? Weiter zu **[Mac Systemdaten bereinigen & Cache sicher leeren (2026)](/de/guides/mac-systemdaten-und-cache-sicher-loeschen/)** oder direkt zum schreibgeschützten [Mac Speicher-Check-Befehlsgenerator](/tools/disk-check/).
 - Englische & japanische Versionen und weitere Vergleiche: [How to Uninstall Apps on a Mac Completely (Englisch)](/guides/how-to-uninstall-apps-on-mac-completely/), [Mac・MacBook アプリの完全な消し方・アンインストール方法（Japanisch）](/ja/guides/mac-uninstall-apps-completely/) und [Best Free Mac Cleaners (2026)](/guides/best-free-mac-cleaners/) (vergleicht unter anderem **AppCleaner** und **Pearcleaner** mit CleanBit).
 

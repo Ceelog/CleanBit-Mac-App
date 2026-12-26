@@ -1,10 +1,10 @@
 ---
-title: Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）
-description: Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。
+title: Mac アプリの完全な消し方・アンインストール手順（2026）
+description: Macでアプリをゴミ箱へ入れるだけでは~/Libraryに残りファイルが残ります。Terminal不要のFinder 4手順、読み取り専用確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。
 target_query: mac アプリ 消し方
 category: Mac ストレージ
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-26
 alt_slug: how-to-uninstall-apps-on-mac-completely
 alt_en: how-to-uninstall-apps-on-mac-completely
 alt_de: programme-auf-mac-komplett-deinstallieren
@@ -39,8 +39,8 @@ macOS はアプリの実行ファイル本体（`/Applications/Example.app`）�
 
 `/Applications` の外にあるアプリ関連フォルダやキャッシュがどれくらい膨らむかを示すため、**1 台の開発用 Mac** で読み取り専用の `du` 計測と CleanBit スキャンエンジン計測を行いました（`du` の数値はフォルダ全体の占有量であり、そのまま全部削除可能という意味ではありません）。
 
-- **単体アプリのサポート・ツール領域（`du` 計測）：** VS Code の `~/Library/Application Support` フォルダ単体で **5.9 GB**、その他 `~/.codex` が **4.8 GB**、`~/.claude` が **1.5 GB**、`~/.local/share/claude` が **983 MB**（さらにローカルモデル用 `~/.cache/huggingface` が **17.7 GB**）。
-- **CleanBit 読み取り専用スマートスキャン（サンドボックス外プローブ、所要 9.8 秒）：** 標準ルール全体で **160.57 GB** を検出し、うち **93.25 GB** を安全に整理可能な推奨対象と判定しました。内訳は、74 件の `App Caches`（`~/Library/Caches`）が **6.6 GB**、Chrome ディスクキャッシュが **4.92 GB**、Xcode `DerivedData` が **25.89 GB**、`iOS DeviceSupport` が **40.21 GB**（最新 2 版を保護しつつ **25.9 GB** を整理可能）、停止済みシミュレータ内キャッシュが **34.09 GB**（うち **27.06 GB** を整理可能）でした。
+- **単体アプリのサポート・ツール領域（`du` 計測）：** VS Code の `~/Library/Application Support` フォルダ単体で **6.6 GB**、その他 `~/.codex` が **5.0 GB**、`~/.claude` が **1.5 GB**、`~/.local/share/claude` が **983 MB**（さらにローカルモデル用 `~/.cache/huggingface` が **17.7 GB**）。
+- **CleanBit 読み取り専用スマートスキャン（サンドボックス外プローブ、所要 11.6 秒）：** 標準ルール全体で **201.23 GB** を検出し、うち **130.22 GB** を安全に整理可能な推奨対象と判定しました。内訳は、79 件の `App Caches`（`~/Library/Caches`）が **9.26 GB**、Chrome ディスクキャッシュが **5.06 GB**、Xcode `DerivedData` が **35.66 GB**、`iOS DeviceSupport` が **47.41 GB**（最新 2 版を保護しつつ **33.19 GB** を整理可能）、停止済みシミュレータ内キャッシュが **47.94 GB**（うち **22 GB** を整理可能）でした。
 
 開発をしていない一般的な MacBook でも、使わなくなった Electron 製アプリ・チャットツール・クリエイティブ系アプリを 2〜3 本消した後の残留フォルダだけで、`~/Library/Application Support` と `~/Library/Caches` に 10〜30 GB が残り、灰色の **「システムデータ」** を押し上げることは珍しくありません。
 
@@ -133,7 +133,7 @@ CleanBit では、**これからのアプリ削除（「アプリ削除」タブ
 ## 関連ガイド・他言語版
 
 - アプリ削除後に「システムデータ」やキャッシュをまとめて見直したい方：**[Mac の「システムデータ」を減らす安全な方法（2026）](/ja/guides/mac-system-data-huge-how-to-clear/)**・**[Mac のキャッシュ削除は安全？容量を減らす手順](/ja/guides/mac-cache-delete-safely/)**
-- AppCleaner・Pearcleaner・CleanMyMac・DaisyDisk など他ツールとの違いを比較したい方：**[Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証](/ja/guides/best-mac-cleaner-apps-comparison/)**
+- AppCleaner・Pearcleaner・CleanMyMac・DaisyDisk など他ツールとの違いを比較したい方：**[Mac クリーナーおすすめ7選（2026）無料・買い切り比較](/ja/guides/best-mac-cleaner-apps-comparison/)**
 - CleanBit の全体機能と安全設計：[CleanBit 日本語トップページ](/ja/) ／ 読み取り専用チェックツール：[Mac ディスクチェックツール](/tools/disk-check/)
 - 英語・ドイツ語版ガイド：[How to Uninstall Apps on a Mac Completely（英語）](/guides/how-to-uninstall-apps-on-mac-completely/) ／ [Programme auf dem Mac komplett deinstallieren（ドイツ語）](/de/guides/programme-auf-mac-komplett-deinstallieren/)
 

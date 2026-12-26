@@ -7,25 +7,25 @@
     <description>Praxisnahe Anleitungen zum sicheren Freigeben von Mac-Speicherplatz für Entwickler.</description>
     <language>de</language>
     <item>
+      <title>Programme auf Mac komplett deinstallieren (2026 Guide)</title>
+      <link>https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>App in den Papierkorb reicht oft nicht: Programme auf dem Mac komplett deinstallieren inkl. ~/Library-Resten – 4 Finder-Schritte, Terminal &amp; Sandbox-App.</description>
+    </item>
+    <item>
+      <title>Beste Cleaner-App für Mac (2026): 7 App-Store-Tools</title>
+      <link>https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Die 7 besten Cleaner-Apps für Mac im App Store (2026): App Sandbox, Einmalkauf ohne Abo &amp; Gratis-Optionen im Vergleich – mit ehrlichen Systemdaten-Grenzen.</description>
+    </item>
+    <item>
       <title>Mac Systemdaten bereinigen &amp; Cache sicher leeren (2026)</title>
       <link>https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/</link>
       <guid isPermaLink="true">https://getcleanbit.app/de/guides/mac-systemdaten-und-cache-sicher-loeschen/</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <description>Mac Systemdaten zu groß? So leeren Sie ~/Library/Caches &amp; Speicher per Finder ohne Terminal – mit APFS-Snapshot-Check, echten Messwerten &amp; Sandbox-Grenzen.</description>
-    </item>
-    <item>
-      <title>Programme auf dem Mac komplett deinstallieren (ohne Reste in ~/Library)</title>
-      <link>https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/de/guides/programme-auf-mac-komplett-deinstallieren/</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>App in den Papierkorb ziehen reicht oft nicht: So deinstallieren Sie Programme auf dem Mac sauber per Finder, Terminal-Check &amp; Sandbox-App ohne Datenverlust.</description>
-    </item>
-    <item>
-      <title>Beste Cleaner-App für Mac (2026): Mac App Store, App Sandbox &amp; Einmalkauf im Vergleich</title>
-      <link>https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/de/guides/beste-cleaner-app-mac-app-store/</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Vergleich von 7 Sandbox-Cleaner-Apps im Mac App Store (2026) – inklusive CleanMyMac-Alternative, Einmalkauf ohne Abo, Kostenlos-Optionen &amp; ehrlicher Grenzen.</description>
     </item>
   </channel>
 </rss>

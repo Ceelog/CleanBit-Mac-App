@@ -7,6 +7,20 @@
     <description>Xcode、node_modules、AI コーディングツールなど Mac のディスク容量整理ガイド。</description>
     <language>ja</language>
     <item>
+      <title>Mac アプリの完全な消し方・アンインストール手順（2026）</title>
+      <link>https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Macでアプリをゴミ箱へ入れるだけでは~/Libraryに残りファイルが残ります。Terminal不要のFinder 4手順、読み取り専用確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。</description>
+    </item>
+    <item>
+      <title>Mac クリーナーおすすめ7選（2026）無料・買い切り比較</title>
+      <link>https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス版の違いや、APFSスナップショットの限界まで正直に整理。</description>
+    </item>
+    <item>
       <title>Mac システムデータの減らし方｜肥大化の原因と安全な整理手順（2026）</title>
       <link>https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/</link>
       <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-system-data-huge-how-to-clear/</guid>
@@ -19,20 +33,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-cache-delete-safely/</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>Mac のキャッシュ（~/Library/Caches・ブラウザ・Xcode）を安全に削除して容量を減らす手順を解説。Finder 操作、開発用 Mac の実測データ、注意点付き。</description>
-    </item>
-    <item>
-      <title>Mac・MacBook アプリの完全な消し方・アンインストール方法（~/Library 残りファイル対策）</title>
-      <link>https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Mac・MacBookでアプリをゴミ箱に入れるだけでは~/Libraryにキャッシュや設定が残ります。Terminal不要のFinder4手順、確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。</description>
-    </item>
-    <item>
-      <title>Mac クリーナーおすすめ比較（2026）：無料・買い切り・App Store サンドボックス版を検証</title>
-      <link>https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/ja/guides/best-mac-cleaner-apps-comparison/</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
-      <description>2026年版のMacクリーナーおすすめ7選を比較。CleanMyMac代替・買い切り・無料・Mac App Storeサンドボックス対応の違いや、APFSスナップショットの限界まで正直に整理。</description>
     </item>
   </channel>
 </rss>
