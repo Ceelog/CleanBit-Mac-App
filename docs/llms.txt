@@ -15,6 +15,7 @@
 - Safety Model: Recommended caches rebuild automatically (deleted permanently by default, Trash optional); Review items, project build artifacts, manual selections, and uninstalled apps always move to Trash; Info Only items (local AI models, pnpm store, Docker disk image) are never deleted.
 
 ## English Guides
+- [How to Delete Temporary Files on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/): Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs & installers, plus real data.
 - [Delete Xcode iOS DeviceSupport & CoreSimulator Safely (2026)](https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/): Yes—old iOS DeviceSupport & CoreSimulator caches are safe to delete. Reclaim 30–50+ GB on Mac with exact xcrun simctl commands & real 2026 Mac sizes.
 - [Best Free Mac Cleaners (2026): 100% Free & Open Source](https://getcleanbit.app/guides/best-free-mac-cleaners/): Truly $0 Mac cleaners in 2026: macOS built-in Storage, Pearcleaner, AppCleaner, GrandPerspective, OmniDiskSweeper, OnyX, Mole & free-to-try scan limits.
 - [How to Clear System Data on Mac: Fix Huge Storage (2026)](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/): Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots & coresymbolicationd, and compare safe tools.

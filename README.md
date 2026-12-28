@@ -29,6 +29,7 @@ CleanBit is a native SwiftUI disk space cleaner built for macOS 15+ and distribu
 
 Practical Mac storage guides with manual Terminal and Finder steps:
 
+- [How to Delete Temporary Files on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/)
 - [How to Check Storage on a Mac (GUI, Finder & Terminal, 2026)](https://getcleanbit.app/guides/how-to-check-storage-on-mac/)
 - [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/)
 - [Clear Browser Cache on Mac Without Losing Logins (2026)](https://getcleanbit.app/guides/how-to-clear-browser-cache-on-mac/)

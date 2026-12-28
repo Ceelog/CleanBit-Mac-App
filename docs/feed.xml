@@ -7,6 +7,13 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>How to Delete Temporary Files on Mac Safely (2026)</title>
+      <link>https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs &amp; installers, plus real data.</description>
+    </item>
+    <item>
       <title>Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</title>
       <link>https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</guid>

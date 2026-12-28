@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Delete Temporary Files on Mac Safely (2026) — CleanBit</title>
+  <meta name="description" content="Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs &amp; installers, plus real data." />
+  <link rel="canonical" href="https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/" />
+  <link rel="alternate" hreflang="en" href="https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getcleanbit.app/zh/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://getcleanbit.app/ja/guides/" />
+  <link rel="alternate" hreflang="de" href="https://getcleanbit.app/de/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="CleanBit Guides (English)" href="https://getcleanbit.app/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CleanBit" />
+  <meta property="og:title" content="How to Delete Temporary Files on Mac Safely (2026) — CleanBit" />
+  <meta property="og:description" content="Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs &amp; installers, plus real data." />
+  <meta property="og:url" content="https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/" />
+  <meta property="og:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Delete Temporary Files on Mac Safely (2026) — CleanBit" />
+  <meta name="twitter:description" content="Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs &amp; installers, plus real data." />
+  <meta name="twitter:image" content="https://getcleanbit.app/assets/screens/en-smart-scan.webp" />
+  <meta name="theme-color" content="#111419" />
+  <link rel="stylesheet" href="/styles.css?v=8ec2702e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Delete Temporary Files on Mac Safely (2026)","description":"Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs & installers, plus real data.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"en","author":{"@type":"Organization","name":"CleanBit Developer","url":"https://getcleanbit.app/"},"publisher":{"@type":"Organization","name":"CleanBit","logo":{"@type":"ImageObject","url":"https://getcleanbit.app/assets/icon.png"}},"mainEntityOfPage":"https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/","image":"https://getcleanbit.app/assets/screens/en-smart-scan.webp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CleanBit","item":"https://getcleanbit.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://getcleanbit.app/guides/"},{"@type":"ListItem","position":3,"name":"How to Delete Temporary Files on Mac Safely (2026)","item":"https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are temporary files stored on a Mac?","acceptedAnswer":{"@type":"Answer","text":"macOS stores short-lived system temporary files in /private/tmp (linked as /tmp) and per-user transient folders under /private/var/folders ($TMPDIR). Persistent temporary clutter that survives reboots lives inside your Home folder: ~/Library/Caches, ~/Library/Logs, browser profile cache folders, old .dmg/.pkg installers in ~/Downloads, and developer build caches such as ~/Library/Developer/Xcode/DerivedData."}},{"@type":"Question","name":"Is it safe to delete /tmp or /private/var/folders on a Mac manually?","acceptedAnswer":{"@type":"Answer","text":"No—you should not manually delete files inside /private/tmp or /private/var/folders while logged in. Running apps and macOS background services actively read and write locks, sockets, and scratch files there. Simply restarting your Mac lets macOS clear transient system temp files cleanly without risking app crashes."}},{"@type":"Question","name":"Does restarting a Mac delete temporary files?","acceptedAnswer":{"@type":"Answer","text":"Restarting a Mac clears transient OS temporary files in /private/tmp, releases swap files, and allows macOS to prune stale scratch data in /private/var/folders. However, restarting does not remove persistent user-space files like ~/Library/Caches, browser disk caches, old ~/Downloads installers, ~/Library/Logs, or Xcode and package manager caches."}},{"@type":"Question","name":"Will deleting temporary files remove my personal documents, photos, or passwords?","acceptedAnswer":{"@type":"Answer","text":"Not if you stick to genuine temporary locations: restarting your Mac, removing verified .dmg/.pkg installers in Downloads, clearing non-running third-party folders in ~/Library/Caches, and clearing *Cached images and files* in your browser leave Documents, Photos, Keychain passwords, cookies, and bookmarks intact."}},{"@type":"Question","name":"Does deleting temporary files make a Mac faster?","acceptedAnswer":{"@type":"Answer","text":"Clearing temporary files and caches reclaims disk space, not RAM or CPU speed—in fact, apps may open slightly slower once while rebuilding their caches. However, if your startup SSD is critically full (less than ~10% free), freeing space allows macOS to create virtual memory swap files and install updates normally again."}}]}</script>
+  <script>
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('analytics');
+      if (f === 'off') localStorage.setItem('cb_no_analytics', '1');
+      else if (f === 'on') localStorage.removeItem('cb_no_analytics');
+    } catch (e) {}
+    var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    try { if (localStorage.getItem('cb_no_analytics') === '1') off = true; } catch (e) {}
+    if (off) return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TFR7TV8Z';document.head.appendChild(s);
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+        <span>CleanBit</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a href="/#safety">Safety</a>
+        <a href="/guides/" class="active">Guides</a>
+        <a href="/tools/disk-check/" class="">Disk Check</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support/" class="">Support</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-strip" aria-label="Language switcher"><a href="/guides/how-to-delete-temporary-files-on-mac/" hreflang="en" class="is-current" aria-current="page">EN</a><a href="/zh/guides/" hreflang="zh-Hans">中文</a><a href="/ja/guides/" hreflang="ja">日本語</a><a href="/de/guides/" hreflang="de">DE</a></div>
+        <a class="pill pill-primary pill-sm" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+  <article class="article-shell">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">CleanBit</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>Mac Storage</span>
+      </div>
+      <div class="article-grid">
+        <div>
+          <header class="article-header">
+            <div class="badge">Mac Storage</div>
+            <h1>How to Delete Temporary Files on Mac Safely (2026)</h1>
+            <p class="article-lead">Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs &amp; installers, plus real data.</p>
+            <div class="article-meta">
+              <span>CleanBit Developer</span>
+              <span>·</span>
+              <span>Updated 2026-12-28</span>
+              <span>·</span>
+              <span>12 min read</span>
+            </div>
+          </header>
+
+          <div class="prose">
+            <p><strong>To delete temporary files on a Mac safely, start by restarting your Mac to let macOS flush OS-managed temp folders (<code>/private/tmp</code> and <code>/private/var/folders</code>), then clear persistent user-space clutter—old installers in <code>~/Downloads</code>, non-running app caches in <code>~/Library/Caches</code>, old logs in <code>~/Library/Logs</code>, and browser disk caches—without touching <code>/System</code> or <code>/Library</code>.</strong> You can do every step manually in Finder and Terminal below, or inspect every persistent cache and temp group visually inside Apple&#39;s App Sandbox before deleting with <strong>CleanBit</strong> (<a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store</a> — unlimited free scan and first 2 cleans free).</p>
+<aside class="callout callout-tip"><div class="callout-title">TIP</div><p><strong>Want to measure where temp files and caches actually live before deleting anything?</strong> Generate a 100% read-only audit command with our <a href="/tools/disk-check/">Mac Disk Check tool</a>, or preview every cache and temp group with plain-language impact notes in <strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">CleanBit on the Mac App Store →</a></strong>.</p></aside>
+<p>Unlike Windows—where a single <code>%TEMP%</code> folder holds most temporary junk—macOS splits temporary files into two distinct groups: <strong>transient OS temp directories</strong> that macOS clears automatically on reboot, and <strong>persistent user-space temporary files</strong> (app caches, browser caches, logs, incomplete downloads, installers, and developer build artifacts) that quietly grow for months unless you clean them. Knowing which bucket is which prevents accidental breakage and saves hours of guesswork.</p>
+<h2 id="where-temporary-files-live-on-a-mac-and-what-to-do-with-each">Where Temporary Files Live on a Mac (and What to Do With Each)<a class="heading-anchor" href="#where-temporary-files-live-on-a-mac-and-what-to-do-with-each" aria-label="Link to section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Temp File Location</th><th style="text-align:left">What Lives Inside</th><th style="text-align:left">Clears on Reboot?</th><th style="text-align:left">Safe Action</th></tr></thead><tbody><tr><td style="text-align:left"><code>/private/tmp</code> (linked as <code>/tmp</code>)</td><td style="text-align:left">Short-lived sockets, installer scratch files, active app temp data</td><td style="text-align:left"><strong>Yes</strong></td><td style="text-align:left"><strong>Restart your Mac</strong> — do not run <code>rm -rf /tmp/*</code> while apps are running</td></tr><tr><td style="text-align:left"><code>/private/var/folders</code> (<code>$TMPDIR</code>)</td><td style="text-align:left">Per-user macOS transient caches, QuickLook scratch, active process temp files</td><td style="text-align:left"><strong>Mostly yes</strong></td><td style="text-align:left"><strong>Restart your Mac</strong> — managed by macOS; never delete manually while logged in</td></tr><tr><td style="text-align:left"><code>~/Library/Caches</code></td><td style="text-align:left">Third-party app HTTP/image caches, updater downloads, package caches</td><td style="text-align:left"><strong>No</strong></td><td style="text-align:left">Quit running apps first, then delete verified third-party folders (skip <code>com.apple.*</code> &amp; dev runtimes)</td></tr><tr><td style="text-align:left"><code>~/Library/Logs</code></td><td style="text-align:left">App crash reports, diagnostic logs, update logs</td><td style="text-align:left"><strong>No</strong></td><td style="text-align:left">Delete old third-party app log folders/files you no longer need for troubleshooting</td></tr><tr><td style="text-align:left">Browser disk caches (<code>Safari</code>, <code>Chrome</code>, <code>Arc</code>, <code>Brave</code>, <code>Edge</code>, <code>Firefox</code>)</td><td style="text-align:left">Cached web assets, media, and compiled scripts</td><td style="text-align:left"><strong>No</strong></td><td style="text-align:left">Clear <em>Cached images and files</em> only so cookies, logins, and passwords stay intact</td></tr><tr><td style="text-align:left"><code>~/Downloads</code> (<code>.dmg</code>, <code>.pkg</code>, <code>.iso</code>, <code>.xip</code>, <code>.crdownload</code>, <code>.download</code>)</td><td style="text-align:left">Finished app installers and aborted partial downloads</td><td style="text-align:left"><strong>No</strong></td><td style="text-align:left">Move unneeded installers and broken partial downloads to the Trash</td></tr><tr><td style="text-align:left">Developer &amp; AI build caches (<code>Xcode DerivedData</code>, <code>npm</code>, <code>uv</code>, <code>Homebrew</code>, <code>Bun</code>, old Claude Code versions)</td><td style="text-align:left">Rebuildable build intermediates and downloaded archives</td><td style="text-align:left"><strong>No</strong></td><td style="text-align:left">Use official CLI prune commands or a sandboxed cleaner (keep <code>.npm/_npx</code> and active runtimes)</td></tr></tbody></table></div>
+<h2 id="part-1-how-to-delete-temporary-files-on-mac-without-terminal-5-safe-steps">Part 1: How to Delete Temporary Files on Mac Without Terminal (5 Safe Steps)<a class="heading-anchor" href="#part-1-how-to-delete-temporary-files-on-mac-without-terminal-5-safe-steps" aria-label="Link to section">#</a></h2>
+<p>If you use your Mac for everyday work, school, design, or browsing, you do not need Terminal or administrator passwords to clear temporary files safely.</p>
+<h3 id="step-1-restart-your-mac-first-safely-flushes-tmp-and-varfolders">Step 1: Restart Your Mac First (Safely Flushes <code>/tmp</code> and <code>/var/folders</code>)<a class="heading-anchor" href="#step-1-restart-your-mac-first-safely-flushes-tmp-and-varfolders" aria-label="Link to section">#</a></h3>
+<p>Before opening a single folder, save your work and click <strong>Apple menu () → Restart</strong>.</p>
+<ul><li>Restarting cleanly clears <code>/private/tmp</code>, releases stale open file handles, lets macOS prune <code>/private/var/folders</code> scratch data, and releases temporary virtual memory swap files.</li><li>If your Mac has been running for weeks on sleep mode, a simple restart often reclaims several gigabytes immediately with zero risk of crashing a running app.</li></ul>
+<h3 id="step-2-remove-old-installers-incomplete-downloads-in-downloads">Step 2: Remove Old Installers &amp; Incomplete Downloads in <code>~/Downloads</code><a class="heading-anchor" href="#step-2-remove-old-installers-incomplete-downloads-in-downloads" aria-label="Link to section">#</a></h3>
+<p>Once you install a Mac app from a <code>.dmg</code> or <code>.pkg</code> file, the installer itself is just a temporary wrapper that sits in <code>Downloads</code> forever. Aborted browser downloads (<code>.crdownload</code>, <code>.part</code>, <code>.download</code>) also stay behind.</p>
+<ol><li>Open <strong>Finder</strong> and press <strong><code>Option + Command + L</code></strong> to open <strong>Downloads</strong>.</li><li>Switch to <strong>List view</strong> (<code>Command + 2</code>) and sort by <strong>Kind</strong> or <strong>Size</strong>.</li><li>Select finished <strong>Disk Images</strong> (<code>.dmg</code>), <strong>Installer Packages</strong> (<code>.pkg</code>), <code>.iso</code>/<code>.xip</code> archives, and abandoned partial downloads.</li><li>Press <strong><code>Command + Delete</code></strong> to move them to the <strong>Trash</strong>.</li></ol>
+<h3 id="step-3-clear-non-running-third-party-caches-in-librarycaches">Step 3: Clear Non-Running Third-Party Caches in <code>~/Library/Caches</code><a class="heading-anchor" href="#step-3-clear-non-running-third-party-caches-in-librarycaches" aria-label="Link to section">#</a></h3>
+<ol><li><strong>Quit your apps first</strong> (<code>Command + Q</code>)—especially web browsers, chat apps, creative apps, and editors—so nothing holds open cache files.</li><li>In <strong>Finder</strong>, press <strong><code>Shift + Command + G</code></strong> (<em>Go to Folder</em>), type <code>~/Library/Caches</code>, and press <strong>Return</strong>.</li><li>Switch to List view (<code>Command + 2</code>), press <strong><code>Command + J</code></strong>, and check <strong>Calculate all sizes</strong> so the largest cache folders rise to the top.</li><li>Select <strong>only specific third-party app cache folders</strong> whose apps are closed. <strong>Skip</strong> <code>com.apple.*</code> folders, macOS subsystem folders (<code>FontRegistry</code>, <code>Spotlight</code>, <code>CloudKit</code>, <code>Finder</code>), password managers, cloud sync apps, IDE indexes, and tool runtimes like <code>pypoetry/virtualenvs</code> or <code>ms-playwright</code>.</li><li>Press <strong><code>Command + Delete</code></strong> to move selected folders to the <strong>Trash</strong>. <strong>Never delete the parent <code>~/Library/Caches</code> folder itself.</strong></li></ol>
+<p>Want the full breakdown of what is safe versus risky inside <code>~/Library/Caches</code>? Read <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is <code>~/Library/Caches</code> Safe to Delete on Mac? (2026 Guide)</a>.</p>
+<h3 id="step-4-clear-old-app-logs-in-librarylogs-and-browser-disk-caches">Step 4: Clear Old App Logs in <code>~/Library/Logs</code> and Browser Disk Caches<a class="heading-anchor" href="#step-4-clear-old-app-logs-in-librarylogs-and-browser-disk-caches" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Old user app logs:</strong> Press <strong><code>Shift + Command + G</code></strong> in Finder, open <code>~/Library/Logs</code>, and move large, outdated third-party app log files to the Trash (keep recent logs if you are actively debugging a crash). Leave system-level <code>/Library/Logs</code> and <code>/var/log</code> to macOS.</li><li><strong>Browser temporary files (without losing logins):</strong></li><li><strong>Safari:</strong> Enable <strong>Develop</strong> menu in <em>Safari → Settings → Advanced</em>, then press <strong><code>Option + Command + E</code></strong> (<em>Empty Caches</em>).</li><li><strong>Chrome / Edge / Brave / Arc:</strong> Open <em>Delete Browsing Data</em>, check <strong>only</strong> <em>Cached images and files</em> (leave <em>Cookies</em> and <em>Passwords</em> unchecked).</li><li><strong>Firefox:</strong> Open <em>Settings → Privacy &amp; Security → Cookies and Site Data → Clear Data</em>, and check <strong>only</strong> <em>Temporary cached files and pages</em>.</li><li>For all 7 browsers and multi-profile cache paths, see <a href="/guides/how-to-clear-browser-cache-on-mac/">Clear Browser Cache on Mac Without Losing Logins (2026)</a>.</li></ul>
+<h3 id="step-5-empty-the-trash-to-reclaim-disk-blocks">Step 5: Empty the Trash to Reclaim Disk Blocks<a class="heading-anchor" href="#step-5-empty-the-trash-to-reclaim-disk-blocks" aria-label="Link to section">#</a></h3>
+<p>Moving temporary files to the Trash keeps them reversible while you relaunch your apps and confirm everything works normally. Once verified, empty the Trash (<code>Shift + Command + Delete</code> in Finder) so macOS actually frees the SSD blocks.</p>
+<h2 id="part-2-real-temporary-cache-footprint-measured-on-one-developer-mac">Part 2: Real Temporary &amp; Cache Footprint Measured on One Developer Mac<a class="heading-anchor" href="#part-2-real-temporary-cache-footprint-measured-on-one-developer-mac" aria-label="Link to section">#</a></h2>
+<p>How much storage do persistent temporary files and caches actually take in practice? On <strong>one developer Mac</strong> (926 GB startup SSD, 120 GB available, measured read-only on 2026-12-22), CleanBit&#39;s Smart Scan engine discovered <strong>201.23 GB</strong> across built-in rules and flagged <strong>130.22 GB</strong> as safely cleanable in <strong>11.6 seconds</strong>:</p>
+<ul><li><strong>Everyday user-space temporary clutter:</strong></li><li><code>App Caches</code> (<code>~/Library/Caches</code>): <strong>9.26 GB</strong> cleanable across 79 items</li><li><code>Chrome Disk Cache</code>: <strong>5.06 GB</strong> cleanable across 8 items</li><li><code>App Logs</code> (<code>~/Library/Logs</code>): <strong>31.1 MB</strong> found, <strong>11.6 MB</strong> cleanable across 498 items (184 active/protected items automatically skipped)</li><li><strong>Developer &amp; AI temporary/build caches on the same Mac:</strong></li><li><code>Xcode DerivedData</code>: <strong>35.66 GB</strong> cleanable (32 items)</li><li>Old <code>iOS DeviceSupport</code> versions: <strong>33.19 GB</strong> cleanable out of 47.41 GB (2 active versions kept)</li><li>Shut-down iOS Simulator caches: <strong>22 GB</strong> cleanable out of 47.94 GB (25 items protected)</li><li>Package manager caches: <strong>17.46 GB</strong> in <code>uv</code>, <strong>4.7 GB</strong> in <code>npm</code>, <strong>829.1 MB</strong> in <code>Bun</code>, <strong>563 MB</strong> cleanable in Swift Package Manager, <strong>406.2 MB</strong> in Homebrew downloads, <strong>284.1 MB</strong> in <code>pip</code></li><li>AI tool temporary leftovers: <strong>667 MB</strong> cleanable out of 1.03 GB in old Claude Code versions (active binary protected) + <strong>57.5 MB</strong> in Claude Desktop cache</li><li><strong>Intentionally left untouched (Info Only / Protected):</strong> <strong>19.05 GB</strong> of local Hugging Face models, <strong>377.7 MB</strong> of PyTorch model cache, and <strong>8.32 GB</strong> of hard-linked <code>pnpm</code> store (shown for awareness, never deleted), plus protected paths like <code>.npm/_npx</code> so globally invoked CLI tools do not break.</li></ul>
+<p><em>(Note: Every Mac varies widely. On an everyday non-developer MacBook, total temporary clutter is usually much smaller—typically 5–25 GB across browser caches, app caches, old <code>.dmg</code> installers, and forgotten downloads.)</em></p>
+<h2 id="part-3-read-only-terminal-check-safe-developer-temp-cleanup">Part 3: Read-Only Terminal Check &amp; Safe Developer Temp Cleanup<a class="heading-anchor" href="#part-3-read-only-terminal-check-safe-developer-temp-cleanup" aria-label="Link to section">#</a></h2>
+<p>If you prefer checking temporary directories from Terminal first, every command in this first block is <strong>100% read-only</strong> and requires no <code>sudo</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Inspect user-space caches, logs, and Downloads (read-only)
+du -sh ~/Library/Caches ~/Library/Logs ~/Downloads 2&gt;/dev/null
+
+# Check current user transient temp folder and /private/tmp size (read-only)
+du -sh &quot;$TMPDIR&quot; /private/tmp 2&gt;/dev/null
+
+# Top 15 largest cache folders inside ~/Library/Caches (read-only)
+du -sh ~/Library/Caches/* 2&gt;/dev/null | sort -hr | head -n 15</code></pre></div>
+<p>If you develop on your Mac, use each tool&#39;s official cleanup command instead of wiping hidden directories by hand:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="code-copy" data-copy>Copy</button></div><pre><code># Homebrew download cache
+brew cleanup --prune=all
+
+# Python pip &amp; uv caches
+pip cache purge
+uv cache prune
+
+# npm cache (leaves ~/.npm/_npx intact better than blind rm -rf ~/.npm)
+npm cache clean --force</code></pre></div>
+<aside class="callout callout-warning"><div class="callout-title">WARNING</div><p><strong>Do not run <code>sudo rm -rf /private/tmp/*</code> or <code>rm -rf /private/var/folders/*</code> while macOS is running.</strong> Active apps, login services, and macOS daemons store live sockets, locks, and in-progress files inside those folders. Deleting them live can freeze apps or force a hard reboot—simply <strong>restarting your Mac</strong> clears them safely.</p></aside>
+<p>Need a deeper breakdown of package manager caches? See <a href="/guides/how-to-clear-package-manager-caches-mac/">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</a>.</p>
+<h2 id="part-4-clear-persistent-temporary-files-visually-with-cleanbit">Part 4: Clear Persistent Temporary Files Visually with CleanBit<a class="heading-anchor" href="#part-4-clear-persistent-temporary-files-visually-with-cleanbit" aria-label="Link to section">#</a></h2>
+<p>I&#39;m the developer of <strong>CleanBit: Disk Space Cleaner</strong> (v1.0.2, macOS 15+, 9 interface languages), a native SwiftUI utility distributed exclusively on the <strong>Mac App Store</strong> inside Apple&#39;s <strong>App Sandbox</strong>—no root password and no background helper daemon.</p>
+<p>Instead of hunting through <code>~/Library/Caches</code>, <code>~/Library/Logs</code>, browser profiles, and <code>Downloads</code> folder by folder, CleanBit organizes persistent temporary clutter into clear safety tiers:</p>
+<figure class="prose-figure"><img src="/assets/screens/en-smart-scan.webp" alt="CleanBit Smart Scan showing App Caches, Browser Caches, and developer caches with impact notes" loading="lazy" decoding="async" /><figcaption>CleanBit explains what each temporary file group is and what happens if you remove it, while locking running apps automatically.</figcaption></figure>
+<ol><li><strong>Recommended (rebuildable temporary caches):</strong> Covers third-party <code>App Caches</code>, <code>App Logs</code>, QuickLook thumbnails, incomplete downloads, 7 browser disk caches (without touching cookies, history, or passwords), and 12+ developer &amp; AI caches—while automatically <strong>locking running apps</strong> and skipping <code>com.apple.*</code>, <code>.npm/_npx</code>, <code>pypoetry/virtualenvs</code>, and <code>ms-playwright</code>. In <strong>v1.0.2</strong>, you can clean individual groups one at a time.</li><li><strong>Review (never pre-selected; always moved to Trash):</strong> Covers old <code>.dmg</code>/<code>.pkg</code>/<code>.iso</code>/<code>.xip</code> installers in <code>Downloads</code>, uninstalled app leftovers, Git-safe project build folders (<code>node_modules</code>, <code>target</code>, <code>.build</code>, <code>.venv</code>), and date-filtered Claude Code &amp; Codex sessions—always sent to the <strong>Trash</strong> so you can put items back if needed.</li><li><strong>Transparent Confirmation before deletion:</strong> CleanBit splits exactly how much moves to the <strong>Trash</strong> versus what is permanently removed (you can also set Recommended caches to move to Trash in Settings), and re-checks every path, running-app lock, and cloud-sync status right before removing anything.</li></ol>
+<figure class="prose-figure"><img src="/assets/screens/en-confirm.webp" alt="CleanBit confirmation sheet separating Trash items from permanent deletions" loading="lazy" decoding="async" /><figcaption>Every cleanup shows the exact split between Trash and permanent removal—nothing is deleted until you confirm.</figcaption></figure>
+<aside class="callout callout-note"><div class="callout-title">NOTE</div><p><strong>Honest App Sandbox Boundaries:</strong> Because CleanBit stays inside Apple&#39;s App Sandbox without root privileges, it <strong>cannot and does not</strong> delete <code>/private/tmp</code>, <code>/private/var/folders</code>, <code>/System/Library/Caches</code>, <code>/Library/Caches</code>, APFS local Time Machine snapshots, or iCloud Drive synced files—restarting your Mac handles <code>/tmp</code> and <code>/var/folders</code> cleanly. CleanBit only reads folders you authorize through the macOS open panel; file names, paths, and file contents never leave your Mac (anonymous usage counts such as rule IDs and cleaned MB are collected via Firebase Analytics). Full Disk Access is optional and only needed for Trash, Safari cache, and other app containers. CleanBit reclaims disk space—it does not claim to &quot;free RAM&quot; or speed up a healthy Mac.</p></aside>
+<p><strong>Pricing:</strong> Unlimited <strong>Smart Scan</strong>, <strong>Space Analysis</strong>, <strong>Large Files</strong>, <strong>Duplicates</strong>, and <strong>App Uninstaller</strong> inspection—plus your <strong>first 2 cleans</strong>—are <strong>free</strong> on the Mac App Store. Optional unlimited cleaning is <strong>$4.99/month</strong>, <strong>$19.99/year</strong>, or <strong>$29.99 lifetime</strong> (one-time purchase; regional App Store prices may vary).</p>
+<p><strong><a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download CleanBit on the Mac App Store →</a></strong></p>
+<h2 id="related-mac-storage-guides-tools">Related Mac Storage Guides &amp; Tools<a class="heading-anchor" href="#related-mac-storage-guides-tools" aria-label="Link to section">#</a></h2>
+<ul><li>Want to check where all your storage went first? Read <a href="/guides/how-to-check-storage-on-mac/">How to Check Storage on a Mac (GUI, Finder &amp; Terminal, 2026)</a> or run our read-only <a href="/tools/disk-check/">Mac Disk Check Audit Generator</a>.</li><li>Looking for a full cleanup checklist beyond temporary files? Read <a href="/guides/how-to-free-up-disk-space-on-mac/">How to Free Up Disk Space on Mac &amp; MacBook (2026 Guide)</a> and <a href="/guides/mac-system-data-huge-how-to-clear/">How to Clear System Data on Mac: Fix Huge Storage (2026)</a>.</li><li>Targeting specific cache types? See <a href="/guides/is-it-safe-to-delete-library-caches-mac/">Is <code>~/Library/Caches</code> Safe to Delete on Mac?</a>, <a href="/guides/how-to-clear-browser-cache-on-mac/">Clear Browser Cache on Mac Without Losing Logins (2026)</a>, and <a href="/guides/how-to-clear-package-manager-caches-mac/">Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</a>.</li><li>Comparing Mac cleaner tools? Read <a href="/guides/best-disk-cleaners-mac-app-store/">Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</a>, <a href="/guides/best-free-mac-cleaners/">Best Free Mac Cleaners (2026): 100% Free &amp; Open Source</a>, and <a href="/guides/best-cleanmymac-alternatives-mac/">Best CleanMyMac Alternatives (2026): Free &amp; One-Time Apps</a>.</li></ul>
+<h2 id="frequently-asked-questions">Frequently Asked Questions<a class="heading-anchor" href="#frequently-asked-questions" aria-label="Link to section">#</a></h2>
+<h3 id="where-are-temporary-files-stored-on-a-mac">Where are temporary files stored on a Mac?<a class="heading-anchor" href="#where-are-temporary-files-stored-on-a-mac" aria-label="Link to section">#</a></h3>
+<p>macOS stores short-lived system temporary files in <code>/private/tmp</code> (linked as <code>/tmp</code>) and per-user transient folders under <code>/private/var/folders</code> (<code>$TMPDIR</code>). Persistent temporary clutter that survives reboots lives inside your Home folder: <code>~/Library/Caches</code>, <code>~/Library/Logs</code>, browser profile cache folders, old <code>.dmg</code>/<code>.pkg</code> installers in <code>~/Downloads</code>, and developer build caches such as <code>~/Library/Developer/Xcode/DerivedData</code>.</p>
+<h3 id="is-it-safe-to-delete-tmp-or-privatevarfolders-on-a-mac-manually">Is it safe to delete <code>/tmp</code> or <code>/private/var/folders</code> on a Mac manually?<a class="heading-anchor" href="#is-it-safe-to-delete-tmp-or-privatevarfolders-on-a-mac-manually" aria-label="Link to section">#</a></h3>
+<p>No—you should not manually delete files inside <code>/private/tmp</code> or <code>/private/var/folders</code> while logged in. Running apps and macOS background services actively read and write locks, sockets, and scratch files there. Simply <strong>restarting your Mac</strong> lets macOS clear transient system temp files cleanly without risking app crashes.</p>
+<h3 id="does-restarting-a-mac-delete-temporary-files">Does restarting a Mac delete temporary files?<a class="heading-anchor" href="#does-restarting-a-mac-delete-temporary-files" aria-label="Link to section">#</a></h3>
+<p>Restarting a Mac clears transient OS temporary files in <code>/private/tmp</code>, releases swap files, and allows macOS to prune stale scratch data in <code>/private/var/folders</code>. However, restarting does <strong>not</strong> remove persistent user-space files like <code>~/Library/Caches</code>, browser disk caches, old <code>~/Downloads</code> installers, <code>~/Library/Logs</code>, or Xcode and package manager caches.</p>
+<h3 id="will-deleting-temporary-files-remove-my-personal-documents-photos-or-passwords">Will deleting temporary files remove my personal documents, photos, or passwords?<a class="heading-anchor" href="#will-deleting-temporary-files-remove-my-personal-documents-photos-or-passwords" aria-label="Link to section">#</a></h3>
+<p>Not if you stick to genuine temporary locations: restarting your Mac, removing verified <code>.dmg</code>/<code>.pkg</code> installers in <code>Downloads</code>, clearing non-running third-party folders in <code>~/Library/Caches</code>, and clearing <em>Cached images and files</em> in your browser leave Documents, Photos, Keychain passwords, cookies, and bookmarks intact.</p>
+<h3 id="does-deleting-temporary-files-make-a-mac-faster">Does deleting temporary files make a Mac faster?<a class="heading-anchor" href="#does-deleting-temporary-files-make-a-mac-faster" aria-label="Link to section">#</a></h3>
+<p>Clearing temporary files and caches reclaims <strong>disk space</strong>, not RAM or CPU speed—in fact, apps may open slightly slower once while rebuilding their caches. However, if your startup SSD is critically full (less than ~10% free), freeing space allows macOS to create virtual memory swap files and install updates normally again.</p>
+          </div>
+
+          <aside class="article-cta">
+            <div>
+              <h3>Prefer to inspect and clean visually?</h3>
+              <p>CleanBit is a sandboxed Mac App Store utility. Every item shows what it is and what happens if you remove it—scanning and your first 2 cleans are free.</p>
+            </div>
+            <a class="pill pill-primary" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on the Mac App Store</a>
+          </aside>
+
+          <p class="disclosure-note">Written by the CleanBit developer with AI assistance. All disk usage figures were measured read-only on a real developer Mac.</p>
+          <section style="margin-top:44px">
+        <h2 style="font-size:20px;margin:0 0 16px">Related guides</h2>
+        <div class="grid-2">
+          <a class="card guide-card" href="/guides/ios-devicesupport-and-simulators-disk-space-mac/">
+                <div>
+                  <div class="guide-meta"><span>Developer Storage</span><span>·</span><span>8 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Delete Xcode iOS DeviceSupport &amp; CoreSimulator Safely (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/best-free-mac-cleaners/">
+                <div>
+                  <div class="guide-meta"><span>Buying Guides</span><span>·</span><span>15 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">Best Free Mac Cleaners (2026): 100% Free &amp; Open Source</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a><a class="card guide-card" href="/guides/mac-system-data-huge-how-to-clear/">
+                <div>
+                  <div class="guide-meta"><span>Mac Storage</span><span>·</span><span>14 min read</span></div>
+                  <h3 style="margin-top:6px;font-size:16px">How to Clear System Data on Mac: Fix Huge Storage (2026)</h3>
+                </div>
+                <span class="guide-more">Read guide →</span>
+              </a>
+        </div>
+      </section>
+        </div>
+        <aside class="toc-aside" aria-label="Guide sidebar">
+      <nav class="toc-card" aria-label="Table of contents">
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list">
+          <li class="toc-h2"><a href="#where-temporary-files-live-on-a-mac-and-what-to-do-with-each">Where Temporary Files Live on a Mac (and What to Do With Each)</a></li><li class="toc-h2"><a href="#part-1-how-to-delete-temporary-files-on-mac-without-terminal-5-safe-steps">Part 1: How to Delete Temporary Files on Mac Without Terminal (5 Safe Steps)</a></li><li class="toc-h3"><a href="#step-1-restart-your-mac-first-safely-flushes-tmp-and-varfolders">Step 1: Restart Your Mac First (Safely Flushes /tmp and /var/folders)</a></li><li class="toc-h3"><a href="#step-2-remove-old-installers-incomplete-downloads-in-downloads">Step 2: Remove Old Installers &amp; Incomplete Downloads in ~/Downloads</a></li><li class="toc-h3"><a href="#step-3-clear-non-running-third-party-caches-in-librarycaches">Step 3: Clear Non-Running Third-Party Caches in ~/Library/Caches</a></li><li class="toc-h3"><a href="#step-4-clear-old-app-logs-in-librarylogs-and-browser-disk-caches">Step 4: Clear Old App Logs in ~/Library/Logs and Browser Disk Caches</a></li><li class="toc-h3"><a href="#step-5-empty-the-trash-to-reclaim-disk-blocks">Step 5: Empty the Trash to Reclaim Disk Blocks</a></li><li class="toc-h2"><a href="#part-2-real-temporary-cache-footprint-measured-on-one-developer-mac">Part 2: Real Temporary &amp; Cache Footprint Measured on One Developer Mac</a></li><li class="toc-h2"><a href="#part-3-read-only-terminal-check-safe-developer-temp-cleanup">Part 3: Read-Only Terminal Check &amp; Safe Developer Temp Cleanup</a></li><li class="toc-h2"><a href="#part-4-clear-persistent-temporary-files-visually-with-cleanbit">Part 4: Clear Persistent Temporary Files Visually with CleanBit</a></li><li class="toc-h2"><a href="#related-mac-storage-guides-tools">Related Mac Storage Guides &amp; Tools</a></li><li class="toc-h2"><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li class="toc-h3"><a href="#where-are-temporary-files-stored-on-a-mac">Where are temporary files stored on a Mac?</a></li><li class="toc-h3"><a href="#is-it-safe-to-delete-tmp-or-privatevarfolders-on-a-mac-manually">Is it safe to delete /tmp or /private/var/folders on a Mac manually?</a></li><li class="toc-h3"><a href="#does-restarting-a-mac-delete-temporary-files">Does restarting a Mac delete temporary files?</a></li><li class="toc-h3"><a href="#will-deleting-temporary-files-remove-my-personal-documents-photos-or-passwords">Will deleting temporary files remove my personal documents, photos, or passwords?</a></li><li class="toc-h3"><a href="#does-deleting-temporary-files-make-a-mac-faster">Does deleting temporary files make a Mac faster?</a></li>
+        </ul>
+      </nav>
+      <div class="toc-cta">
+        <div class="toc-cta-head">
+          <img src="/assets/icon.png" alt="CleanBit icon" width="28" height="28" />
+          <div>
+            <div class="toc-cta-eyebrow">Mac App Store · Sandboxed</div>
+            <div class="toc-cta-title">CleanBit for macOS</div>
+          </div>
+        </div>
+        <p class="toc-cta-body">Know what you’re removing before you confirm. Free scan &amp; first 2 cleans free.</p>
+        <a class="pill pill-primary pill-sm toc-cta-btn" href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+        <div class="toc-cta-meta">macOS 15+ · 9 languages · One-time option</div>
+      </div>
+    </aside>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text)">CleanBit</strong> · macOS 15+ · 9 languages · Available exclusively on the Mac App Store.
+        <div style="margin-top:6px">© 2026 Dongguan Aibeike AI Co., Ltd.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/guides/">Guides</a>
+        <a href="/tools/disk-check/">Disk Check</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/Ceelog/CleanBit-Mac-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&amp;ct=website-guides&amp;mt=8" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var frame = document.getElementById('showcase-frame');
+    var img = document.getElementById('showcase-img');
+    var cap = document.getElementById('showcase-caption');
+    document.querySelectorAll('[data-tab-btn]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('[data-tab-btn]').forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected','true');
+        if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.alt; }
+        if (cap) cap.textContent = btn.dataset.caption;
+        if (frame) frame.setAttribute('data-tint', btn.dataset.tint);
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var pre = btn.closest('.code-block').querySelector('pre code');
+        if (!pre || !navigator.clipboard) return;
+        navigator.clipboard.writeText(pre.textContent || '').then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function(){ btn.textContent = old; }, 1600);
+        });
+      });
+    });
+  })();
+  </script>
+  
+</body>
+</html>
