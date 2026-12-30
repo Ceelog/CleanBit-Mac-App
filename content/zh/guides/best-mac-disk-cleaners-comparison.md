@@ -1,22 +1,22 @@
 ---
-title: 2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比
-description: 实测并对比 2026 年主流 Mac 清理工具与 CleanMyMac 替代方案：涵盖 Mac App Store 沙盒买断、免费开源、可视化空间分析与开发者命令行工具，讲清权限与边界。
+title: Mac 清理软件推荐（2026）：8款沙盒与开源对比
+description: 2026 Mac 清理软件推荐与横评：对比 CleanBit、CleanMyMac、腾讯柠檬清理、DaisyDisk、Pearcleaner 与 Mole。免管理员密码、免 FDA 即可扫描、废纸篓可恢复与买断制一次看清。
 target_query: Mac 清理软件 推荐
 category: 选购对比
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-30
 alt_slug: best-cleanmymac-alternatives-mac
 image: /assets/screens/zh-smart-scan.webp
 competitor_list: true
-ai_disclosure: 本文由 CleanBit 开发者借助 AI 整理撰写。所有软件版本、开源协议、分发渠道与公开定价均于 2026-12-02 核对于 Mac App Store、官方网站及 GitHub 公开仓库。
+ai_disclosure: 本文由 CleanBit 开发者借助 AI 整理撰写。第三方软件版本、开源协议、分发渠道与公开定价均于 2026-12-02 核对于 Mac App Store、官方网站及 GitHub 公开仓库；CleanBit v1.0.2 细节与开发机实测数据更新于 2026-12-30。
 ---
 
 > [!NOTE]
-> **身份披露与核对说明**：本文由 **CleanBit** 开发者撰写。以下所有工具的版本号、授权模式、权限架构与定价信息均于 **2026-12-02** 核对于 Mac App Store 公开页面、软件官网与 GitHub 仓库（部分 App Store 地区定价以对应区商店实显为准）。
+> **身份披露与核对说明**：本文由 **CleanBit** 开发者撰写。以下第三方工具的版本号、授权模式、权限架构与定价信息均于 **2026-12-02** 核对于 Mac App Store 公开页面、软件官网与 GitHub 仓库（部分 App Store 地区定价以对应区商店实显为准）；CleanBit v1.0.2 与开发机实测数据更新于 **2026-12-30**。
 
-**2026 年 Mac 磁盘清理工具怎么选？** 如果你希望一款**仅通过 Mac App Store 分发、运行在苹果沙盒内、删前逐项讲清影响、敏感项默认进废纸篓**，同时覆盖日常垃圾与开发者 / AI 编程缓存且支持一次性买断的工具，可以先试 **CleanBit**（[前往 Mac App Store 下载](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)，扫描免费、前 2 次清理免费）。如果只想**免费干净卸载软件**，选 **Pearcleaner** 或 **AppCleaner**；想用**免费国产全面工具**可以看**腾讯柠檬清理**；偏好**可视化大文件分布图**选 **DaisyDisk**（国区 ¥68 买断）；习惯终端的开发者可用开源 **Mole** 或自带命令行（`docker` / `simctl` / `npkill`）；只要老牌全能套件则看 **CleanMyMac**。
+**2026 年 Mac 清理软件怎么选？** 如果你希望一款**仅通过 Mac App Store 分发、免管理员密码、免完全磁盘访问（FDA）即可扫描、运行在苹果沙盒内、删前逐项讲清影响且敏感项一律进废纸篓**，同时覆盖日常垃圾与开发者 / AI 编程缓存并支持一次性买断的简体中文原生工具，可以先试 **CleanBit**（[前往 Mac App Store 下载](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)，扫描免费、前 2 次清理免费）。如果只想**免费干净卸载软件**，选 **Pearcleaner** 或 **AppCleaner**；想用**免费国产全面工具**可以看**腾讯柠檬清理**；偏好**可视化大文件分布图**选 **DaisyDisk**（国区 ¥68 买断）；习惯终端的开发者可用开源 **Mole** 或自带命令行（`docker` / `simctl` / `npkill`）；只要老牌全能套件则看 **CleanMyMac**。
 
-很多 Mac 用户找清理软件时，最纠结的其实是三件事：**不想莫名其妙被删掉重要文件、不想给陌生 `.dmg` 输入管理员密码装后台守护进程、不想为了偶尔清一次硬盘一直付年费订阅。** 我们在一台开发用 Mac 上做过只读实测：CleanBit 智能扫描引擎一共发现 **152.45 GB**，其中标记为建议清理 **108.91 GB**（包含 25.86 GB Xcode `DerivedData`、32.07 GB 已关机模拟器缓存、10.58 GB `uv` 缓存、5.88 GB 应用缓存与 4.79 GB Chrome 磁盘缓存）；另通过 `du` 统计，个人文件夹内的 **307 个 `node_modules` 占了 67.4 GB**（注：`du` 统计的是目录总占用，不等于可以盲目全删）。
+很多 Mac 用户找清理软件时，最纠结的其实是三件事：**不想莫名其妙被删掉重要文件、不想给陌生 `.dmg` 输入管理员密码或一上来就被强索完全磁盘访问（FDA）、不想为了偶尔清一次硬盘一直付年费订阅。** 我们在一台开发用 Mac 上做过只读实测（2026-12-29）：CleanBit 智能扫描引擎用时 **12.8 秒**一共发现 **211.32 GB**，其中标记为建议清理 **163.4 GB**（包含 33.29 GB Xcode `DerivedData`、47.89 GB 已关机模拟器缓存、33.19 GB 可清旧版 `iOS DeviceSupport`、25.92 GB `uv` 缓存、5.74 GB `npm` 缓存［自动保护 `~/.npm/_npx`］、9.35 GB 应用缓存与 5.07 GB Chrome 磁盘缓存）；另通过 `du` 统计，个人文件夹内的 **328 个 `node_modules` 占了 71.7 GB**（注：`du` 统计的是目录总占用，不等于可以盲目全删）。
 
 > [!TIP]
 > **先只读排查，或免费扫描看清再决定**：不想装任何软件？先用我们的纯前端只读 [Mac 磁盘只读排查命令生成器](/tools/disk-check/)（仅生成 `du` / `find` 查询命令，零删除）。想直接用图形界面看清各项影响？**[前往 Mac App Store 免费扫描试用 CleanBit →](https://apps.apple.com/app/apple-store/id6829159531?pt=127116872&ct=website-guides&mt=8)**（扫描与空间分析无限免费，前 2 次清理免费）。
@@ -35,7 +35,7 @@ ai_disclosure: 本文由 CleanBit 开发者借助 AI 整理撰写。所有软件
 
 | 工具名称 | 价格与授权（核对于 2026-12-02） | 分发渠道与权限架构 | 删前透明度与废纸篓保护 | 日常清理与开发 / AI 覆盖范围 | 系统要求与中文支持 |
 |---|---|---|---|---|---|
-| **CleanBit**（v1.0.1） | 扫描免费 + 前 2 次清理免费；美区参考价 $4.99/月、$19.99/年、**$29.99 终身买断**（国区以 App Store 实显为准） | **仅 Mac App Store**（App Sandbox 沙盒、免 root、无后台 helper，完全磁盘访问可选） | 三档安全分级（建议清理 / 需要确认 / 仅展示）；逐项说明影响；需要确认项、项目产物、AI 会话与卸载应用**一律进废纸篓** | 旧安装包、浏览器/应用缓存、大文件、重复文件、卸载、空间分析 + Xcode、12+ 包管理器、Git 安全 `node_modules`/worktree、Claude Code & Codex 会话 | macOS 15+ · 含简体/繁体中文等 9 语言 |
+| **CleanBit**（v1.0.2） | 扫描免费 + 前 2 次清理免费；美区参考价 $4.99/月、$19.99/年、**$29.99 终身买断**（国区以 App Store 实显为准） | **仅 Mac App Store**（App Sandbox 沙盒、免管理员密码、免后台 helper，**免 FDA 即可扫描**，完全磁盘访问可选） | 三档安全分级（建议清理 / 需要确认 / 仅展示）；逐项说明影响；需要确认项、项目产物、AI 会话与卸载应用**一律进废纸篓** | 旧安装包、浏览器/应用缓存、大文件、重复文件、卸载、空间分析 + Xcode、12+ 包管理器（保护 `~/.npm/_npx`）、Git 安全 `node_modules`/worktree、Claude Code & Codex 会话 | macOS 15+ · 含简体/繁体中文等 9 语言 |
 | **CleanMyMac**（v5.7.4 MAS） | 免费下载 + 试用；订阅制内购为主，亦提供当前大版本买断选项（以商店/官网为准） | Mac App Store 沙盒版，或官网独立下载版（带提权 helper） | 按分类引导清理，删除前有确认；多数常规垃圾分类直接永久删除 | 缓存日志、大文件、卸载、照片清理、安全检测等全能套件；无专门的 AI 编程会话或 Git 感知项目产物规则 | macOS 11+ · 支持中文等 12 语言 |
 | **腾讯柠檬清理**（官网 v5.1.20 / MAS Lite v4.2.13） | **免费**（核心模块于 `Tencent/lemon-cleaner` 以 GPLv3 开源） | 官网/GitHub 完整版（非沙盒，需较高权限）；Mac App Store 为功能精简的 **Lite 沙盒版** | 按应用/分类勾选清理，适合国内常见应用缓存 | 覆盖微信/QQ 等国内常用软件缓存、大文件、重复文件、卸载（完整版）；无专门 AI 编程工具或 Git worktree 规则 | macOS 10.11+（Lite） · 原生中文 |
 | **DaisyDisk**（v4.34.3） | **¥68 一次性买断**（美区 $9.99，无订阅） | Mac App Store 沙盒版，或官网独立版（支持管理员扫描） | 交互式旭日图 + 底部收集栏二次确认；人工判断安全性 | **纯空间可视化分析**，极适合找大视频/归档文件；无自动缓存安全规则、无卸载器与开发规则 | macOS 12+ · 支持中文等 14 语言 |
@@ -53,11 +53,11 @@ ai_disclosure: 本文由 CleanBit 开发者借助 AI 整理撰写。所有软件
 
 CleanBit 采用 SwiftUI 原生开发（要求 macOS 15+），**仅在 Mac App Store 上架**，全程运行在苹果 **App Sandbox 沙盒**内——不索要 root 管理员密码，也没有常驻后台守护进程。它最核心的设计是不把所有文件混成一个大数字让你盲点「一键清理」，而是明确分成三档：
 
-- **建议清理（可自动重建的缓存）**：应用缓存（自动锁定正在运行的应用缓存，并跳过 Apple 系统底层前缀）、7 款主流浏览器缓存（Safari / Chrome / Edge / Brave / Arc / Vivaldi / Firefox，不碰 Cookie、历史记录和密码）、Xcode `DerivedData`、旧版 `iOS DeviceSupport`（自动保留最新 2 个版本）、SwiftUI 预览缓存、已关机模拟器内部缓存、12+ 种包管理器缓存（`npm` / Yarn / Bun / `pip` / `uv` / SwiftPM / CocoaPods / Homebrew 下载 / Go / Cargo / Gradle 构建缓存）以及 Claude Code 旧版本。默认直接删除以立即释放空间，也可以在设置中改为移入废纸篓。
+- **建议清理（可自动重建的缓存）**：应用缓存（自动锁定正在运行的应用缓存，并跳过 Apple 系统底层前缀）、7 款主流浏览器缓存（Safari / Chrome / Edge / Brave / Arc / Vivaldi / Firefox，不碰 Cookie、历史记录和密码）、Xcode `DerivedData`、旧版 `iOS DeviceSupport`（自动保留最新 2 个版本）、SwiftUI 预览缓存、已关机模拟器内部缓存、12+ 种包管理器缓存（`npm`［自动保护 `~/.npm/_npx`，不误删全局 CLI 缓存］ / Yarn / Bun / `pip` / `uv` / SwiftPM / CocoaPods / Homebrew 下载 / Go / Cargo / Gradle 构建缓存）以及 Claude Code 旧版本。默认直接删除以立即释放空间，也可以在设置中改为移入废纸篓。
 - **需要确认（默认不勾选，删除时一律移到废纸篓）**：下载目录中的旧安装包（`.dmg` / `.pkg` / `.iso` / `.xip`）、卸载残留数据、**项目产物**（`node_modules` / Rust `target` / Swift `.build` / Python `.venv` / `Pods`——逐项标注项目最后修改时间，**被 Git 跟踪的内容一律跳过**，含 `~/.claude/worktrees` 与 `~/.codex/worktrees`）、按时间筛选的 Claude Code / Codex `.jsonl` 旧会话，以及卸载应用。这一档全部进废纸篓，删错可直接放回原处。
 - **仅展示（不可删除，避免误伤）**：Hugging Face / Ollama / LM Studio / PyTorch 本地 AI 模型、`pnpm` 硬链接存储和 Docker Desktop 虚拟磁盘镜像——帮你一眼看清几十 GB 去哪了，同时防止误删。
 
-除智能扫描（v1.0.1 已支持按分组单独清理）外，CleanBit 还内置树状**空间分析**、**大文件**（按体积与上次打开时间筛选）、字节完全一致的**重复文件**查找（每组至少保留一份）、**应用卸载**、可选菜单栏空间不足提醒与**演练模式（Dry Run）**。
+除智能扫描（v1.0.2 支持按分组单独清理，并加强了已卸载应用残留的准确识别）外，CleanBit 还内置树状**空间分析**、**大文件**（按体积与上次打开时间筛选）、字节完全一致的**重复文件**查找（每组至少保留一份）、**应用卸载**、可选菜单栏空间不足提醒与**演练模式（Dry Run）**。
 
 ![CleanBit 智能扫描中文界面，展示建议清理、需要确认与仅展示三档分级及影响说明](/assets/screens/zh-smart-scan.webp "CleanBit 智能扫描对每一类文件标注清楚用途与影响，并自动锁定正在运行应用的缓存。")
 
@@ -71,7 +71,7 @@ CleanBit 采用 SwiftUI 原生开发（要求 macOS 15+），**仅在 Mac App St
 - **仍在使用 macOS 14 Sonoma 或更早系统的 Mac**：CleanBit 要求 **macOS 15 及以上**；老系统建议看 DaisyDisk、腾讯柠檬清理或 CleanMyMac。
 - **想靠清理软件强行清除 APFS 本地快照或 `/System/Library/Caches`**：因为遵守苹果沙盒边界、不提权 root，CleanBit 无法触及 APFS 时间机器本地快照、系统底层缓存、`/private/tmp` 以及 iCloud 云盘同步文件。
 - **想要安全威胁扫描、内存优化或系统调优套件的用户**：CleanBit 严格只做本地磁盘空间清理，不包含安全防护或系统调优模块。
-- **希望自动清理微信/QQ 内部聊天媒体或 Cursor 专属缓存**：这类第三方 App 内部数据或 Cursor 专用缓存建议按需在应用内或手动处理（可参考我们的 [Mac 清理旧 `node_modules` 实测指南](/zh/guides/mac-delete-node-modules/) 与英文 [AI 编程工具磁盘占用排查指南](/guides/claude-code-cursor-codex-disk-space-mac/)）。
+- **希望自动清理微信/QQ 内部聊天媒体或 Cursor 专属缓存**：这类第三方 App 内部数据或 Cursor 专用缓存建议按需在应用内或手动处理（可参考我们的 [Mac 清理旧 `node_modules` 实测指南](/zh/guides/mac-delete-node-modules/)、英文 [AI 编程工具磁盘占用排查指南](/guides/claude-code-cursor-codex-disk-space-mac/)、[Mac 临时文件安全清理指南](/guides/how-to-delete-temporary-files-on-mac/) 与 [Mac 存储空间排查指南](/guides/how-to-check-storage-on-mac/)）。
 
 ## 2. CleanMyMac（MacPaw 老牌商业套件）
 
@@ -130,8 +130,8 @@ Mac App Store 版必须运行在苹果 App Sandbox 沙盒内，不能静默申�
 ### 为什么用完清理软件后，“系统数据”还是很大？
 macOS 的「系统数据」是一个混合大类：里面既包含用户级应用缓存、Xcode 模拟器和开发工具数据（这部分沙盒工具可以清理），也包含 **APFS 本地快照**、待安装的系统更新和系统级缓存（这部分沙盒工具碰不到）。清理完如果空间没有立刻变化，记得检查废纸篓是否已清空，以及等待系统回收本地快照。
 
-### 清理软件需要开启“完全磁盘访问（FDA）”权限吗？
-取决于软件设计。例如 **CleanBit** 首次启动只需要你通过系统文件弹窗授权个人文件夹即可完成绝大多数扫描和清理，**完全磁盘访问（FDA）为严格可选项**——仅在你需要清理废纸篓、Safari 缓存或其他沙盒应用容器时才需要手动开启。
+### 清理软件需要输入管理员密码或开启“完全磁盘访问（FDA）”吗？
+不需要每次都交出最高权限。例如 **CleanBit** 运行在 Mac App Store 沙盒内，**免管理员密码、免后台守护进程**，首次启动只需要你通过系统打开面板授权个人主文件夹即可完成绝大多数日常缓存、旧安装包、大文件、重复文件与开发缓存扫描，**完全磁盘访问（FDA）为严格可选项**——仅在你需要清理废纸篓、Safari 缓存或其他沙盒应用容器时才需要手动开启。
 
 ### CleanBit 和 CleanMyMac、腾讯柠檬清理最大的区别是什么？
 **CleanMyMac** 偏向大而全的商业维护套件（含安全扫描与照片清理），价格档位偏高；**腾讯柠檬清理** 免费且对国内常用软件适配好，但完整版不在 App Store 沙盒内；**CleanBit** 专注做 Mac App Store 沙盒内的透明磁盘清理——三档安全分级、删前逐项讲清影响、敏感项与项目产物一律进废纸篓、原生覆盖开发者与 AI 编程工具（Xcode、12+ 包管理器、Git 安全 `node_modules`、Claude Code/Codex），并提供终身买断选项。

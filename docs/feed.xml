@@ -7,6 +7,20 @@
     <description>Practical guides on freeing Mac disk space safely for developers and everyday users.</description>
     <language>en-us</language>
     <item>
+      <title>Best Free Mac Cleaners (2026): 100% Free &amp; Open Source</title>
+      <link>https://getcleanbit.app/guides/best-free-mac-cleaners/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/best-free-mac-cleaners/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Truly $0 Mac cleaners in 2026: macOS built-in Storage, Pearcleaner, AppCleaner, GrandPerspective, OmniDiskSweeper, OnyX, Mole &amp; free-to-try scan limits.</description>
+    </item>
+    <item>
+      <title>Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</title>
+      <link>https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</link>
+      <guid isPermaLink="true">https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Compare 7 sandboxed Mac App Store disk cleaners (2026)—CleanBit, CleanMyMac, DaisyDisk &amp; free picks. No admin password, Trash recovery &amp; one-time purchase options.</description>
+    </item>
+    <item>
       <title>Clear npm, Homebrew, pip &amp; uv Caches on Mac Safely (2026)</title>
       <link>https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/</link>
       <guid isPermaLink="true">https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/</guid>
@@ -40,13 +54,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</guid>
       <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
       <description>Yes—old iOS DeviceSupport &amp; CoreSimulator caches are safe to delete. Reclaim 30–50+ GB on Mac with exact xcrun simctl commands &amp; real 2026 Mac sizes.</description>
-    </item>
-    <item>
-      <title>Best Free Mac Cleaners (2026): 100% Free &amp; Open Source</title>
-      <link>https://getcleanbit.app/guides/best-free-mac-cleaners/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/best-free-mac-cleaners/</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Truly $0 Mac cleaners in 2026: macOS built-in Storage, Pearcleaner, AppCleaner, GrandPerspective, OmniDiskSweeper, OnyX, Mole &amp; free-to-try scan limits.</description>
     </item>
     <item>
       <title>How to Clear System Data on Mac: Fix Huge Storage (2026)</title>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
       <description>Yes—most ~/Library/Caches folders are safe to clear on Mac, but leave /Library/Caches alone. See what to skip, safe Finder steps, Terminal commands &amp; real data.</description>
-    </item>
-    <item>
-      <title>Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps</title>
-      <link>https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</link>
-      <guid isPermaLink="true">https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</guid>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Compare 7 sandboxed Mac App Store disk cleaners (2026)—CleanBit, CleanMyMac, DaisyDisk &amp; free picks. No root helpers, one-time purchase options &amp; safety tiers.</description>
     </item>
   </channel>
 </rss>

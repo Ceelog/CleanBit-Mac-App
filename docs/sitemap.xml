@@ -2,11 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getcleanbit.app/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/guides/best-free-mac-cleaners/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/</loc>
@@ -26,10 +34,6 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://getcleanbit.app/guides/best-free-mac-cleaners/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
   <url>
@@ -85,28 +89,24 @@
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
     <loc>https://getcleanbit.app/zh/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/guides/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/zh/guides/mac-delete-node-modules/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
     <loc>https://getcleanbit.app/ja/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/ja/guides/</loc>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/de/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/de/guides/</loc>
@@ -150,18 +150,18 @@
   </url>
   <url>
     <loc>https://getcleanbit.app/tools/disk-check/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/support/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/privacy/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://getcleanbit.app/terms/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

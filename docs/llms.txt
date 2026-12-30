@@ -15,12 +15,13 @@
 - Safety Model: Recommended caches rebuild automatically (deleted permanently by default, Trash optional); Review items, project build artifacts, manual selections, and uninstalled apps always move to Trash; Info Only items (local AI models, pnpm store, Docker disk image) are never deleted.
 
 ## English Guides
+- [Best Free Mac Cleaners (2026): 100% Free & Open Source](https://getcleanbit.app/guides/best-free-mac-cleaners/): Truly $0 Mac cleaners in 2026: macOS built-in Storage, Pearcleaner, AppCleaner, GrandPerspective, OmniDiskSweeper, OnyX, Mole & free-to-try scan limits.
+- [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps](https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/): Compare 7 sandboxed Mac App Store disk cleaners (2026)—CleanBit, CleanMyMac, DaisyDisk & free picks. No admin password, Trash recovery & one-time purchase options.
 - [Clear npm, Homebrew, pip & uv Caches on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-clear-package-manager-caches-mac/): Clear npm, Homebrew, pip, uv, pnpm, Bun & Cargo caches on Mac safely (42+ GB measured on a dev Mac). Exact native CLI commands, _npx safety & sandboxed GUI.
 - [Claude Code, Cursor & Codex Disk Space on Mac: Fix (2026)](https://getcleanbit.app/guides/claude-code-cursor-codex-disk-space-mac/): Claude Code, Codex & Cursor eating 70+ GB on Mac? See exact ~/.claude, ~/.codex, worktree & uv cache sizes, read-only audit commands, and Trash-safe cleanup.
 - [Best Mac Developer Disk Cleaners (2026): Xcode, Node & CLI](https://getcleanbit.app/guides/best-developer-disk-cleaners-mac/): Measured 211 GB on a dev Mac: compare 7 Mac developer disk cleaners for Xcode, node_modules, uv, Docker & Claude Code—sandboxed App Store, MIT CLI & free picks.
 - [How to Delete Temporary Files on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-delete-temporary-files-on-mac/): Delete temporary files on Mac safely: see which temp folders clear on reboot (/tmp, /var/folders), how to clear caches, logs & installers, plus real data.
 - [Delete Xcode iOS DeviceSupport & CoreSimulator Safely (2026)](https://getcleanbit.app/guides/ios-devicesupport-and-simulators-disk-space-mac/): Yes—old iOS DeviceSupport & CoreSimulator caches are safe to delete. Reclaim 30–50+ GB on Mac with exact xcrun simctl commands & real 2026 Mac sizes.
-- [Best Free Mac Cleaners (2026): 100% Free & Open Source](https://getcleanbit.app/guides/best-free-mac-cleaners/): Truly $0 Mac cleaners in 2026: macOS built-in Storage, Pearcleaner, AppCleaner, GrandPerspective, OmniDiskSweeper, OnyX, Mole & free-to-try scan limits.
 - [How to Clear System Data on Mac: Fix Huge Storage (2026)](https://getcleanbit.app/guides/mac-system-data-huge-how-to-clear/): Mac System Data too large (80–200+ GB)? Clear user caches in Finder without Terminal, audit APFS snapshots & coresymbolicationd, and compare safe tools.
 - [Find & Delete Duplicate Files on Mac Safely (2026 Guide)](https://getcleanbit.app/guides/how-to-find-and-remove-duplicate-files-on-mac/): Find and delete duplicate files & photos on Mac safely using Apple Photos, Finder Smart Folders, read-only SHA-256 checks, and a sandboxed duplicate finder.
 - [Best CleanMyMac Alternatives (2026): Free & One-Time Apps](https://getcleanbit.app/guides/best-cleanmymac-alternatives-mac/): Compare 7 CleanMyMac alternatives for Mac (2026)—free, open-source, sandboxed Mac App Store, and one-time purchase apps with honest trade-offs.
@@ -34,11 +35,10 @@
 - [How to Find & Delete Old node_modules on Mac Safely (2026)](https://getcleanbit.app/guides/how-to-find-and-delete-old-node-modules-on-mac/): Find and delete old node_modules folders on Mac safely without breaking active, Git-tracked, or pnpm projects. Includes read-only find/du, npkill & GUI.
 - [Clean Up Claude Code & Codex Git Worktrees on Mac (2026)](https://getcleanbit.app/guides/claude-code-worktrees-disk-space-mac/): How to remove leftover Claude Code and Codex git worktrees on Mac without losing code. Read-only du audit, git worktree remove/prune, and safe cleanup.
 - [Is ~/Library/Caches Safe to Delete on Mac? (2026 Guide)](https://getcleanbit.app/guides/is-it-safe-to-delete-library-caches-mac/): Yes—most ~/Library/Caches folders are safe to clear on Mac, but leave /Library/Caches alone. See what to skip, safe Finder steps, Terminal commands & real data.
-- [Best Mac Disk Cleaners (2026): 7 Sandboxed App Store Apps](https://getcleanbit.app/guides/best-disk-cleaners-mac-app-store/): Compare 7 sandboxed Mac App Store disk cleaners (2026)—CleanBit, CleanMyMac, DaisyDisk & free picks. No root helpers, one-time purchase options & safety tiers.
 
 ## Chinese Guides
+- [Mac 清理软件推荐（2026）：8款沙盒与开源对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/): 2026 Mac 清理软件推荐与横评：对比 CleanBit、CleanMyMac、腾讯柠檬清理、DaisyDisk、Pearcleaner 与 Mole。免管理员密码、免 FDA 即可扫描、废纸篓可恢复与买断制一次看清。
 - [Mac 上怎么找出并安全清理旧的 node_modules？（实测 304 个占 66.3 GB）](https://getcleanbit.app/zh/guides/mac-delete-node-modules/): 实测一台开发用 Mac 上 304 个 node_modules 占去 66.3 GB。手把手教你用终端安全排查、识别 pnpm 硬链接陷阱，以及何时不该直接删。
-- [2026 年 Mac 磁盘清理工具怎么选：App Store 沙盒版、开源命令行和老牌软件对比](https://getcleanbit.app/zh/guides/best-mac-disk-cleaners-comparison/): 实测并对比 2026 年主流 Mac 清理工具与 CleanMyMac 替代方案：涵盖 Mac App Store 沙盒买断、免费开源、可视化空间分析与开发者命令行工具，讲清权限与边界。
 
 ## Japanese Guides
 - [Mac アプリの完全な消し方・アンインストール手順（2026）](https://getcleanbit.app/ja/guides/mac-uninstall-apps-completely/): Macでアプリをゴミ箱へ入れるだけでは~/Libraryに残りファイルが残ります。Terminal不要のFinder 4手順、読み取り専用確認コマンド、App Sandbox対応アプリでの安全な完全削除を解説。
